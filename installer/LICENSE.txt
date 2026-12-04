@@ -13,3 +13,24 @@ XMF Flash Tool 仅供学习研究与个人设备维护使用。
 5. 请遵守当地法律法规以及设备厂商的用户协议。
 
 安装/使用前请确认你已阅读并同意上述内容。
+
+
+------------------------------------------------------------
+
+XMF Flash Tool Disclaimer
+
+XMF Flash Tool is for learning, research and personal device maintenance only.
+
+1. Flashing, unlocking and erasing partitions can cause data loss, device damage
+   or loss of warranty. Back up important data before proceeding.
+2. Verify that the firmware matches the device model. The user is responsible
+   for any result caused by wrong firmware, wrong parameters, power loss or
+   incorrect operation.
+3. This tool does not bypass vendor signatures, account verification or
+   anti-rollback mechanisms. Unlock and account operations only provide official
+   and permitted paths.
+4. By using this tool you confirm that you understand and accept these risks.
+   The author is not liable for direct or indirect damage caused by this tool.
+5. Follow local laws and the device vendor's user agreement.
+
+Please read and accept this disclaimer before installation/use.

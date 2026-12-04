@@ -116,6 +116,7 @@ From [Releases](https://github.com/xmz7891/XMF-flash-tool/releases/latest):
 | `XMF-Flash-Tool-v0.5.1-lite.zip` | Lite build: application and Qt runtime only |
 
 > Use the **full** package if you need the 9008 loader library, vendor tools or drivers.  
+> The installer and application follow the Windows UI language (Chinese / English); the UI language can also be changed in Settings.  
 > The first launch shows a disclaimer that must be accepted.
 
 ## Quick start

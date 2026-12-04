@@ -46,3 +46,11 @@ XMF Flash Tool 自身代码由本项目维护；随包分发的第三方组件�
 ## 打包工具
 
 发布 ZIP 使用 7-Zip（LGPL）生成，7-Zip 本身不随包分发。
+
+
+## Inno Setup 简体中文语言包
+
+- File: `installer/ChineseSimplified.isl`
+- Source: https://github.com/kira-96/Inno-Setup-Chinese-Simplified-Translation
+- Maintainer: Zhenghan Yang (Kira)
+- Used for the installer's Simplified Chinese UI.
