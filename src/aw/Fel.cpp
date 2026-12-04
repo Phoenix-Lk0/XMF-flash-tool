@@ -150,7 +150,11 @@ void Client::readAck(int timeoutMs)
                     .arg(reason.isEmpty() ? QString() : QStringLiteral("：") + reason)
                     .toStdString());
         }
-        if (packet.size() >= int(kAckSize) && packet.left(4) == QByteArrayLiteral("AWUS")) {
+        // AWUSBFEX (version payload) also starts with "AWUS"; only a
+        // 13-byte AWUS packet is an ACK. Treating a 45-byte
+        // AWUSBFEX+ACK blob as an ACK silently discards the payload.
+        if (packet.size() >= int(kAckSize) && packet.left(4) == QByteArrayLiteral("AWUS")
+            && !packet.startsWith(QByteArrayLiteral("AWUSBFEX"))) {
             if (packet.size() > int(kAckSize))
                 m_rx = packet.mid(kAckSize);
             return;
@@ -177,7 +181,8 @@ QByteArray Client::readData(quint32 length, int timeoutMs, bool resyncVersion)
                     .arg(reason.isEmpty() ? QString() : QStringLiteral("：") + reason)
                     .toStdString());
         }
-        if (packet.size() >= int(kAckSize) && packet.left(4) == QByteArrayLiteral("AWUS")) {
+        if (packet.size() >= int(kAckSize) && packet.left(4) == QByteArrayLiteral("AWUS")
+            && !packet.startsWith(QByteArrayLiteral("AWUSBFEX"))) {
             if (packet.size() > int(kAckSize))
                 m_rx = packet.mid(kAckSize);
             continue;
@@ -249,12 +254,19 @@ VersionInfo Client::hello(int timeoutMs)
         // the BROM refuses the next OUT transfer.
         usb::drainInput(m_transport, 100);
         sendFelRequest(kHello, 0, 0, timeoutMs);
-        // FEL_VERSION returns the 32-byte AWUSBFEX payload directly after the
-        // request ACK; there is no separate AW_USB_READ header and no trailing
-        // 8-byte status packet on this BROM. Sending another read header here
-        // makes A133 return a degraded 16-byte zero payload.
+        // FEL_VERSION sequence used by the A133 BROM (and sunxi-tools):
+        //   write frame + request  -> 13-byte ACK
+        //   read frame(32)         -> 32-byte AWUSBFEX
+        //   trailing 13-byte ACK
+        //   read frame(8)          -> status + trailing ACK
+        // The read frame is mandatory. Without it the BROM waits/stays out of
+        // sync and the next read yields 16 zero bytes or nothing at all.
+        sendUsbRequest(kUsbRead, kVersionSize, timeoutMs);
         const QByteArray payload = readData(kVersionSize, timeoutMs, true);
         readAck(timeoutMs);
+        // Consume the status transaction as well. Leaving it unread poisons
+        // the BROM for every following command until DC power is removed.
+        readFelStatus(timeoutMs);
         const VersionInfo info = parseVersion(payload);
         if (!info.valid)
             throw std::runtime_error(QStringLiteral("FEL 握手失败：%1").arg(info.error).toStdString());

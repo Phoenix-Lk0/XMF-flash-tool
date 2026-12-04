@@ -18,7 +18,7 @@ Item {
         return Theme.textSub
     }
 
-    FileDialog {
+    AppFileDialog {
         id: exportDialog
         title: "导出日志"
         nameFilters: ["日志文件 (*.log *.txt)", "所有文件 (*.*)"]

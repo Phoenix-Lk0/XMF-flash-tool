@@ -306,7 +306,7 @@ Item {
         }
     }
 
-    FolderDialog {
+    AppFolderDialog {
         id: dirDialog
         title: "选择固件下载目录"
         onAccepted: App.settings.downloadDir =

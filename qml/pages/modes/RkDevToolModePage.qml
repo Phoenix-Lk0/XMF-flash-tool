@@ -313,7 +313,7 @@ RowLayout {
         }
     }
 
-    FileDialog {
+    AppFileDialog {
         id: firmwareDialog
         title: "选择 RK 固件"
         nameFilters: [

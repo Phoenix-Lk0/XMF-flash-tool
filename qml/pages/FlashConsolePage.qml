@@ -725,7 +725,7 @@ Item {
     }
 
     // ------------------------------------------------------------ dialogs
-    FileDialog {
+    AppFileDialog {
         id: imgDialog
         title: "选择要写入的镜像"
         nameFilters: ["镜像文件 (*.img *.bin *.raw)", "所有文件 (*.*)"]
@@ -736,21 +736,21 @@ Item {
         }
     }
 
-    FileDialog {
+    AppFileDialog {
         id: firmwareDialog
         title: "选择线刷包 / 固件"
         nameFilters: ["线刷包 (*.tgz *.tar.gz *.pac *.zip)", "所有文件 (*.*)"]
         onAccepted: page.selectedFile = String(selectedFile).replace(/^file:\/\/\//, "").replace(/\//g, "\\")
     }
 
-    FileDialog {
+    AppFileDialog {
         id: guideDialog
         title: "选择引导文件"
         nameFilters: ["引导文件 (*.elf *.mbn *.bin *.fdl *.devprg)", "所有文件 (*.*)"]
         onAccepted: App.guideFile = String(selectedFile).replace(/^file:\/\/\//, "").replace(/\//g, "\\")
     }
 
-    FileDialog {
+    AppFileDialog {
         id: saveLogDialog
         title: "保存日志"
         nameFilters: ["日志文件 (*.txt)"]

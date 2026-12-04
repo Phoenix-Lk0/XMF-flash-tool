@@ -349,7 +349,7 @@ Item {
         }
     }
 
-    FileDialog {
+    AppFileDialog {
         id: scatterDialog
         title: "选择 scatter 分区表"
         nameFilters: [

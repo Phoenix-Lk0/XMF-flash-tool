@@ -414,7 +414,7 @@ Item {
         }
     }
 
-    FileDialog {
+    AppFileDialog {
         id: packageDialog
         title: "选择小米线刷包"
         nameFilters: [

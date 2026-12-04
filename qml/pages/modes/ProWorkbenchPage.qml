@@ -130,7 +130,7 @@ Item {
                     // ---------------- OPLUS ----------------
                     GlassSurface {
                         width: parent.width
-                        height: 470
+                        height: Math.max(430, page.height - 120)
                         visible: page.tab === "oplus"
                         title: "欧加刷写工作台 · OPPO / 一加 / realme"
 
@@ -199,7 +199,7 @@ Item {
                     // ---------------- ROM ----------------
                     GlassSurface {
                         width: parent.width
-                        height: 470
+                        height: Math.max(430, page.height - 120)
                         visible: page.tab === "rom"
                         title: "ROM 资源中心"
 
@@ -271,7 +271,7 @@ Item {
                     // ---------------- EDL ----------------
                     GlassSurface {
                         width: parent.width
-                        height: 430
+                        height: Math.max(430, page.height - 120)
                         visible: page.tab === "edl"
                         title: "EDL 专用维护 · Qualcomm 9008"
 
@@ -325,7 +325,7 @@ Item {
                     // ---------------- scrcpy ----------------
                     GlassSurface {
                         width: parent.width
-                        height: 380
+                        height: Math.max(430, page.height - 120)
                         visible: page.tab === "scrcpy"
                         title: "scrcpy 参数面板"
 
@@ -353,7 +353,7 @@ Item {
                     // ---------------- OCDT ----------------
                     GlassSurface {
                         width: parent.width
-                        height: 360
+                        height: Math.max(430, page.height - 120)
                         visible: page.tab === "ocdt"
                         title: "OPLUS OCDT"
 
@@ -379,7 +379,7 @@ Item {
                     // ---------------- GKI / AVB ----------------
                     GlassSurface {
                         width: parent.width
-                        height: 430
+                        height: Math.max(430, page.height - 120)
                         visible: page.tab === "gki"
                         title: "GKI 制作 / AVB 签名"
 
@@ -419,7 +419,7 @@ Item {
                     // ---------------- APPS / BACKUP ----------------
                     GlassSurface {
                         width: parent.width
-                        height: 430
+                        height: Math.max(430, page.height - 120)
                         visible: page.tab === "apps"
                         title: "应用管理 / 数据备份"
 
@@ -459,7 +459,7 @@ Item {
                     // ---------------- TWRP ----------------
                     GlassSurface {
                         width: parent.width
-                        height: 400
+                        height: Math.max(430, page.height - 120)
                         visible: page.tab === "twrp"
                         title: "TWRP 分区工作台"
 

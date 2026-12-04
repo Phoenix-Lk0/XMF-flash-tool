@@ -201,7 +201,7 @@ Item {
         }
     }
 
-    FileDialog {
+    AppFileDialog {
         id: imageDialog
         title: "选择 Amlogic USB Burning 固件"
         nameFilters: ["Amlogic 固件 (*.img)", "所有文件 (*.*)"]

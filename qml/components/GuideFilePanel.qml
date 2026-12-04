@@ -94,7 +94,7 @@ Item {
             panel.useRequested(path, attribute)
     }
 
-    FileDialog {
+    AppFileDialog {
         id: fileDialog
         title: "选择本地引导文件"
         nameFilters: panel.fileFilters()

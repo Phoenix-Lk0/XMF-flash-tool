@@ -3,7 +3,7 @@ import QtQuick
 
 // XMF desktop theme — "industrial amber" direction:
 // warm paper/graphite surfaces, amber accent, dark section header bars,
-// sharp 3px corners, denser rows. Light and dark variants.
+// 4–12px radii, 10–14px type scale, denser rows. Light and dark variants.
 QtObject {
     id: theme
 
@@ -14,7 +14,7 @@ QtObject {
     // Window-aware type scale: 1.0 at the 1180x760 reference size, shrinks
     // (never grows) for smaller windows so labels keep their breathing room.
     property real uiScale: 1.0
-    function fs(size) { return Math.max(8, Math.round(size * uiScale)) }
+    function fs(size) { return Math.max(10, Math.round(size * uiScale)) }
     readonly property int durFast: animations ? 110 : 0
     readonly property int durNormal: animations ? 180 : 0
     readonly property int durSlow: animations ? 260 : 0
@@ -74,17 +74,26 @@ QtObject {
     readonly property color aw: darkMode ? "#C9BFAE" : "#5C5446"
 
     // ---- geometry ----------------------------------------------------------
-    readonly property int r22: 4
-    readonly property int r20: 4
-    readonly property int r18: 4
-    readonly property int r16: 3
-    readonly property int r14: 3
-    readonly property int r12: 3
-    readonly property int r10: 2
-    readonly property int r6: 2
-    readonly property int r8: 2
-    readonly property int pill: 3
+    readonly property int r22: 12
+    readonly property int r20: 12
+    readonly property int r18: 10
+    readonly property int r16: 10
+    readonly property int r14: 8
+    readonly property int r12: 8
+    readonly property int r10: 6
+    readonly property int r8: 4
+    readonly property int r6: 4
+    readonly property int pill: 999
     readonly property int pagePadding: 16
+    // spacing scale (4px base)
+    readonly property int s2: 2
+    readonly property int s4: 4
+    readonly property int s6: 6
+    readonly property int s8: 8
+    readonly property int s12: 12
+    readonly property int s16: 16
+    readonly property int s20: 20
+    readonly property int s24: 24
 
     readonly property string fontFamily: "Microsoft YaHei UI"
 

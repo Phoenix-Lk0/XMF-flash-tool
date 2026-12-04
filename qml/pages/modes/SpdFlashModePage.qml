@@ -372,7 +372,7 @@ RowLayout {
         }
     }
 
-    FileDialog {
+    AppFileDialog {
         id: pacDialog
         title: "选择展锐 PAC 固件"
         nameFilters: [

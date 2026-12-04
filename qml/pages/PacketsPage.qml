@@ -166,7 +166,7 @@ Item {
 
     ToolSheet { id: packetSheet; anchors.fill: parent }
 
-    FileDialog {
+    AppFileDialog {
         id: importDialog
         title: "选择 GeekFlashPacket 引导包"
         nameFilters: ["引导包 (*.zip)", "所有文件 (*.*)"]

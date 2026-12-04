@@ -11,14 +11,43 @@ QByteArray okResponse()
     return QByteArray(8, '\0');
 }
 
-QByteArray versionPayload(quint32 version = 0x00160000, quint32 id = 0x1689)
+QByteArray versionPayload(quint32 protocol = 0x0001, quint32 id = 0x1689)
 {
     QByteArray payload;
     payload += QByteArrayLiteral("AWUSBFEX");
-    payload += gf::proto::u32le(version);
-    payload += gf::proto::u32le(id);
-    payload += QByteArray(16, '\0'); // firmware words
+    // soc_id is stored in the high 16 bits of the word at offset 8.
+    payload += gf::proto::u32le(id << 8);
+    payload += gf::proto::u32le(0x00000001);
+    payload += gf::proto::u32le(protocol);
+    payload += gf::proto::u32le(0x00042200);
+    payload += QByteArray(8, '\0');
     return payload;
+}
+
+QByteArray awusAck()
+{
+    return QByteArrayLiteral("AWUS") + QByteArray(9, '\0');
+}
+
+void installFelReplies(gf::usb::MockTransport& transport)
+{
+    transport.setWriteHook([&](const QByteArray& frame) -> QByteArray {
+        if (frame.size() != int(gf::aw::kUsbRequestSize)
+            || !frame.startsWith(QByteArrayLiteral("AWUC")))
+            return {};
+        const quint8 type = quint8(frame.at(16));
+        const quint32 length = gf::proto::readU32le(frame, 8);
+        if (type == gf::aw::kUsbWrite) {
+            return awusAck();
+        }
+        if (type == gf::aw::kUsbRead && length == gf::aw::kVersionSize) {
+            return versionPayload() + awusAck();
+        }
+        if (type == gf::aw::kUsbRead && length == gf::aw::kResponseSize) {
+            return okResponse() + awusAck();
+        }
+        return {};
+    });
 }
 
 } // namespace
@@ -59,7 +88,7 @@ private slots:
         const auto info = gf::aw::parseVersion(versionPayload());
         QVERIFY2(info.valid, qPrintable(info.error));
         QCOMPARE(info.magic, QStringLiteral("AWUSBFEX"));
-        QCOMPARE(info.version, quint32(0x00160000));
+        QCOMPARE(info.version, quint32(0x0001));
         QCOMPARE(info.id, quint32(0x1689));
         QCOMPARE(gf::aw::socName(info.id), QStringLiteral("A64"));
 
@@ -73,31 +102,59 @@ private slots:
     void helloFlow()
     {
         gf::usb::MockTransport transport;
-        transport.queueRead(versionPayload());
-        transport.queueRead(okResponse());
+        installFelReplies(transport);
 
         gf::aw::Client client(transport);
-        const auto info = client.hello();
-        QVERIFY(info.valid);
+        gf::aw::VersionInfo info;
+        info = client.hello();
+        QVERIFY2(info.valid, qPrintable(info.error));
         QCOMPARE(info.id, quint32(0x1689));
 
-        QCOMPARE(transport.writes().size(), 1);
-        const auto request = gf::aw::Request::decode(transport.writes().first());
+        // AWUC write frame, 16-byte FEL request, AWUC read frame(32),
+        // AWUC read frame(8) for status.
+        QCOMPARE(transport.writes().size(), 4);
+        const auto request = gf::aw::Request::decode(transport.writes()[1]);
         QCOMPARE(request.request, gf::aw::kHello);
-        QCOMPARE(request.length, gf::aw::kVersionSize);
+        QCOMPARE(request.length, quint32(0));
+    }
+
+    void helloRejectsDegradedPayload()
+    {
+        gf::usb::MockTransport transport;
+        transport.setWriteHook([](const QByteArray& frame) -> QByteArray {
+            if (frame.size() == int(gf::aw::kUsbRequestSize)
+                && frame.startsWith(QByteArrayLiteral("AWUC"))) {
+                const quint8 type = quint8(frame.at(16));
+                if (type == gf::aw::kUsbWrite) return awusAck();
+                if (type == gf::aw::kUsbRead) return QByteArray(16, '\0');
+            }
+            return {};
+        });
+        gf::aw::Client client(transport);
+        bool threw = false;
+        try {
+            client.hello();
+        } catch (const std::exception& error) {
+            threw = true;
+            QVERIFY(QString::fromUtf8(error.what()).contains(QStringLiteral("降级")));
+        }
+        QVERIFY(threw);
     }
 
     void readFlow()
     {
         gf::usb::MockTransport transport;
         const QByteArray memory(64, '\x42');
-        transport.queueRead(memory);
-        transport.queueRead(okResponse());
+        transport.queueRead(awusAck());       // FEL request ACK
+        transport.queueRead(memory);          // read payload
+        transport.queueRead(awusAck());       // trailing ACK
+        transport.queueRead(okResponse());    // status
+        transport.queueRead(awusAck());       // status ACK
 
         gf::aw::Client client(transport);
         const QByteArray data = client.read(0x40000000, 64);
         QCOMPARE(data, memory);
-        const auto request = gf::aw::Request::decode(transport.writes().first());
+        const auto request = gf::aw::Request::decode(transport.writes().at(1));
         QCOMPARE(request.request, gf::aw::kRead);
         QCOMPARE(request.length, quint32(64));
         QCOMPARE(request.address, quint32(0x40000000));
@@ -106,35 +163,42 @@ private slots:
     void writeChunkingFlow()
     {
         gf::usb::MockTransport transport;
-        transport.queueRead(okResponse());
-        transport.queueRead(okResponse());
+        for (int i = 0; i < 2; ++i) {
+            transport.queueRead(awusAck());    // FEL request ACK
+            transport.queueRead(awusAck());    // data ACK
+            transport.queueRead(okResponse()); // status
+            transport.queueRead(awusAck());    // status ACK
+        }
 
         const QByteArray data(int(gf::aw::kMaxChunk) + 100, '\x55');
         gf::aw::Client client(transport);
         client.write(0x50000000, data, gf::aw::kMaxChunk);
 
-        // Two chunks => two (request, data) pairs.
-        QCOMPARE(transport.writes().size(), 4);
-        const auto first = gf::aw::Request::decode(transport.writes()[0]);
+        // Each chunk is: AWUC write, 16B FEL request, AWUC write,
+        // payload, AWUC read(status). Two chunks => 10 writes.
+        QCOMPARE(transport.writes().size(), 10);
+        const auto first = gf::aw::Request::decode(transport.writes()[1]);
         QCOMPARE(first.request, gf::aw::kWrite);
         QCOMPARE(first.length, quint32(gf::aw::kMaxChunk));
         QCOMPARE(first.address, quint32(0x50000000));
-        QCOMPARE(transport.writes()[1], data.left(int(gf::aw::kMaxChunk)));
+        QCOMPARE(transport.writes()[3], data.left(int(gf::aw::kMaxChunk)));
 
-        const auto second = gf::aw::Request::decode(transport.writes()[2]);
+        const auto second = gf::aw::Request::decode(transport.writes()[6]);
         QCOMPARE(second.request, gf::aw::kWrite);
         QCOMPARE(second.length, quint32(100));
         QCOMPARE(second.address, quint32(0x50000000 + gf::aw::kMaxChunk));
-        QCOMPARE(transport.writes()[3], data.mid(int(gf::aw::kMaxChunk)));
+        QCOMPARE(transport.writes()[8], data.mid(int(gf::aw::kMaxChunk)));
     }
 
     void execFlow()
     {
         gf::usb::MockTransport transport;
+        transport.queueRead(awusAck());
         transport.queueRead(okResponse());
+        transport.queueRead(awusAck());
         gf::aw::Client client(transport);
         client.exec(0x40000000);
-        const auto request = gf::aw::Request::decode(transport.writes().first());
+        const auto request = gf::aw::Request::decode(transport.writes().at(1));
         QCOMPARE(request.request, gf::aw::kExec);
         QCOMPARE(request.address, quint32(0x40000000));
     }
@@ -142,7 +206,9 @@ private slots:
     void failedStatusThrows()
     {
         gf::usb::MockTransport transport;
-        transport.queueRead(gf::proto::u32le(9));
+        transport.queueRead(awusAck());
+        transport.queueRead(gf::proto::u32le(9) + QByteArray(4, '\0'));
+        transport.queueRead(awusAck());
         gf::aw::Client client(transport);
         bool threw = false;
         try {

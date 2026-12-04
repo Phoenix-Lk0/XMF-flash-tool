@@ -149,8 +149,10 @@ Item {
                 }
                 Text {
                     anchors.verticalCenter: parent.verticalCenter
-                    text: root.qcModels.length + " 个高通机型"
-                    color: Theme.textMuted
+                    text: root.qcModels.length > 0
+                          ? root.qcModels.length + " 个高通机型"
+                          : "精简包不含资源库；请选本地引导或使用完整包"
+                    color: root.qcModels.length > 0 ? Theme.textMuted : Theme.warning
                     font.pixelSize: Theme.fs(10)
                 }
             }
@@ -298,7 +300,11 @@ Item {
                         anchors.margins: 14
                         spacing: 8
 
-                        Text { text: root.fromPacket ? "资源包" : "当前来源"; color: Theme.textMuted; font.pixelSize: Theme.fs(10) }
+                        Text {
+                            text: root.fromPacket ? "资源包" : "本地引导"
+                            color: Theme.textMuted
+                            font.pixelSize: Theme.fs(10)
+                        }
                         Text {
                             width: parent.width
                             text: root.fromPacket ? (root.selectedModel.packetName || "—")
@@ -312,71 +318,59 @@ Item {
                             width: parent.width
                             text: root.fromPacket
                                   ? (root.selectedModel.publisher || "-") + " · v" + (root.selectedModel.version || "-")
+                                    + " · " + (root.selectedModel.published || "-")
                                   : "自定义 Loader，可配置存储类型和授权方案"
                             color: Theme.textMuted
-                            font.pixelSize: Theme.fs(10)
+                            font.pixelSize: Theme.fs(9)
                             elide: Text.ElideRight
                         }
                         Rectangle { width: parent.width; height: 1; color: Theme.divider }
-
-                        Text { text: "存储类型"; color: Theme.textMuted; font.pixelSize: Theme.fs(10) }
-                        ComboBox {
-                            id: storageCombo
-                            width: parent.width; height: 30
-                            model: root.storageOptions
-                            currentIndex: Math.max(0, root.storageOptions.indexOf(root.storage))
-                            enabled: !root.fromPacket
-                            opacity: root.fromPacket ? 0.45 : 1
-                            onActivated: root.storage = root.storageOptions[index]
-                            background: Rectangle {
-                                radius: Theme.r8
-                                color: Theme.panel
-                                border.width: 1
-                                border.color: root.fromPacket ? Theme.border : Theme.alpha(Theme.accent, 0.55)
+                        Text { text: "配置"; color: Theme.textMuted; font.pixelSize: Theme.fs(10) }
+                        Row {
+                            width: parent.width
+                            spacing: 10
+                            Column {
+                                width: (parent.width - 10) / 2
+                                spacing: 4
+                                Text { text: "存储类型"; color: Theme.textMuted; font.pixelSize: Theme.fs(9) }
+                                ComboBox {
+                                    id: storageCombo
+                                    width: parent.width; height: 30
+                                    model: root.storageOptions
+                                    currentIndex: Math.max(0, root.storageOptions.indexOf(root.storage))
+                                    enabled: !root.fromPacket
+                                    opacity: root.fromPacket ? 0.45 : 1
+                                    onActivated: root.storage = root.storageOptions[index]
+                                    background: Rectangle { radius: Theme.r8; color: Theme.panel; border.width: 1; border.color: root.fromPacket ? Theme.border : Theme.alpha(Theme.accent, 0.55) }
+                                    contentItem: Text { leftPadding: 8; text: storageCombo.currentText; color: Theme.text; font.pixelSize: Theme.fs(11); verticalAlignment: Text.AlignVCenter }
+                                }
                             }
-                            contentItem: Text {
-                                leftPadding: 8
-                                text: storageCombo.currentText
-                                color: Theme.text
-                                font.pixelSize: Theme.fs(11)
-                                verticalAlignment: Text.AlignVCenter
-                            }
-                        }
-
-                        Text { text: "授权方案"; color: Theme.textMuted; font.pixelSize: Theme.fs(10) }
-                        ComboBox {
-                            id: authCombo
-                            width: parent.width; height: 30
-                            model: root.authOptions
-                            currentIndex: Math.max(0, root.authOptions.indexOf(root.auth))
-                            enabled: !root.fromPacket
-                            opacity: root.fromPacket ? 0.45 : 1
-                            onActivated: root.auth = root.authOptions[index]
-                            background: Rectangle {
-                                radius: Theme.r8
-                                color: Theme.panel
-                                border.width: 1
-                                border.color: root.fromPacket ? Theme.border : Theme.alpha(Theme.accent, 0.55)
-                            }
-                            contentItem: Text {
-                                leftPadding: 8
-                                text: authCombo.currentText
-                                color: Theme.text
-                                font.pixelSize: Theme.fs(11)
-                                verticalAlignment: Text.AlignVCenter
+                            Column {
+                                width: (parent.width - 10) / 2
+                                spacing: 4
+                                Text { text: "授权方案"; color: Theme.textMuted; font.pixelSize: Theme.fs(9) }
+                                ComboBox {
+                                    id: authCombo
+                                    width: parent.width; height: 30
+                                    model: root.authOptions
+                                    currentIndex: Math.max(0, root.authOptions.indexOf(root.auth))
+                                    enabled: !root.fromPacket
+                                    opacity: root.fromPacket ? 0.45 : 1
+                                    onActivated: root.auth = root.authOptions[index]
+                                    background: Rectangle { radius: Theme.r8; color: Theme.panel; border.width: 1; border.color: root.fromPacket ? Theme.border : Theme.alpha(Theme.accent, 0.55) }
+                                    contentItem: Text { leftPadding: 8; text: authCombo.currentText; color: Theme.text; font.pixelSize: Theme.fs(11); verticalAlignment: Text.AlignVCenter }
+                                }
                             }
                         }
-
                         Text {
                             width: parent.width
                             text: root.fromPacket
-                                  ? "资源包机型已锁定：存储类型 / 授权方案由资源包决定，不能修改。"
+                                  ? "资源包机型已锁定：存储类型 / 授权方案由资源包决定。"
                                   : "本地文件：可自由修改存储类型和授权方案。"
                             color: root.fromPacket ? Theme.warning : Theme.success
                             font.pixelSize: Theme.fs(9)
                             wrapMode: Text.Wrap
                         }
-
                         Text {
                             width: parent.width
                             text: "Loader   " + (root.fromPacket ? (root.selectedModel.Loader || "—") : (root.localPath || "—"))
@@ -402,7 +396,7 @@ Item {
         }
     }
 
-    FileDialog {
+    AppFileDialog {
         id: localDialog
         title: "选择本地引导文件"
         nameFilters: ["引导文件 (*.mbn *.elf *.bin *.devprg)", "所有文件 (*.*)"]

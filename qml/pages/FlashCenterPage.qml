@@ -648,7 +648,7 @@ Item {
         }
     }
 
-    FileDialog {
+    AppFileDialog {
         id: gptDialog
         title: "选择磁盘镜像"
         nameFilters: ["磁盘镜像 (*.img *.bin *.raw)", "所有文件 (*.*)"]

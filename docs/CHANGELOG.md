@@ -1,3 +1,10 @@
+## v0.5.1
+
+- 修复全志 FEL A133 握手：`AWUSBFEX` 版本包以 `AWUS` 开头，旧代码误判为 ACK 丢弃
+- FEL_VERSION 严格按 sunxi-tools 顺序执行：write request → ACK → read(32) → data → ACK → status
+- 增加 ACK 与版本数据混合包的回归测试（13B ACK / 32B AWUSBFEX / 45B 混合）
+- 握手失败提示明确要求断开设备 DC 电源，而不是只拔 USB
+
 ## v0.5.0
 
 - 新增安卓工具独立入口：左侧“安卓”，卡片式 Root / ADB / Fastboot / 应用 / 投屏 / TWRP / 备份

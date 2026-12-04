@@ -282,14 +282,14 @@ Window {
                     Text {
                         text: "XMF Flash Tool"
                         color: Theme.sectionText
-                        font.pixelSize: 12
+                        font.pixelSize: Theme.fs(12)
                         font.weight: Font.DemiBold
                         anchors.verticalCenter: parent.verticalCenter
                     }
                     Text {
                         text: "v" + App.version
                         color: Theme.sectionMuted
-                        font.pixelSize: 10
+                        font.pixelSize: Theme.fs(10)
                         anchors.verticalCenter: parent.verticalCenter
                     }
                     Rectangle {
@@ -301,7 +301,7 @@ Window {
                             anchors.centerIn: parent
                             text: "管理员"
                             color: Theme.warning
-                            font.pixelSize: 9
+                            font.pixelSize: Theme.fs(9)
                         }
                         anchors.verticalCenter: parent.verticalCenter
                     }
@@ -427,7 +427,7 @@ Window {
                     Text {
                         text: "端口 " + App.flashPorts.length
                         color: Theme.sectionMuted
-                        font.pixelSize: 10
+                        font.pixelSize: Theme.fs(10)
                         anchors.verticalCenter: parent.verticalCenter
                     }
                     AppButton {
@@ -448,7 +448,7 @@ Window {
                             anchors.centerIn: parent
                             text: (App.deviceDetecting ? "正在检测设备" : (App.deviceMode.label || "未检测到设备")) + " ▾"
                             color: App.deviceMode.mode === "none" ? Theme.sectionMuted : Theme.sectionText
-                            font.pixelSize: 11
+                            font.pixelSize: Theme.fs(11)
                             font.weight: Font.DemiBold
                         }
                         MouseArea {
@@ -461,7 +461,7 @@ Window {
                     Text {
                         text: "存储 自动"
                         color: Theme.sectionMuted
-                        font.pixelSize: 10
+                        font.pixelSize: Theme.fs(10)
                         anchors.verticalCenter: parent.verticalCenter
                     }
                 }
@@ -519,7 +519,7 @@ Window {
                                         anchors.horizontalCenter: parent.horizontalCenter
                                         text: modelData.label
                                         color: win.currentPage === modelData.key ? Theme.accent : "#9C9182"
-                                        font.pixelSize: 9
+                                        font.pixelSize: Theme.fs(9)
                                     }
                                 }
                                 MouseArea {
@@ -579,7 +579,7 @@ Window {
                                     text: stack.depth === 1 ? "刷机台" : ("刷机台 / " + win.pageLabel(win.currentPage))
                                     onTextChanged: crumbFade.restart()
                                     color: stack.depth === 1 ? Theme.text : Theme.textMuted
-                                    font.pixelSize: 11
+                                    font.pixelSize: Theme.fs(11)
                                     font.weight: stack.depth === 1 ? Font.DemiBold : Font.Normal
                                     anchors.verticalCenter: parent.verticalCenter
                                 }
@@ -587,7 +587,7 @@ Window {
                                     visible: stack.depth === 1
                                     text: "分区 " + console.rows.length + " · 已选 " + console.selectedRows.length
                                     color: Theme.textMuted
-                                    font.pixelSize: 10
+                                    font.pixelSize: Theme.fs(10)
                                     anchors.verticalCenter: parent.verticalCenter
                                 }
                             }
@@ -605,13 +605,13 @@ Window {
                                 Text {
                                     text: App.deviceMode.label || "未连接设备"
                                     color: Theme.textMuted
-                                    font.pixelSize: 10
+                                    font.pixelSize: Theme.fs(10)
                                 }
                                 Rectangle { width: 1; height: 12; color: Theme.divider }
                                 Text {
                                     text: App.activeTasks.length > 0 ? "任务 " + App.activeTasks.length : "就绪"
                                     color: App.activeTasks.length > 0 ? Theme.accent : Theme.textMuted
-                                    font.pixelSize: 10
+                                    font.pixelSize: Theme.fs(10)
                                 }
                             }
 
@@ -628,39 +628,43 @@ Window {
                             x: 8
                             width: parent.width - 16
                             height: parent.height - overlayBar.height
+                            // One page-motion language: 220ms, 18px slide +
+                            // subtle fade. Push/pop/replace use the same
+                            // easing and distance so navigation feels coherent.
                             pushEnter: Transition {
                                 ParallelAnimation {
-                                    NumberAnimation { property: "x"; from: 30; to: 0; duration: Theme.animations ? 260 : 0; easing.type: Easing.OutQuint }
-                                    NumberAnimation { property: "scale"; from: 0.996; to: 1; duration: Theme.animations ? 260 : 0; easing.type: Easing.OutQuint }
+                                    NumberAnimation { property: "x"; from: 18; to: 0; duration: Theme.animations ? 220 : 0; easing.type: Easing.OutCubic }
+                                    NumberAnimation { property: "opacity"; from: 0.65; to: 1; duration: Theme.animations ? 220 : 0; easing.type: Easing.OutCubic }
                                 }
                             }
                             pushExit: Transition {
                                 ParallelAnimation {
-                                    NumberAnimation { property: "x"; from: 0; to: -12; duration: Theme.animations ? 260 : 0; easing.type: Easing.OutQuint }
-                                    NumberAnimation { property: "opacity"; from: 1; to: 0.55; duration: Theme.animations ? 260 : 0; easing.type: Easing.OutCubic }
+                                    NumberAnimation { property: "x"; from: 0; to: -12; duration: Theme.animations ? 220 : 0; easing.type: Easing.OutCubic }
+                                    NumberAnimation { property: "opacity"; from: 1; to: 0.6; duration: Theme.animations ? 220 : 0; easing.type: Easing.OutCubic }
                                 }
                             }
                             popEnter: Transition {
                                 ParallelAnimation {
-                                    NumberAnimation { property: "opacity"; from: 0.45; to: 1; duration: Theme.animations ? 170 : 0; easing.type: Easing.OutCubic }
-                                    NumberAnimation { property: "x"; from: -16; to: 0; duration: Theme.animations ? 170 : 0; easing.type: Easing.OutCubic }
+                                    NumberAnimation { property: "x"; from: -18; to: 0; duration: Theme.animations ? 220 : 0; easing.type: Easing.OutCubic }
+                                    NumberAnimation { property: "opacity"; from: 0.65; to: 1; duration: Theme.animations ? 220 : 0; easing.type: Easing.OutCubic }
                                 }
                             }
                             popExit: Transition {
                                 ParallelAnimation {
-                                    NumberAnimation { property: "x"; from: 0; to: 24; duration: Theme.animations ? 240 : 0; easing.type: Easing.OutQuint }
-                                    NumberAnimation { property: "opacity"; from: 1; to: 0.55; duration: Theme.animations ? 240 : 0; easing.type: Easing.OutCubic }
+                                    NumberAnimation { property: "x"; from: 0; to: 12; duration: Theme.animations ? 220 : 0; easing.type: Easing.OutCubic }
+                                    NumberAnimation { property: "opacity"; from: 1; to: 0.6; duration: Theme.animations ? 220 : 0; easing.type: Easing.OutCubic }
                                 }
                             }
                             replaceEnter: Transition {
                                 ParallelAnimation {
-                                    NumberAnimation { property: "x"; from: 18; to: 0; duration: Theme.animations ? 230 : 0; easing.type: Easing.OutQuint }
+                                    NumberAnimation { property: "x"; from: 18; to: 0; duration: Theme.animations ? 220 : 0; easing.type: Easing.OutCubic }
+                                    NumberAnimation { property: "opacity"; from: 0.65; to: 1; duration: Theme.animations ? 220 : 0; easing.type: Easing.OutCubic }
                                 }
                             }
                             replaceExit: Transition {
                                 ParallelAnimation {
-                                    NumberAnimation { property: "x"; from: 0; to: -8; duration: Theme.animations ? 230 : 0; easing.type: Easing.OutQuint }
-                                    NumberAnimation { property: "opacity"; from: 1; to: 0.6; duration: Theme.animations ? 230 : 0; easing.type: Easing.OutCubic }
+                                    NumberAnimation { property: "x"; from: 0; to: -12; duration: Theme.animations ? 220 : 0; easing.type: Easing.OutCubic }
+                                    NumberAnimation { property: "opacity"; from: 1; to: 0.6; duration: Theme.animations ? 220 : 0; easing.type: Easing.OutCubic }
                                 }
                             }
                             initialItem: FlashConsolePage {
@@ -690,33 +694,33 @@ Window {
                     Text {
                         text: "设备: " + (App.deviceInfo.serial || App.deviceInfo.model || "—")
                         color: Theme.textSub
-                        font.pixelSize: 10
+                        font.pixelSize: Theme.fs(10)
                     }
                     Text {
                         text: "BL: " + (App.deviceInfo.bootloader || "—")
                         color: Theme.textSub
-                        font.pixelSize: 10
+                        font.pixelSize: Theme.fs(10)
                     }
                     Text {
                         text: "槽位: " + (App.deviceInfo.slot || "—")
                         color: Theme.textSub
-                        font.pixelSize: 10
+                        font.pixelSize: Theme.fs(10)
                     }
                     Text {
                         visible: App.usbSpeedText.length > 0
                         text: App.usbSpeedText
                         color: Theme.accent
-                        font.pixelSize: 10
+                        font.pixelSize: Theme.fs(10)
                     }
                     Text {
                         text: "端口: " + App.flashPorts.length
                         color: Theme.textMuted
-                        font.pixelSize: 10
+                        font.pixelSize: Theme.fs(10)
                     }
                     Text {
                         text: "引导包: " + App.packets.packets.length
                         color: Theme.textMuted
-                        font.pixelSize: 10
+                        font.pixelSize: Theme.fs(10)
                     }
                 }
 
@@ -728,12 +732,12 @@ Window {
                     Text {
                         text: App.activeTasks.length > 0 ? "任务 " + App.activeTasks.length : "就绪"
                         color: App.activeTasks.length > 0 ? Theme.accent : Theme.textMuted
-                        font.pixelSize: 10
+                        font.pixelSize: Theme.fs(10)
                     }
                     Text {
                         text: "XMF v" + App.version
                         color: Theme.textMuted
-                        font.pixelSize: 10
+                        font.pixelSize: Theme.fs(10)
                     }
                 }
             }
@@ -821,13 +825,13 @@ Window {
                 Text {
                     text: "还有 " + App.activeTasks.length + " 个任务正在运行"
                     color: Theme.text
-                    font.pixelSize: 14
+                    font.pixelSize: Theme.fs(14)
                     font.weight: Font.DemiBold
                 }
                 Text {
                     text: "刷写过程中退出可能导致设备异常，确定要退出吗？"
                     color: Theme.textMuted
-                    font.pixelSize: 11
+                    font.pixelSize: Theme.fs(11)
                     wrapMode: Text.Wrap
                     width: parent.width
                 }
@@ -881,7 +885,7 @@ Window {
                     readOnly: true
                     wrapMode: TextArea.Wrap
                     color: Theme.text
-                    font.pixelSize: 12
+                    font.pixelSize: Theme.fs(12)
                     background: null
                     textFormat: TextEdit.PlainText
                     text: "XMF Flash Tool 仅供学习研究与个人设备维护使用。\n\n"
@@ -903,7 +907,7 @@ Window {
                 CheckBox {
                     id: agreeCheck
                     text: "我已阅读并同意以上免责声明"
-                    font.pixelSize: 11
+                    font.pixelSize: Theme.fs(11)
                     anchors.left: parent.left
                     anchors.verticalCenter: parent.verticalCenter
                 }
@@ -1043,7 +1047,7 @@ Window {
                 Text {
                     text: "永久免费声明"
                     color: Theme.text
-                    font.pixelSize: 22
+                    font.pixelSize: Theme.fs(22)
                     font.bold: true
                 }
                 Rectangle { width: parent.width; height: 2; color: Theme.accent }
@@ -1051,7 +1055,7 @@ Window {
                     width: parent.width
                     text: App.freeNoticeText
                     color: Theme.textSub
-                    font.pixelSize: 12
+                    font.pixelSize: Theme.fs(12)
                     lineHeight: 1.45
                     wrapMode: Text.WordWrap
                 }
@@ -1060,7 +1064,7 @@ Window {
                     width: parent.width
                     text: "此弹窗每次启动都会显示，必须确认后才能继续使用。"
                     color: Theme.warning
-                    font.pixelSize: 11
+                    font.pixelSize: Theme.fs(11)
                 }
                 Row {
                     width: parent.width
@@ -1113,21 +1117,21 @@ Window {
                 Text {
                     text: "发现新版本"
                     color: Theme.text
-                    font.pixelSize: 17
+                    font.pixelSize: Theme.fs(17)
                     font.bold: true
                 }
                 Text {
                     width: parent.width
                     text: "当前版本 " + App.version + "，最新版本 " + App.latestVersion + "。"
                     color: Theme.textSub
-                    font.pixelSize: 12
+                    font.pixelSize: Theme.fs(12)
                     wrapMode: Text.WordWrap
                 }
                 Text {
                     width: parent.width
                     text: "建议前往 GitHub Release 下载最新安装包。"
                     color: Theme.textMuted
-                    font.pixelSize: 11
+                    font.pixelSize: Theme.fs(11)
                     wrapMode: Text.WordWrap
                 }
                 Item { width: 1; height: 4 }
@@ -1178,14 +1182,14 @@ Window {
                 Text {
                     text: "无法查询最新版本"
                     color: Theme.text
-                    font.pixelSize: 17
+                    font.pixelSize: Theme.fs(17)
                     font.bold: true
                 }
                 Text {
                     width: parent.width
                     text: "请点击下方按钮前往 GitHub 查询最新版本。"
                     color: Theme.textSub
-                    font.pixelSize: 12
+                    font.pixelSize: Theme.fs(12)
                     wrapMode: Text.WordWrap
                 }
                 Item { width: 1; height: 6 }

@@ -315,7 +315,7 @@ Item {
         }
     }
 
-    FileDialog {
+    AppFileDialog {
         id: fileDialog
         title: "添加文件（可多选）"
         nameFilters: ["镜像与固件 (*.img *.bin *.tgz *.tar.gz *.zip *.pac *.elf *.mbn *.xml *.txt)", "所有文件 (*.*)"]
@@ -325,7 +325,7 @@ Item {
         }
     }
 
-    FolderDialog {
+    AppFolderDialog {
         id: folderDialog
         title: "选择包含镜像/固件的文件夹"
         onAccepted: {

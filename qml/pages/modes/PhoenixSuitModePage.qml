@@ -308,7 +308,7 @@ RowLayout {
         }
     }
 
-    FileDialog {
+    AppFileDialog {
         id: firmwareDialog
         title: "选择全志固件"
         nameFilters: [

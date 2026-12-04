@@ -260,18 +260,18 @@ Item {
         MenuItem { text: "重启到 Recovery"; onTriggered: page.openTool("qcom.flow.reboot", { target: "recovery" }) }
         MenuItem { text: "重启到 9008"; onTriggered: page.openTool("qcom.flow.reboot", { target: "9008" }) }
     }
-    FileDialog {
+    AppFileDialog {
         id: xmlDialog
         title: "选择 rawprogram XML"
         nameFilters: ["XML (*.xml)", "所有文件 (*.*)"]
         onAccepted: page.loadXml(String(selectedFile).replace(/^file:\/\/\//, "").replace(/\//g, "\\"))
     }
-    FolderDialog {
+    AppFolderDialog {
         id: imageDirDialog
         title: "选择包含分区镜像的目录"
         onAccepted: page.mapDirectory(String(selectedFolder).replace(/^file:\/\/\//, "").replace(/\//g, "\\"))
     }
-    FileDialog {
+    AppFileDialog {
         id: imageDialog
         title: "选择该分区的镜像"
         nameFilters: ["镜像 (*.img *.bin *.raw)", "所有文件 (*.*)"]
@@ -280,7 +280,7 @@ Item {
             if (page.pendingRow >= 0) table.setFile(page.pendingRow, path)
         }
     }
-    FileDialog {
+    AppFileDialog {
         id: loaderDialog
         title: "选择 Qualcomm Firehose programmer"
         nameFilters: ["Loader (*.mbn *.elf *.bin *.devprg)", "所有文件 (*.*)"]

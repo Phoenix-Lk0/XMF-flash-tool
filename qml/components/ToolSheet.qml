@@ -264,13 +264,13 @@ Item {
                             width: parent.width
                         }
 
-                        FileDialog {
+                        AppFileDialog {
                             id: fileDlg
                             title: fieldColumn.f.label || "选择文件"
                             nameFilters: ["所有文件 (*.*)"]
                             onAccepted: sheet.setValue(fieldColumn.f.key, String(selectedFile).replace(/^file:\/\/\//, "").replace(/\//g, "\\"))
                         }
-                        FolderDialog {
+                        AppFolderDialog {
                             id: folderDlg
                             title: fieldColumn.f.label || "选择目录"
                             onAccepted: sheet.setValue(fieldColumn.f.key, String(selectedFolder).replace(/^file:\/\/\//, "").replace(/\//g, "\\"))
