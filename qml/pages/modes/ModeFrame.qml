@@ -80,7 +80,7 @@ Item {
                 spacing: 12
 
                 AppButton {
-                    text: "返回"
+                    text: App.translate("返回", App.language)
                     icon: "arrow-left"
                     kind: 2
                     small: true
@@ -113,7 +113,7 @@ Item {
                     Row {
                         spacing: 8
                         Text {
-                            text: root.title
+                            text: App.translate(root.title, App.language)
                             color: Theme.text
                             font.pixelSize: Theme.fs(19)
                             font.weight: Font.DemiBold
@@ -141,7 +141,7 @@ Item {
 
                     Text {
                         width: parent.width
-                        text: root.subtitle
+                        text: App.translate(root.subtitle, App.language)
                         color: Theme.textMuted
                         font.pixelSize: Theme.fs(11)
                         elide: Text.ElideRight
@@ -232,7 +232,7 @@ Item {
 
                     Text {
                         anchors.centerIn: parent
-                        text: "已加载"
+                        text: App.translate("已加载", App.language)
                         color: Theme.success
                         font.pixelSize: Theme.fs(9)
                         font.weight: Font.DemiBold
@@ -240,7 +240,7 @@ Item {
                 }
 
                 AppButton {
-                    text: "浏览"
+                    text: App.translate("浏览", App.language)
                     icon: "folder-open"
                     kind: 1
                     small: true
@@ -376,7 +376,7 @@ Item {
 
                     Text {
                         Layout.fillWidth: true
-                        text: "设备代号 " + root.deviceCode + "     BL 状态 " + root.bootloaderText
+                        text: App.translate("设备代号 ", App.language) + root.deviceCode + "     BL 状态 " + root.bootloaderText
                               + "     当前槽位 " + root.slotText
                         color: Theme.textMuted
                         font.pixelSize: Theme.fs(10)
@@ -384,7 +384,7 @@ Item {
                     }
 
                     Text {
-                        text: "工作台 · 刷写后端已接入（Fastboot）"
+                        text: App.translate("工作台 · 刷写后端已接入（Fastboot）", App.language)
                         color: Theme.textMuted
                         font.pixelSize: Theme.fs(10)
                     }

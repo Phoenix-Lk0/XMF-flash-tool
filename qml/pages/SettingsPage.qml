@@ -26,12 +26,12 @@ Item {
 
             PageHeader {
                 width: parent.width
-                title: "设置"
-                subtitle: "外观、日志与刷机行为"
+                title: App.translate("设置", App.language)
+                subtitle: App.translate("外观、日志与刷机行为", App.language)
                 icon: "settings"
 
                 AppButton {
-                    text: "打开数据目录"
+                    text: App.translate("打开数据目录", App.language)
                     icon: "folder-open"
                     kind: 1
                     small: true
@@ -41,14 +41,14 @@ Item {
 
             Row {
                 width: parent.width
-                height: 242
+                height: 300
                 spacing: 12
 
                 GlassSurface {
                     width: parent.width * 0.58 - 6
-                    height: 242
-                    title: "外观"
-                    hint: "主题"
+                    height: 300
+                    title: App.translate("外观", App.language)
+                    hint: App.translate("主题", App.language)
 
                     Column {
                         anchors.fill: parent
@@ -56,8 +56,8 @@ Item {
 
                         SettingsRow {
                             width: parent.width
-                            title: "界面动画"
-                            desc: "页面切换与进度动画"
+                            title: App.translate("界面动画", App.language)
+                            desc: App.translate("页面切换与进度动画", App.language)
 
                             SettingToggle {
                                 checked: App.settings.animations
@@ -67,11 +67,13 @@ Item {
 
                         SettingsRow {
                             width: parent.width
-                            title: "缓存与自检"
-                            desc: "缓存 " + App.formatBytes(App.cacheSize()) + " · 校验内置工具"
+                            title: App.translate("缓存与自检", App.language)
+                            desc: App.language.startsWith("en")
+                                  ? "Cache " + App.formatBytes(App.cacheSize()) + " · verify bundled tools"
+                                  : App.translate("缓存 ", App.language) + App.formatBytes(App.cacheSize()) + " · 校验内置工具"
 
                             AppButton {
-                                text: "运行自检"
+                                text: App.translate("运行自检", App.language)
                                 kind: 1
                                 small: true
                                 onClicked: {
@@ -80,7 +82,7 @@ Item {
                                 }
                             }
                             AppButton {
-                                text: "清理缓存"
+                                text: App.translate("清理缓存", App.language)
                                 kind: 1
                                 small: true
                                 onClicked: {
@@ -94,8 +96,8 @@ Item {
 
                         SettingsRow {
                             width: parent.width
-                            title: "日志级别"
-                            desc: "低于该级别不再记录"
+                            title: App.translate("日志级别", App.language)
+                            desc: App.translate("低于该级别不再记录", App.language)
 
                             ComboBox {
                                 id: logLevelCombo
@@ -130,27 +132,53 @@ Item {
 
                         SettingsRow {
                             width: parent.width
-                            title: "外观主题"
-                            desc: "浅色 / 深色 / 跟随系统"
+                            title: App.translate("外观主题", App.language)
+                            desc: App.translate("浅色 / 深色 / 跟随系统", App.language)
                             showDivider: false
 
                             AppButton {
-                                text: "深色"
+                                text: App.translate("深色", App.language)
                                 kind: App.settings.themeMode === "dark" ? 0 : 1
                                 small: true
                                 onClicked: App.settings.themeMode = "dark"
                             }
                             AppButton {
-                                text: "浅色"
+                                text: App.translate("浅色", App.language)
                                 kind: App.settings.themeMode === "light" ? 0 : 1
                                 small: true
                                 onClicked: App.settings.themeMode = "light"
                             }
                             AppButton {
-                                text: "跟随系统"
+                                text: App.translate("跟随系统", App.language)
                                 kind: App.settings.themeMode === "auto" ? 0 : 1
                                 small: true
                                 onClicked: App.settings.themeMode = "auto"
+                            }
+                        }
+
+                        SettingsRow {
+                            width: parent.width
+                            title: App.translate("界面语言", App.language)
+                            desc: App.translate("自动跟随系统，或手动切换", App.language)
+                            showDivider: false
+
+                            AppButton {
+                                text: App.translate("自动", App.language)
+                                kind: App.languageMode === "auto" ? 0 : 1
+                                small: true
+                                onClicked: App.setLanguage("auto")
+                            }
+                            AppButton {
+                                text: App.translate("中文", App.language)
+                                kind: App.languageMode === "zh" ? 0 : 1
+                                small: true
+                                onClicked: App.setLanguage("zh")
+                            }
+                            AppButton {
+                                text: "English"
+                                kind: App.languageMode === "en" ? 0 : 1
+                                small: true
+                                onClicked: App.setLanguage("en")
                             }
                         }
                     }
@@ -164,8 +192,8 @@ Item {
                     GlassSurface {
                         width: parent.width
                         height: 138
-                        title: "刷机行为"
-                        hint: "写入确认"
+                        title: App.translate("刷机行为", App.language)
+                        hint: App.translate("写入确认", App.language)
 
                         Column {
                             anchors.fill: parent
@@ -173,8 +201,8 @@ Item {
 
                             SettingsRow {
                                 width: parent.width
-                                title: "危险操作二次确认"
-                                desc: "擦除、格机前确认"
+                                title: App.translate("危险操作二次确认", App.language)
+                                desc: App.translate("擦除、格机前确认", App.language)
 
                                 SettingToggle {
                                     checked: App.settings.confirmDangerous
@@ -184,8 +212,8 @@ Item {
 
                             SettingsRow {
                                 width: parent.width
-                                title: "自动刷新端口"
-                                desc: "插拔设备时自动刷新"
+                                title: App.translate("自动刷新端口", App.language)
+                                desc: App.translate("插拔设备时自动刷新", App.language)
                                 showDivider: false
 
                                 SettingToggle {
@@ -199,7 +227,7 @@ Item {
                     GlassSurface {
                         width: parent.width
                         height: 92
-                        title: "下载目录"
+                        title: App.translate("下载目录", App.language)
 
                         Item {
                             anchors.fill: parent
@@ -208,7 +236,7 @@ Item {
                                 anchors.left: parent.left
                                 anchors.leftMargin: 16
                                 anchors.verticalCenter: parent.verticalCenter
-                                text: "下载目录"
+                                text: App.translate("下载目录", App.language)
                                 color: Theme.text
                                 font.pixelSize: Theme.fs(13)
                                 font.weight: Font.DemiBold
@@ -237,7 +265,7 @@ Item {
                                     }
                                 }
                                 AppButton {
-                                    text: "更改"
+                                    text: App.translate("更改", App.language)
                                     kind: 1
                                     small: true
                                     onClicked: dirDialog.open()
@@ -286,7 +314,7 @@ Item {
                     }
                     Item { width: Math.max(0, parent.width - 640); height: 1 }
                     AppButton {
-                        text: "日志目录"
+                        text: App.translate("日志目录", App.language)
                         icon: "file-text"
                         kind: 1
                         small: true
@@ -294,7 +322,7 @@ Item {
                         onClicked: App.openPath(App.dataPath)
                     }
                     AppButton {
-                        text: "检查更新"
+                        text: App.translate("检查更新", App.language)
                         icon: "refresh-cw"
                         kind: 1
                         small: true
@@ -308,7 +336,7 @@ Item {
 
     AppFolderDialog {
         id: dirDialog
-        title: "选择固件下载目录"
+        title: App.translate("选择固件下载目录", App.language)
         onAccepted: App.settings.downloadDir =
                     String(selectedFolder).replace(/^file:\/\/\//, "").replace(/\//g, "\\")
     }

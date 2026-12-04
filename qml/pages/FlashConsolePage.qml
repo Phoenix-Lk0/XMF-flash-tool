@@ -280,7 +280,7 @@ Item {
                 width: parent.width - logPanel.width
                 height: parent.height
                 radius: 0
-                title: "分区表"
+                title: App.translate("分区表", App.language)
                 hint: page.rows.length > 0 ? page.rows.length + " 个分区 · " + page.selectedRows.length + " 已选" : "未读取"
 
                 Column {
@@ -304,7 +304,7 @@ Item {
                                 anchors.fill: parent
                                 anchors.leftMargin: 8
                                 anchors.rightMargin: 8
-                                placeholderText: "请输入分区名称筛选…"
+                                placeholderText: App.translate("请输入分区名称筛选…", App.language)
                                 color: Theme.text
                                 font.pixelSize: Theme.fs(11)
                                 background: null
@@ -313,19 +313,19 @@ Item {
                             }
                         }
                         AppButton {
-                            text: "读分区表"
+                            text: App.translate("读分区表", App.language)
                             kind: 1
                             small: true
                             onClicked: page.readPartitions()
                         }
                         AppButton {
-                            text: "检测"
+                            text: App.translate("检测", App.language)
                             kind: 2
                             small: true
                             onClicked: page.openPreflight("write")
                         }
                         AppButton {
-                            text: "全部取消"
+                            text: App.translate("全部取消", App.language)
                             kind: 2
                             small: true
                             onClicked: {
@@ -356,10 +356,10 @@ Item {
                                 onToggled: function(value) { page.setAllSelected(value) }
                             }
                         }
-                        Text { width: parent.width * 0.30; text: "分区"; color: Theme.textMuted; font.pixelSize: Theme.fs(10) }
-                        Text { width: parent.width * 0.15; text: "大小"; color: Theme.textMuted; font.pixelSize: Theme.fs(10) }
-                        Text { width: parent.width * 0.15; text: "操作"; color: Theme.textMuted; font.pixelSize: Theme.fs(10) }
-                        Text { width: parent.width * 0.36; text: "文件路径（双击选择镜像）"; color: Theme.textMuted; font.pixelSize: Theme.fs(10) }
+                        Text { width: parent.width * 0.30; text: App.translate("分区", App.language); color: Theme.textMuted; font.pixelSize: Theme.fs(10) }
+                        Text { width: parent.width * 0.15; text: App.translate("大小", App.language); color: Theme.textMuted; font.pixelSize: Theme.fs(10) }
+                        Text { width: parent.width * 0.15; text: App.translate("操作", App.language); color: Theme.textMuted; font.pixelSize: Theme.fs(10) }
+                        Text { width: parent.width * 0.36; text: App.translate("文件路径（双击选择镜像）", App.language); color: Theme.textMuted; font.pixelSize: Theme.fs(10) }
                     }
 
                     Item {
@@ -474,20 +474,20 @@ Item {
                                 spacing: 1
                                 anchors.verticalCenter: parent.verticalCenter
                                 Text {
-                                    text: "未读取分区表"
+                                    text: App.translate("未读取分区表", App.language)
                                     color: Theme.text
                                     font.pixelSize: Theme.fs(12)
                                     font.weight: Font.DemiBold
                                 }
                                 Text {
-                                    text: "连接 Fastboot 或开启 ADB 调试后读取；也可把固件 / 镜像拖入本页。"
+                                    text: App.translate("连接 Fastboot 或开启 ADB 调试后读取；也可把固件 / 镜像拖入本页。", App.language)
                                     color: Theme.textMuted
                                     font.pixelSize: Theme.fs(10)
                                 }
                             }
                             Item { width: Math.max(0, parent.width - 620); height: 1 }
                             AppButton {
-                                text: "读分区表"
+                                text: App.translate("读分区表", App.language)
                                 kind: 1
                                 small: true
                                 anchors.verticalCenter: parent.verticalCenter
@@ -504,7 +504,7 @@ Item {
                 width: Math.max(280, Math.min(420, parent.width * 0.28))
                 height: parent.height
                 radius: 0
-                title: "执行日志"
+                title: App.translate("执行日志", App.language)
                 hint: (App.deviceDetecting ? "正在检测设备" : (App.deviceMode.label || "未检测到设备")) + " · " + logList.count + " 条"
 
                 Column {
@@ -550,13 +550,13 @@ Item {
                         height: 28
                         spacing: 6
                         AppButton {
-                            text: "保存日志"
+                            text: App.translate("保存日志", App.language)
                             kind: 1
                             small: true
                             onClicked: saveLogDialog.open()
                         }
                         AppButton {
-                            text: "清空"
+                            text: App.translate("清空", App.language)
                             kind: 2
                             small: true
                             onClicked: App.clearLogs()
@@ -573,8 +573,8 @@ Item {
             width: parent.width
             height: Math.max(150, Math.min(176, parent.height * 0.24))
             Behavior on height { NumberAnimation { duration: Theme.animations ? 180 : 0; easing.type: Easing.OutCubic } }
-            title: "引导与固件"
-            hint: "免授权引导文件 / 线刷包"
+            title: App.translate("引导与固件", App.language)
+            hint: App.translate("免授权引导文件 / 线刷包", App.language)
 
             Column {
                 anchors.fill: parent
@@ -585,7 +585,7 @@ Item {
                     width: parent.width
                     height: 26
                     spacing: 6
-                    Text { width: 70; text: "引导文件"; color: Theme.textMuted; font.pixelSize: Theme.fs(10); anchors.verticalCenter: parent.verticalCenter }
+                    Text { width: 70; text: App.translate("引导文件", App.language); color: Theme.textMuted; font.pixelSize: Theme.fs(10); anchors.verticalCenter: parent.verticalCenter }
                     Rectangle {
                         width: parent.width - 330
                         height: 26
@@ -605,15 +605,15 @@ Item {
                             verticalAlignment: Text.AlignVCenter
                         }
                     }
-                    AppButton { text: "浏览"; kind: 1; small: true; onClicked: guideDialog.open() }
-                    AppButton { text: "从引导包提取"; kind: 1; small: true; onClicked: guideOverlay.visible = true }
+                    AppButton { text: App.translate("浏览", App.language); kind: 1; small: true; onClicked: guideDialog.open() }
+                    AppButton { text: App.translate("从引导包提取", App.language); kind: 1; small: true; onClicked: guideOverlay.visible = true }
                 }
 
                 Row {
                     width: parent.width
                     height: 26
                     spacing: 6
-                    Text { width: 70; text: "线刷包"; color: Theme.textMuted; font.pixelSize: Theme.fs(10); anchors.verticalCenter: parent.verticalCenter }
+                    Text { width: 70; text: App.translate("线刷包", App.language); color: Theme.textMuted; font.pixelSize: Theme.fs(10); anchors.verticalCenter: parent.verticalCenter }
                     Rectangle {
                         width: parent.width - 330
                         height: 26
@@ -633,9 +633,9 @@ Item {
                             verticalAlignment: Text.AlignVCenter
                         }
                     }
-                    AppButton { text: "浏览"; kind: 1; small: true; onClicked: firmwareDialog.open() }
+                    AppButton { text: App.translate("浏览", App.language); kind: 1; small: true; onClicked: firmwareDialog.open() }
                     AppButton {
-                        text: "一键刷写"
+                        text: App.translate("一键刷写", App.language)
                         kind: 0
                         small: true
                         onClicked: page.openMode("miflash")
@@ -646,13 +646,13 @@ Item {
                     width: parent.width
                     height: 24
                     spacing: 16
-                    AppCheckBox { text: "自动重启"; checked: page.autoReboot; onToggled: page.autoReboot = checked }
-                    AppCheckBox { text: "保护分区"; checked: page.protectPartitions; onToggled: page.protectPartitions = checked }
-                    AppCheckBox { text: "保数据"; checked: page.keepData; onToggled: page.keepData = checked }
-                    AppCheckBox { text: "读取信息"; checked: page.readInfo; onToggled: page.readInfo = checked }
+                    AppCheckBox { text: App.translate("自动重启", App.language); checked: page.autoReboot; onToggled: page.autoReboot = checked }
+                    AppCheckBox { text: App.translate("保护分区", App.language); checked: page.protectPartitions; onToggled: page.protectPartitions = checked }
+                    AppCheckBox { text: App.translate("保数据", App.language); checked: page.keepData; onToggled: page.keepData = checked }
+                    AppCheckBox { text: App.translate("读取信息", App.language); checked: page.readInfo; onToggled: page.readInfo = checked }
                     Item { width: Math.max(0, parent.width - 560); height: 1 }
                     AppButton {
-                        text: "打开工具库"
+                        text: App.translate("打开工具库", App.language)
                         kind: 2
                         small: true
                         onClicked: page.openPage("tools")
@@ -666,13 +666,14 @@ Item {
             width: parent.width
             height: 34
             spacing: 6
-            AppButton { text: "读分区表"; kind: 1; small: true; onClicked: page.readPartitions() }
-            AppButton { text: "读取分区"; kind: 1; small: true; onClicked: page.openTool("adb.pull") }
-            AppButton { text: "擦除分区"; kind: 3; small: true; onClicked: page.eraseSelected() }
-            AppButton { text: "写入分区"; kind: 0; small: true; onClicked: page.writeSelected() }
+            AppButton { text: App.translate("读分区表", App.language); kind: 1; small: true; onClicked: page.readPartitions() }
+            AppButton { text: App.translate("读取分区", App.language); kind: 1; small: true; onClicked: page.openTool("adb.pull") }
+            AppButton { text: App.translate("擦除分区", App.language); kind: 3; small: true; onClicked: page.eraseSelected() }
+            AppButton { text: App.translate("写入分区", App.language); kind: 0; small: true; onClicked: page.writeSelected() }
             Item { width: Math.max(0, parent.width - 520); height: 1 }
             Text {
-                text: page.activeTask ? (page.activeTask.title + " · " + page.activeTask.progress + "%") : "当前操作：无"
+                text: page.activeTask ? (page.activeTask.title + " · " + page.activeTask.progress + "%")
+                                      : App.translate("当前操作：无", App.language)
                 color: Theme.textMuted
                 font.pixelSize: Theme.fs(10)
                 anchors.verticalCenter: parent.verticalCenter
@@ -680,7 +681,7 @@ Item {
                 elide: Text.ElideRight
             }
             AppButton {
-                text: "停止操作"
+                text: App.translate("停止操作", App.language)
                 kind: 2
                 small: true
                 enabled: App.activeTasks.length > 0
@@ -708,7 +709,7 @@ Item {
                 }
             }
             Text {
-                text: page.activeTask ? page.activeTask.status : "就绪"
+                text: page.activeTask ? page.activeTask.status : App.translate("就绪", App.language)
                 color: Theme.textMuted
                 font.pixelSize: Theme.fs(10)
                 anchors.verticalCenter: parent.verticalCenter
@@ -727,7 +728,7 @@ Item {
     // ------------------------------------------------------------ dialogs
     AppFileDialog {
         id: imgDialog
-        title: "选择要写入的镜像"
+        title: App.translate("选择要写入的镜像", App.language)
         nameFilters: ["镜像文件 (*.img *.bin *.raw)", "所有文件 (*.*)"]
         onAccepted: {
             const path = String(selectedFile).replace(/^file:\/\/\//, "").replace(/\//g, "\\")
@@ -738,21 +739,21 @@ Item {
 
     AppFileDialog {
         id: firmwareDialog
-        title: "选择线刷包 / 固件"
+        title: App.translate("选择线刷包 / 固件", App.language)
         nameFilters: ["线刷包 (*.tgz *.tar.gz *.pac *.zip)", "所有文件 (*.*)"]
         onAccepted: page.selectedFile = String(selectedFile).replace(/^file:\/\/\//, "").replace(/\//g, "\\")
     }
 
     AppFileDialog {
         id: guideDialog
-        title: "选择引导文件"
+        title: App.translate("选择引导文件", App.language)
         nameFilters: ["引导文件 (*.elf *.mbn *.bin *.fdl *.devprg)", "所有文件 (*.*)"]
         onAccepted: App.guideFile = String(selectedFile).replace(/^file:\/\/\//, "").replace(/\//g, "\\")
     }
 
     AppFileDialog {
         id: saveLogDialog
-        title: "保存日志"
+        title: App.translate("保存日志", App.language)
         nameFilters: ["日志文件 (*.txt)"]
         onAccepted: App.saveLogs(String(selectedFile).replace(/^file:\/\/\//, "").replace(/\//g, "\\"))
     }
@@ -773,7 +774,7 @@ Item {
             width: Math.min(760, parent.width - 60)
             height: 170
             anchors.centerIn: parent
-            title: "从引导包提取（免授权引导文件）"
+            title: App.translate("从引导包提取（免授权引导文件）", App.language)
 
             GuideFilePanel {
                 anchors.fill: parent
@@ -811,7 +812,7 @@ Item {
             width: 420
             height: 150
             anchors.centerIn: parent
-            title: "确认擦除分区"
+            title: App.translate("确认擦除分区", App.language)
 
             Column {
                 anchors.fill: parent
@@ -819,15 +820,15 @@ Item {
                 spacing: 10
                 Text {
                     width: parent.width
-                    text: "将擦除已勾选的 " + page.selectedRows.length + " 个分区，数据无法恢复。"
+                    text: App.translate("将擦除已勾选的 ", App.language) + page.selectedRows.length + " 个分区，数据无法恢复。"
                     color: Theme.text
                     font.pixelSize: Theme.fs(12)
                     wrapMode: Text.Wrap
                 }
                 Row {
                     spacing: 8
-                    AppButton { text: "取消"; kind: 1; small: true; onClicked: eraseConfirm.visible = false }
-                    AppButton { text: "确认擦除"; kind: 3; small: true; onClicked: page.doErase() }
+                    AppButton { text: App.translate("取消", App.language); kind: 1; small: true; onClicked: eraseConfirm.visible = false }
+                    AppButton { text: App.translate("确认擦除", App.language); kind: 3; small: true; onClicked: page.doErase() }
                 }
             }
         }
@@ -890,7 +891,7 @@ Item {
             Rectangle { width: parent.width; height: 1; color: Theme.divider }
 
             Text {
-                text: "先确认下面这些状态，再执行任务。任何一项不满足都可能中断刷机。"
+                text: App.translate("先确认下面这些状态，再执行任务。任何一项不满足都可能中断刷机。", App.language)
                 color: Theme.textSub
                 font.pixelSize: Theme.fs(11)
             }
@@ -942,7 +943,7 @@ Item {
 
             Text {
                 width: parent.width
-                text: "注意：刷写/擦除会修改设备分区，请确认固件型号、槽位与电量，并提前备份数据。"
+                text: App.translate("注意：刷写/擦除会修改设备分区，请确认固件型号、槽位与电量，并提前备份数据。", App.language)
                 color: Theme.warning
                 font.pixelSize: Theme.fs(10)
                 wrapMode: Text.WordWrap
@@ -954,19 +955,19 @@ Item {
                 spacing: 10
                 Item { width: parent.width - 430; height: 1 }
                 AppButton {
-                    text: "取消"
+                    text: App.translate("取消", App.language)
                     kind: 2
                     small: true
                     onClicked: page.preflightOpen = false
                 }
                 AppButton {
-                    text: "重新检测"
+                    text: App.translate("重新检测", App.language)
                     kind: 1
                     small: true
                     onClicked: page.openPreflight(page.preflightAction)
                 }
                 AppButton {
-                    text: "继续执行"
+                    text: App.translate("继续执行", App.language)
                     kind: 0
                     small: true
                     enabled: App.fastbootDevices.length > 0 && page.selectedRows.length > 0

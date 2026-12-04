@@ -19,9 +19,9 @@ Item {
     property string tableSubtitle: ""
 
     readonly property var flashModes: [
-        { name: "全部删除", desc: "清除全部数据并刷写所有分区", tag: "CLEAN ALL" },
-        { name: "保留用户数据", desc: "保留 data 与内置存储，其余全部刷写", tag: "SAVE USER DATA" },
-        { name: "全部删除并锁 BL", desc: "清除数据并重新锁定 Bootloader", tag: "CLEAN ALL + LOCK" }
+        { name: "全部删除", desc: App.translate("清除全部数据并刷写所有分区", App.language), tag: "CLEAN ALL" },
+        { name: "保留用户数据", desc: App.translate("保留 data 与内置存储，其余全部刷写", App.language), tag: "SAVE USER DATA" },
+        { name: "全部删除并锁 BL", desc: App.translate("清除数据并重新锁定 Bootloader", App.language), tag: "CLEAN ALL + LOCK" }
     ]
 
     function applyResult(result) {
@@ -132,8 +132,8 @@ Item {
         id: frame
         anchors.fill: parent
 
-        title: "MiFlash 模式"
-        subtitle: "小米 / 红米 tgz 线刷包 · 全部删除 / 保留数据 / 删除并锁 BL"
+        title: App.translate("MiFlash 模式", App.language)
+        subtitle: App.translate("小米 / 红米 tgz 线刷包 · 全部删除 / 保留数据 / 删除并锁 BL", App.language)
         icon: "smartphone"
         tag: "FASTBOOT"
         accentColor: page.modeColor
@@ -160,14 +160,14 @@ Item {
 
         headerActions: [
             AppButton {
-                text: "刷新设备"
+                text: App.translate("刷新设备", App.language)
                 icon: "refresh-cw"
                 kind: 1
                 small: true
                 onClicked: page.scanDevice()
             },
             AppButton {
-                text: "刷机"
+                text: App.translate("刷机", App.language)
                 icon: "zap"
                 kind: 0
                 small: true
@@ -191,7 +191,7 @@ Item {
             ModeCard {
                 Layout.fillWidth: true
                 Layout.fillHeight: true
-                title: "镜像列表"
+                title: App.translate("镜像列表", App.language)
                 subtitle: page.tableSubtitle.length > 0 ? page.tableSubtitle : "尚未加载线刷包"
                 icon: "hard-drive"
                 accentColor: page.modeColor
@@ -220,10 +220,10 @@ Item {
                     anchors.fill: parent
                     columns: [
                         { label: "LUN", role: "lun", width: 78 },
-                        { label: "名称", role: "name", flex: true },
-                        { label: "大小", role: "size", width: 68, align: "right", mono: true },
-                        { label: "镜像文件", role: "file", width: 150, mono: true },
-                        { label: "操作", role: "action", width: 44, align: "right" }
+                        { label: App.translate("名称", App.language), role: "name", flex: true },
+                        { label: App.translate("大小", App.language), role: "size", width: 68, align: "right", mono: true },
+                        { label: App.translate("镜像文件", App.language), role: "file", width: 150, mono: true },
+                        { label: App.translate("操作", App.language), role: "action", width: 44, align: "right" }
                     ]
                     emptyIcon: "file-archive"
                     emptyTitle: "尚未加载线刷包"
@@ -249,7 +249,7 @@ Item {
                     ModeCard {
                         Layout.fillWidth: true
                         Layout.preferredHeight: Math.max(210, Math.min(280, page.height * 0.34))
-                        title: "刷机模式"
+                        title: App.translate("刷机模式", App.language)
                         icon: "sliders-horizontal"
                         accentColor: page.modeColor
 
@@ -348,7 +348,7 @@ Item {
                                 Text {
                                     Layout.fillWidth: true
                                     Layout.alignment: Qt.AlignVCenter
-                                    text: "刷写前校验镜像哈希"
+                                    text: App.translate("刷写前校验镜像哈希", App.language)
                                     color: Theme.textSub
                                     font.pixelSize: Theme.fs(10)
                                     elide: Text.ElideRight
@@ -366,7 +366,7 @@ Item {
                     ModeCard {
                         Layout.fillWidth: true
                         Layout.preferredHeight: Math.max(108, Math.min(140, page.height * 0.16))
-                        title: "设备"
+                        title: App.translate("设备", App.language)
                         icon: "usb"
                         accentColor: page.modeColor
 
@@ -377,13 +377,13 @@ Item {
                             ModeStatusLamp {
                                 Layout.fillWidth: true
                                 stateName: App.adbDevices.length > 0 ? "ok" : "idle"
-                                label: "ADB 设备"
+                                label: App.translate("ADB 设备", App.language)
                                 detail: App.adbDevices.length > 0 ? ("已连接 " + App.adbDevices.length + " 台") : "未连接"
                             }
                             ModeStatusLamp {
                                 Layout.fillWidth: true
                                 stateName: "idle"
-                                label: "fastboot 设备"
+                                label: App.translate("fastboot 设备", App.language)
                                 detail: App.fastbootDevices.length > 0
                                         ? String(App.fastbootDevices[0].serial || "已连接")
                                         : "未连接"
@@ -393,7 +393,7 @@ Item {
 
                             Text {
                                 Layout.fillWidth: true
-                                text: "端口 COM — · 驱动待检测"
+                                text: App.translate("端口 COM — · 驱动待检测", App.language)
                                 color: Theme.textMuted
                                 font.pixelSize: Theme.fs(10)
                             }
@@ -416,7 +416,7 @@ Item {
 
     AppFileDialog {
         id: packageDialog
-        title: "选择小米线刷包"
+        title: App.translate("选择小米线刷包", App.language)
         nameFilters: [
             "小米线刷包 (*.tgz *.tar.gz)",
             "所有文件 (*.*)"

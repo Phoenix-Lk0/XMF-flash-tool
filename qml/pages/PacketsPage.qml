@@ -23,27 +23,27 @@ Item {
 
         PageHeader {
             width: parent.width
-            title: "深度刷机引导"
+            title: App.translate("深度刷机引导", App.language)
             subtitle: App.packets.packets.length + " 个平台引导包 · " + App.packets.modelCount + " 个机型 · 高通 / 联发科 / 紫光展锐深度刷机 DA / Loader / FDL"
             icon: "package"
-            AppButton { text: "打开目录"; kind: 1; small: true; onClicked: App.openPath(App.packets.packetDir) }
-            AppButton { text: "重新扫描"; kind: 1; small: true; onClicked: App.packets.refresh() }
-            AppButton { text: "导入引导包"; kind: 0; small: true; onClicked: importDialog.open() }
+            AppButton { text: App.translate("打开目录", App.language); kind: 1; small: true; onClicked: App.openPath(App.packets.packetDir) }
+            AppButton { text: App.translate("重新扫描", App.language); kind: 1; small: true; onClicked: App.packets.refresh() }
+            AppButton { text: App.translate("导入引导包", App.language); kind: 0; small: true; onClicked: importDialog.open() }
             AppButton {
-                text: "引导文件"
+                text: App.translate("引导文件", App.language)
                 icon: "package-open"
                 kind: 1
                 small: true
                 onClicked: guideOverlay.visible = true
             }
             AppButton {
-                text: "导出机型清单"
+                text: App.translate("导出机型清单", App.language)
                 kind: 1
                 small: true
                 onClicked: packetSheet.open(App.toolInfo("packets.export"))
             }
             AppButton {
-                text: "解析引导文件"
+                text: App.translate("解析引导文件", App.language)
                 kind: 1
                 small: true
                 onClicked: packetSheet.open(App.toolInfo("packets.resolve"))
@@ -53,7 +53,7 @@ Item {
         GlassSurface {
             width: parent.width
             height: 150
-            title: "已安装引导包"
+            title: App.translate("已安装引导包", App.language)
 
             ListView {
                 anchors.fill: parent
@@ -95,8 +95,8 @@ Item {
                     anchors.fill: parent
                     visible: page.packetList.length === 0
                     icon: "package"
-                    title: "尚未安装引导包"
-                    text: "把 GeekFlashPacket 压缩包放入 data/packets，或点击「导入引导包」。"
+                    title: App.translate("尚未安装引导包", App.language)
+                    text: App.translate("把 GeekFlashPacket 压缩包放入 data/packets，或点击「导入引导包」。", App.language)
                     actionText: "导入引导包"
                     onAction: importDialog.open()
                 }
@@ -116,10 +116,10 @@ Item {
                 Row {
                     width: parent.width
                     height: 20
-                    Text { width: 130; text: "品牌"; color: Theme.textMuted; font.pixelSize: Theme.fs(10) }
-                    Text { width: 150; text: "系列"; color: Theme.textMuted; font.pixelSize: Theme.fs(10) }
-                    Text { width: 240; text: "机型"; color: Theme.textMuted; font.pixelSize: Theme.fs(10) }
-                    Text { text: "说明"; color: Theme.textMuted; font.pixelSize: Theme.fs(10) }
+                    Text { width: 130; text: App.translate("品牌", App.language); color: Theme.textMuted; font.pixelSize: Theme.fs(10) }
+                    Text { width: 150; text: App.translate("系列", App.language); color: Theme.textMuted; font.pixelSize: Theme.fs(10) }
+                    Text { width: 240; text: App.translate("机型", App.language); color: Theme.textMuted; font.pixelSize: Theme.fs(10) }
+                    Text { text: App.translate("说明", App.language); color: Theme.textMuted; font.pixelSize: Theme.fs(10) }
                 }
                 Rectangle { width: parent.width; height: 1; color: Theme.divider }
 
@@ -168,7 +168,7 @@ Item {
 
     AppFileDialog {
         id: importDialog
-        title: "选择 GeekFlashPacket 引导包"
+        title: App.translate("选择 GeekFlashPacket 引导包", App.language)
         nameFilters: ["引导包 (*.zip)", "所有文件 (*.*)"]
         onAccepted: {
             const path = String(selectedFile).replace(/^file:\/\/\//, "").replace(/\//g, "\\")
@@ -196,7 +196,7 @@ Item {
             width: Math.min(760, parent.width - 80)
             height: 190
             anchors.centerIn: parent
-            title: "深度刷机引导文件（本地 / 引导包）"
+            title: App.translate("深度刷机引导文件（本地 / 引导包）", App.language)
 
             GuideFilePanel {
                 anchors.fill: parent

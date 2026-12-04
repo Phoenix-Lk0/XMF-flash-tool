@@ -74,6 +74,9 @@ int main(int argc, char* argv[])
                                      QStringLiteral("WxH"));
     QCommandLineOption themeOpt(QStringLiteral("theme"), QStringLiteral("Force appearance: dark or light"),
                                 QStringLiteral("mode"));
+    QCommandLineOption languageOpt(QStringLiteral("language"),
+                                   QStringLiteral("Force UI language: auto, zh or en"),
+                                   QStringLiteral("lang"));
     QCommandLineOption modeOpt(QStringLiteral("mode"), QStringLiteral("Open a built-in workbench: miflash|spflash|spdflash|rkdevtool|phoenixsuit"),
                                QStringLiteral("id"));
     QCommandLineOption embedOpt(QStringLiteral("embed"), QStringLiteral("Embed an official tool by id (miflash|spflashtool|sprd)"),
@@ -123,6 +126,7 @@ int main(int argc, char* argv[])
     parser.addOption(toolSheetOpt);
     parser.addOption(demoOpt);
     parser.addOption(themeOpt);
+    parser.addOption(languageOpt);
     parser.addOption(modeOpt);
     parser.addOption(embedOpt);
     parser.addOption(flashModeOpt);
@@ -161,6 +165,8 @@ int main(int argc, char* argv[])
         if (mode == QLatin1String("dark") || mode == QLatin1String("light"))
             controller.settings()->setThemeMode(mode);
     }
+    if (parser.isSet(languageOpt))
+        controller.setLanguage(parser.value(languageOpt).toLower());
     const bool noAutoSwitch = parser.isSet(noAutoSwitchOpt);
     controller.initialize();
 

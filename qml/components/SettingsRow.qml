@@ -31,7 +31,7 @@ Item {
 
             Text {
                 width: parent.width
-                text: root.title
+                text: App.translate(root.title, App.language)
                 color: Theme.text
                 font.pixelSize: Theme.fs(13)
                 font.weight: Font.DemiBold
@@ -39,7 +39,7 @@ Item {
             }
             Text {
                 width: parent.width
-                text: root.desc
+                text: App.translate(root.desc, App.language)
                 color: Theme.textMuted
                 font.pixelSize: Theme.fs(11)
                 elide: Text.ElideRight

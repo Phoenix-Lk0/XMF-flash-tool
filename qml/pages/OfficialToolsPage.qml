@@ -13,18 +13,18 @@ Item {
 
         PageHeader {
             width: parent.width
-            title: "官方工具"
-            subtitle: "随程序内置的厂商官方刷机工具与驱动，可作为独立后端直接启动"
+            title: App.translate("官方工具", App.language)
+            subtitle: App.translate("随程序内置的厂商官方刷机工具与驱动，可作为独立后端直接启动", App.language)
             icon: "box"
             AppButton {
-                text: "打开工具目录"
+                text: App.translate("打开工具目录", App.language)
                 icon: "folder-open"
                 kind: 1
                 small: true
                 onClicked: App.officialTools.openRoot()
             }
             AppButton {
-                text: "重新扫描"
+                text: App.translate("重新扫描", App.language)
                 icon: "refresh-cw"
                 kind: 1
                 small: true
@@ -130,7 +130,7 @@ Item {
                                     Item { width: Math.max(0, parent.width - 190); height: 1 }
                                     AppButton {
                                         visible: modelData.kind !== "cli"
-                                        text: "内嵌启动"
+                                        text: App.translate("内嵌启动", App.language)
                                         kind: 1
                                         small: true
                                         height: 24
@@ -138,7 +138,7 @@ Item {
                                         onClicked: page.openEmbedded(modelData.id)
                                     }
                                     AppButton {
-                                        text: "目录"
+                                        text: App.translate("目录", App.language)
                                         kind: 2
                                         small: true
                                         height: 24
@@ -170,7 +170,7 @@ Item {
                             anchors.verticalCenter: parent.verticalCenter
                             spacing: 3
                             Text {
-                                text: "随附驱动包"
+                                text: App.translate("随附驱动包", App.language)
                                 color: Theme.text
                                 font.pixelSize: Theme.fs(12)
                                 font.weight: Font.DemiBold
@@ -185,7 +185,7 @@ Item {
                         }
                         Item { width: 1; height: 1 }
                         AppButton {
-                            text: "安装驱动"
+                            text: App.translate("安装驱动", App.language)
                             icon: "download"
                             kind: 1
                             small: true
@@ -260,7 +260,7 @@ Item {
                         }
                         Text {
                             width: parent.width - 40
-                            text: "官方工具仅作为兼容后端随包附带，版权归各厂商所有；主程序的「内置模式」工作台仍以单窗口方式完成同一套流程，无需打开外部程序。"
+                            text: App.translate("官方工具仅作为兼容后端随包附带，版权归各厂商所有；主程序的「内置模式」工作台仍以单窗口方式完成同一套流程，无需打开外部程序。", App.language)
                             color: Theme.textMuted
                             font.pixelSize: Theme.fs(10)
                             wrapMode: Text.WordWrap

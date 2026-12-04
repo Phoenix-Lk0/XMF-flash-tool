@@ -14,37 +14,37 @@ Item {
     readonly property var platforms: [
         { id: "qcom", name: "Qualcomm 高通", sub: "骁龙 / 小米 / 一加 / OPPO", icon: "cpu",
           modes: [
-              { key: "fastboot:qcom", title: "Fastboot 模式", desc: "已解锁 BL，刷 boot / recovery / vbmeta" },
-              { key: "recovery:qcom", title: "Recovery 模式", desc: "ADB sideload 卡刷 OTA / 第三方 zip" },
-              { key: "qcom-edl", title: "9008 EDL 模式", desc: "Sahara + Firehose 深度刷写 / 救砖" }
+              { key: "fastboot:qcom", title: App.translate("Fastboot 模式", App.language), desc: App.translate("已解锁 BL，刷 boot / recovery / vbmeta", App.language) },
+              { key: "recovery:qcom", title: App.translate("Recovery 模式", App.language), desc: App.translate("ADB sideload 卡刷 OTA / 第三方 zip", App.language) },
+              { key: "qcom-edl", title: App.translate("9008 EDL 模式", App.language), desc: App.translate("Sahara + Firehose 深度刷写 / 救砖", App.language) }
           ] },
         { id: "mtk", name: "MediaTek 联发科", sub: "天玑 / 曦力 / 红米 / 真我", icon: "microchip",
           modes: [
-              { key: "fastboot:mtk", title: "Fastboot 模式", desc: "刷 boot / recovery / 分区镜像" },
-              { key: "recovery:mtk", title: "Recovery 模式", desc: "ADB sideload 卡刷 zip" },
-              { key: "spflash", title: "BROM / DA 模式", desc: "Preloader + DA 深度刷机（SP Flash）" }
+              { key: "fastboot:mtk", title: App.translate("Fastboot 模式", App.language), desc: App.translate("刷 boot / recovery / 分区镜像", App.language) },
+              { key: "recovery:mtk", title: App.translate("Recovery 模式", App.language), desc: App.translate("ADB sideload 卡刷 zip", App.language) },
+              { key: "spflash", title: App.translate("BROM / DA 模式", App.language), desc: App.translate("Preloader + DA 深度刷机（SP Flash）", App.language) }
           ] },
         { id: "sprd", name: "Unisoc 紫光展锐", sub: "虎贲 / 唐古拉", icon: "layers",
           modes: [
-              { key: "fastboot:sprd", title: "Fastboot 模式", desc: "刷 boot / recovery / 分区镜像" },
-              { key: "recovery:sprd", title: "Recovery 模式", desc: "ADB sideload 卡刷 zip" },
-              { key: "spdflash", title: "U2S / FDL 模式", desc: "FDL1 + FDL2 深度刷机（Research Download）" }
+              { key: "fastboot:sprd", title: App.translate("Fastboot 模式", App.language), desc: App.translate("刷 boot / recovery / 分区镜像", App.language) },
+              { key: "recovery:sprd", title: App.translate("Recovery 模式", App.language), desc: App.translate("ADB sideload 卡刷 zip", App.language) },
+              { key: "spdflash", title: App.translate("U2S / FDL 模式", App.language), desc: App.translate("FDL1 + FDL2 深度刷机（Research Download）", App.language) }
           ] },
         { id: "rk", name: "Rockchip 瑞芯微", sub: "RK33xx / RK35xx", icon: "box",
           modes: [
-              { key: "fastboot:rk", title: "Fastboot 模式", desc: "刷 boot / recovery / 分区镜像" },
-              { key: "recovery:rk", title: "Recovery 模式", desc: "ADB sideload 卡刷 zip" },
-              { key: "rkdevtool", title: "MaskROM / Loader", desc: "MaskROM/Loader 深度刷写（RKDevTool）" }
+              { key: "fastboot:rk", title: App.translate("Fastboot 模式", App.language), desc: App.translate("刷 boot / recovery / 分区镜像", App.language) },
+              { key: "recovery:rk", title: App.translate("Recovery 模式", App.language), desc: App.translate("ADB sideload 卡刷 zip", App.language) },
+              { key: "rkdevtool", title: "MaskROM / Loader", desc: App.translate("MaskROM/Loader 深度刷写（RKDevTool）", App.language) }
           ] },
         { id: "aw", name: "Allwinner 全志", sub: "A 系列 / 平板 / 盒子", icon: "sun",
           modes: [
-              { key: "fastboot:aw", title: "Fastboot 模式", desc: "刷 boot / recovery / 分区镜像" },
-              { key: "recovery:aw", title: "Recovery 模式", desc: "ADB sideload 卡刷 zip" },
-              { key: "phoenixsuit", title: "FEL 模式", desc: "FEL 深度刷机（PhoenixSuit）" }
+              { key: "fastboot:aw", title: App.translate("Fastboot 模式", App.language), desc: App.translate("刷 boot / recovery / 分区镜像", App.language) },
+              { key: "recovery:aw", title: App.translate("Recovery 模式", App.language), desc: App.translate("ADB sideload 卡刷 zip", App.language) },
+              { key: "phoenixsuit", title: App.translate("FEL 模式", App.language), desc: App.translate("FEL 深度刷机（PhoenixSuit）", App.language) }
           ] },
         { id: "amlogic", name: "Amlogic 晶晨", sub: "S905 / S922 / 机顶盒", icon: "cpu",
           modes: [
-              { key: "amlogic-burn", title: "USB Burning 模式", desc: "WorldCup / ADNL USB 刷机" }
+              { key: "amlogic-burn", title: App.translate("USB Burning 模式", App.language), desc: App.translate("WorldCup / ADNL USB 刷机", App.language) }
           ] }
     ]
 
@@ -177,26 +177,26 @@ Item {
 
         PageHeader {
             width: parent.width
-            title: "刷机中心"
-            subtitle: "先确认设备模式：Fastboot / Recovery / 9008(EDL) 是三种不同的刷机协议"
+            title: App.translate("刷机中心", App.language)
+            subtitle: App.translate("先确认设备模式：Fastboot / Recovery / 9008(EDL) 是三种不同的刷机协议", App.language)
             icon: "zap"
 
             AppButton {
-                text: "读取分区"
+                text: App.translate("读取分区", App.language)
                 icon: "hard-drive"
                 kind: 1
                 small: true
                 onClicked: page.loadDevicePartitions()
             }
             AppButton {
-                text: "导出分区表"
+                text: App.translate("导出分区表", App.language)
                 icon: "file-down"
                 kind: 1
                 small: true
                 onClicked: toolSheet.open(App.toolInfo("fastboot.partitions.export"))
             }
             AppButton {
-                text: "刷新设备"
+                text: App.translate("刷新设备", App.language)
                 icon: "refresh-cw"
                 kind: 1
                 small: true
@@ -229,7 +229,7 @@ Item {
                     spacing: 1
                     Row {
                         spacing: 8
-                        Text { text: "当前设备"; color: Theme.textMuted; font.pixelSize: Theme.fs(10) }
+                        Text { text: App.translate("当前设备", App.language); color: Theme.textMuted; font.pixelSize: Theme.fs(10) }
                         Text {
                             text: App.deviceMode.label || "未检测到设备"
                             color: Theme.text
@@ -247,7 +247,7 @@ Item {
                 }
 
                 CheckBox {
-                    text: "自动切换到对应刷机模式"
+                    text: App.translate("自动切换到对应刷机模式", App.language)
                     font.pixelSize: Theme.fs(11)
                     checked: page.autoSwitch
                     anchors.verticalCenter: parent.verticalCenter
@@ -258,7 +258,7 @@ Item {
                 }
                 Item { width: Math.max(0, parent.width - 830); height: 1 }
                 AppButton {
-                    text: "打开对应工作台"
+                    text: App.translate("打开对应工作台", App.language)
                     icon: "arrow-up-right"
                     kind: 0
                     small: true
@@ -266,7 +266,7 @@ Item {
                     onClicked: page.openDetectedMode()
                 }
                 AppButton {
-                    text: "刷写前检查"
+                    text: App.translate("刷写前检查", App.language)
                     icon: "shield-check"
                     kind: 1
                     small: true
@@ -284,8 +284,8 @@ Item {
             GlassSurface {
                 width: 232
                 height: parent.height
-                title: "芯片平台"
-                hint: "选择后查看模式"
+                title: App.translate("芯片平台", App.language)
+                hint: App.translate("选择后查看模式", App.language)
 
                 Column {
                     anchors.fill: parent
@@ -366,7 +366,7 @@ Item {
             GlassSurface {
                 width: parent.width - 242
                 height: parent.height
-                title: "刷机模式"
+                title: App.translate("刷机模式", App.language)
                 hint: page.currentPlatform ? page.currentPlatform.name : ""
 
                 Column {
@@ -449,7 +449,7 @@ Item {
             GlassSurface {
                 width: 300
                 height: parent.height
-                title: "设备端口"
+                title: App.translate("设备端口", App.language)
                 hint: App.flashPorts.length + " 个"
 
                 Column {
@@ -517,8 +517,8 @@ Item {
                         anchors.fill: parent
                         visible: App.flashPorts.length === 0
                         icon: "usb"
-                        title: "没有检测到设备"
-                        text: "连接设备，或让设备进入 Fastboot / 9008 / BROM / FDL / FEL 模式。"
+                        title: App.translate("没有检测到设备", App.language)
+                        text: App.translate("连接设备，或让设备进入 Fastboot / 9008 / BROM / FDL / FEL 模式。", App.language)
                     }
                 }
             }
@@ -526,7 +526,7 @@ Item {
             GlassSurface {
                 width: parent.width - 312
                 height: parent.height
-                title: "固件 / 分区表"
+                title: App.translate("固件 / 分区表", App.language)
                 hint: page.partitionResult !== null && page.partitionResult.ok
                       ? page.partitionResult.partitions.length + " 个分区 · " + page.partitionSource : ""
 
@@ -540,20 +540,20 @@ Item {
                         height: 26
                         spacing: 8
                         AppButton {
-                            text: "读取设备分区"
+                            text: App.translate("读取设备分区", App.language)
                             kind: 1
                             small: true
                             onClicked: page.loadDevicePartitions()
                         }
                         AppButton {
-                            text: "从镜像读取 GPT"
+                            text: App.translate("从镜像读取 GPT", App.language)
                             kind: 1
                             small: true
                             onClicked: gptDialog.open()
                         }
                         Text {
                             anchors.verticalCenter: parent.verticalCenter
-                            text: "也可把固件/镜像拖进本页（tgz / pac / scatter / RKFW / IMAGEWTY / GPT）"
+                            text: App.translate("也可把固件/镜像拖进本页（tgz / pac / scatter / RKFW / IMAGEWTY / GPT）", App.language)
                             color: Theme.textMuted
                             font.pixelSize: Theme.fs(10)
                         }
@@ -564,10 +564,10 @@ Item {
                     Row {
                         width: parent.width
                         height: 20
-                        Text { width: parent.width * 0.32; text: "名称"; color: Theme.textMuted; font.pixelSize: Theme.fs(10) }
-                        Text { width: parent.width * 0.2; text: "大小"; color: Theme.textMuted; font.pixelSize: Theme.fs(10) }
-                        Text { width: parent.width * 0.24; text: "地址 / 设备节点"; color: Theme.textMuted; font.pixelSize: Theme.fs(10) }
-                        Text { width: parent.width * 0.24; text: "区域 / 文件"; color: Theme.textMuted; font.pixelSize: Theme.fs(10) }
+                        Text { width: parent.width * 0.32; text: App.translate("名称", App.language); color: Theme.textMuted; font.pixelSize: Theme.fs(10) }
+                        Text { width: parent.width * 0.2; text: App.translate("大小", App.language); color: Theme.textMuted; font.pixelSize: Theme.fs(10) }
+                        Text { width: parent.width * 0.24; text: App.translate("地址 / 设备节点", App.language); color: Theme.textMuted; font.pixelSize: Theme.fs(10) }
+                        Text { width: parent.width * 0.24; text: App.translate("区域 / 文件", App.language); color: Theme.textMuted; font.pixelSize: Theme.fs(10) }
                     }
 
                     Item {
@@ -650,7 +650,7 @@ Item {
 
     AppFileDialog {
         id: gptDialog
-        title: "选择磁盘镜像"
+        title: App.translate("选择磁盘镜像", App.language)
         nameFilters: ["磁盘镜像 (*.img *.bin *.raw)", "所有文件 (*.*)"]
         onAccepted: page.loadImagePartitions(String(selectedFile).replace(/^file:\/\/\//, "").replace(/\//g, "\\"))
     }
@@ -670,7 +670,7 @@ Item {
 
             Text {
                 anchors.centerIn: parent
-                text: "松开以解析固件（tgz / pac / scatter / RKFW / IMAGEWTY / GPT 镜像）"
+                text: App.translate("松开以解析固件（tgz / pac / scatter / RKFW / IMAGEWTY / GPT 镜像）", App.language)
                 color: Theme.accent
                 font.pixelSize: Theme.fs(14)
                 font.weight: Font.DemiBold

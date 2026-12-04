@@ -96,7 +96,7 @@ Item {
         anchors.fill: parent
 
         title: "SP Flash Tool"
-        subtitle: "联发科 scatter 分区表 · BROM / DA 下载"
+        subtitle: App.translate("联发科 scatter 分区表 · BROM / DA 下载", App.language)
         icon: "microchip"
         tag: "BROM"
         accentColor: page.modeColor
@@ -123,14 +123,14 @@ Item {
 
         headerActions: [
             AppButton {
-                text: "刷新设备"
+                text: App.translate("刷新设备", App.language)
                 icon: "refresh-cw"
                 kind: 1
                 small: true
                 onClicked: page.scanDevice()
             },
             AppButton {
-                text: "下载"
+                text: App.translate("下载", App.language)
                 icon: "download"
                 kind: 0
                 small: true
@@ -146,7 +146,7 @@ Item {
             ModeCard {
                 Layout.fillWidth: true
                 Layout.fillHeight: true
-                title: "Scatter 分区表"
+                title: App.translate("Scatter 分区表", App.language)
                 subtitle: page.tableSubtitle.length > 0 ? page.tableSubtitle : "尚未加载 scatter.txt"
                 icon: "list-checks"
                 accentColor: page.modeColor
@@ -161,7 +161,7 @@ Item {
                     },
                     Text {
                         visible: table.count > 0
-                        text: "全选"
+                        text: App.translate("全选", App.language)
                         color: table.allSelected ? Theme.text : Theme.textMuted
                         font.pixelSize: Theme.fs(10)
                     },
@@ -180,10 +180,10 @@ Item {
                     checkable: true
                     columns: [
                         { label: "LUN", role: "lun", width: 78 },
-                        { label: "名称", role: "name", flex: true },
-                        { label: "大小", role: "size", width: 68, align: "right", mono: true },
-                        { label: "镜像文件", role: "file", width: 150, mono: true },
-                        { label: "操作", role: "action", width: 44, align: "right" }
+                        { label: App.translate("名称", App.language), role: "name", flex: true },
+                        { label: App.translate("大小", App.language), role: "size", width: 68, align: "right", mono: true },
+                        { label: App.translate("镜像文件", App.language), role: "file", width: 150, mono: true },
+                        { label: App.translate("操作", App.language), role: "action", width: 44, align: "right" }
                     ]
                     emptyIcon: "file-archive"
                     emptyTitle: "尚未加载 scatter 分区表"
@@ -209,7 +209,7 @@ Item {
                     ModeCard {
                         Layout.fillWidth: true
                         Layout.preferredHeight: Math.max(210, Math.min(260, page.height * 0.30))
-                        title: "下载操作"
+                        title: App.translate("下载操作", App.language)
                         icon: "download"
                         accentColor: page.modeColor
 
@@ -219,7 +219,7 @@ Item {
 
                             AppButton {
                                 Layout.fillWidth: true
-                                text: "下载"
+                                text: App.translate("下载", App.language)
                                 icon: "download"
                                 kind: 0
                                 small: true
@@ -233,7 +233,7 @@ Item {
 
                             AppButton {
                                 Layout.fillWidth: true
-                                text: "仅刷选定分区"
+                                text: App.translate("仅刷选定分区", App.language)
                                 icon: "list-checks"
                                 kind: 1
                                 small: true
@@ -241,7 +241,7 @@ Item {
                             }
                             AppButton {
                                 Layout.fillWidth: true
-                                text: "格式化 + 下载"
+                                text: App.translate("格式化 + 下载", App.language)
                                 icon: "hard-drive-download"
                                 kind: 1
                                 small: true
@@ -253,7 +253,7 @@ Item {
 
                                 AppButton {
                                     Layout.fillWidth: true
-                                    text: "读回"
+                                    text: App.translate("读回", App.language)
                                     icon: "upload"
                                     kind: 1
                                     small: true
@@ -261,7 +261,7 @@ Item {
                                 }
                                 AppButton {
                                     Layout.fillWidth: true
-                                    text: "内存测试"
+                                    text: App.translate("内存测试", App.language)
                                     icon: "memory-stick"
                                     kind: 1
                                     small: true
@@ -279,7 +279,7 @@ Item {
                                 Text {
                                     Layout.fillWidth: true
                                     Layout.alignment: Qt.AlignVCenter
-                                    text: "下载前校验镜像"
+                                    text: App.translate("下载前校验镜像", App.language)
                                     color: Theme.textSub
                                     font.pixelSize: Theme.fs(10)
                                     elide: Text.ElideRight
@@ -297,7 +297,7 @@ Item {
                     ModeCard {
                         Layout.fillWidth: true
                         Layout.preferredHeight: Math.max(120, Math.min(150, page.height * 0.18))
-                        title: "BROM 状态"
+                        title: App.translate("BROM 状态", App.language)
                         icon: "cpu"
                         accentColor: page.modeColor
 
@@ -320,7 +320,7 @@ Item {
                             ModeStatusLamp {
                                 Layout.fillWidth: true
                                 stateName: App.adbDevices.length > 0 ? "ok" : "idle"
-                                label: "ADB 设备"
+                                label: App.translate("ADB 设备", App.language)
                                 detail: App.adbDevices.length > 0 ? ("已连接 " + App.adbDevices.length) : "未连接"
                             }
 
@@ -328,7 +328,7 @@ Item {
 
                             Text {
                                 Layout.fillWidth: true
-                                text: "端口 COM — · 波特率 460800"
+                                text: App.translate("端口 COM — · 波特率 460800", App.language)
                                 color: Theme.textMuted
                                 font.pixelSize: Theme.fs(10)
                             }
@@ -351,7 +351,7 @@ Item {
 
     AppFileDialog {
         id: scatterDialog
-        title: "选择 scatter 分区表"
+        title: App.translate("选择 scatter 分区表", App.language)
         nameFilters: [
             "MTK scatter (*.txt *.scatter *.xml)",
             "所有文件 (*.*)"

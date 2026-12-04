@@ -28,8 +28,8 @@ Item {
 
         PageHeader {
             width: parent.width
-            title: "固件资源"
-            subtitle: "离线机型库 " + App.firmware.modelCount + " 条 · " + App.firmware.brands.length + " 个品牌 · 官方固件入口"
+            title: App.translate("固件资源", App.language)
+            subtitle: App.translate("离线机型库 ", App.language) + App.firmware.modelCount + " 条 · " + App.firmware.brands.length + " 个品牌 · 官方固件入口"
             icon: "download-cloud"
             SearchField {
                 width: 220
@@ -37,31 +37,31 @@ Item {
                 onTextChanged: page.search = text
             }
             AppButton {
-                text: "在线检索"
+                text: App.translate("在线检索", App.language)
                 kind: 0
                 small: true
                 onClicked: searchSheet.open(App.toolInfo("firmware.xiaomi.search"))
             }
             AppButton {
-                text: "官方入口"
+                text: App.translate("官方入口", App.language)
                 kind: 1
                 small: true
                 onClicked: page.openFirstOfficial()
             }
             AppButton {
-                text: "下载固件"
+                text: App.translate("下载固件", App.language)
                 kind: 1
                 small: true
                 onClicked: searchSheet.open(App.toolInfo("firmware.xiaomi.download"))
             }
             AppButton {
-                text: "OTA 检查"
+                text: App.translate("OTA 检查", App.language)
                 kind: 1
                 small: true
                 onClicked: searchSheet.open(App.toolInfo("firmware.xiaomi.otaCheck"))
             }
             AppButton {
-                text: "数据集"
+                text: App.translate("数据集", App.language)
                 kind: 2
                 small: true
                 onClicked: searchSheet.open(App.toolInfo("firmware.dataset.info"))
@@ -77,7 +77,7 @@ Item {
             GlassSurface {
                 width: 220
                 height: parent.height
-                title: "品牌"
+                title: App.translate("品牌", App.language)
 
                 ListView {
                     anchors.fill: parent
@@ -122,9 +122,9 @@ Item {
                     Row {
                         width: parent.width
                         height: 20
-                        Text { width: 140; text: "代号"; color: Theme.textMuted; font.pixelSize: Theme.fs(10) }
-                        Text { width: 160; text: "系列"; color: Theme.textMuted; font.pixelSize: Theme.fs(10) }
-                        Text { text: "机型名称"; color: Theme.textMuted; font.pixelSize: Theme.fs(10) }
+                        Text { width: 140; text: App.translate("代号", App.language); color: Theme.textMuted; font.pixelSize: Theme.fs(10) }
+                        Text { width: 160; text: App.translate("系列", App.language); color: Theme.textMuted; font.pixelSize: Theme.fs(10) }
+                        Text { text: App.translate("机型名称", App.language); color: Theme.textMuted; font.pixelSize: Theme.fs(10) }
                     }
                     Rectangle { width: parent.width; height: 1; color: Theme.divider }
                     ListView {
@@ -157,8 +157,8 @@ Item {
                             anchors.fill: parent
                             visible: page.models.length === 0
                             icon: "search"
-                            title: "没有匹配的机型"
-                            text: "换一个代号或系列名再试。"
+                            title: App.translate("没有匹配的机型", App.language)
+                            text: App.translate("换一个代号或系列名再试。", App.language)
                         }
                     }
 
@@ -167,7 +167,7 @@ Item {
                         height: 132
                         spacing: 3
                         Text {
-                            text: "官方固件 / 下载入口"
+                            text: App.translate("官方固件 / 下载入口", App.language)
                             color: Theme.textMuted
                             font.pixelSize: Theme.fs(10)
                         }

@@ -33,7 +33,7 @@ Rectangle {
         anchors.rightMargin: 7
         anchors.verticalCenter: parent.verticalCenter
         color: Theme.text
-        placeholderText: root.placeholder
+        placeholderText: App.translate(root.placeholder, App.language)
         placeholderTextColor: Theme.textMuted
         font.pixelSize: Theme.fs(11)
         selectByMouse: true

@@ -72,7 +72,7 @@ Item {
         anchors.fill: parent
 
         title: "PhoenixSuit"
-        subtitle: "全志固件镜像 · FEL 模式一键刷机"
+        subtitle: App.translate("全志固件镜像 · FEL 模式一键刷机", App.language)
         icon: "sun"
         tag: "FEL"
         accentColor: page.modeColor
@@ -99,14 +99,14 @@ Item {
 
         headerActions: [
             AppButton {
-                text: "刷新设备"
+                text: App.translate("刷新设备", App.language)
                 icon: "refresh-cw"
                 kind: 1
                 small: true
                 onClicked: page.scanDevice()
             },
             AppButton {
-                text: "一键刷机"
+                text: App.translate("一键刷机", App.language)
                 icon: "zap"
                 kind: 0
                 small: true
@@ -122,7 +122,7 @@ Item {
             ModeCard {
                 Layout.fillWidth: true
                 Layout.fillHeight: true
-                title: "固件分区"
+                title: App.translate("固件分区", App.language)
                 subtitle: page.tableSubtitle.length > 0 ? page.tableSubtitle : "尚未解析固件"
                 icon: "hard-drive"
                 accentColor: page.modeColor
@@ -137,7 +137,7 @@ Item {
                     },
                     Text {
                         visible: table.count > 0
-                        text: "全选"
+                        text: App.translate("全选", App.language)
                         color: table.allSelected ? Theme.text : Theme.textMuted
                         font.pixelSize: Theme.fs(10)
                     },
@@ -156,10 +156,10 @@ Item {
                     checkable: true
                     columns: [
                         { label: "LUN", role: "lun", width: 78 },
-                        { label: "名称", role: "name", flex: true },
-                        { label: "大小", role: "size", width: 68, align: "right", mono: true },
-                        { label: "镜像文件", role: "file", width: 150, mono: true },
-                        { label: "操作", role: "action", width: 44, align: "right" }
+                        { label: App.translate("名称", App.language), role: "name", flex: true },
+                        { label: App.translate("大小", App.language), role: "size", width: 68, align: "right", mono: true },
+                        { label: App.translate("镜像文件", App.language), role: "file", width: 150, mono: true },
+                        { label: App.translate("操作", App.language), role: "action", width: 44, align: "right" }
                     ]
                     emptyIcon: "file-archive"
                     emptyTitle: "尚未解析全志固件"
@@ -185,7 +185,7 @@ Item {
                     ModeCard {
                         Layout.fillWidth: true
                         Layout.preferredHeight: Math.max(120, Math.min(154, page.height * 0.18))
-                        title: "FEL 状态"
+                        title: App.translate("FEL 状态", App.language)
                         icon: "sun"
                         accentColor: page.modeColor
 
@@ -196,19 +196,19 @@ Item {
                             ModeStatusLamp {
                                 Layout.fillWidth: true
                                 stateName: "idle"
-                                label: "FEL 设备"
+                                label: App.translate("FEL 设备", App.language)
                                 detail: "未连接"
                             }
                             ModeStatusLamp {
                                 Layout.fillWidth: true
                                 stateName: "idle"
-                                label: "USB 驱动"
+                                label: App.translate("USB 驱动", App.language)
                                 detail: "待检测"
                             }
                             ModeStatusLamp {
                                 Layout.fillWidth: true
                                 stateName: App.adbDevices.length > 0 ? "ok" : "idle"
-                                label: "ADB 设备"
+                                label: App.translate("ADB 设备", App.language)
                                 detail: App.adbDevices.length > 0 ? ("已连接 " + App.adbDevices.length) : "未连接"
                             }
                         }
@@ -217,7 +217,7 @@ Item {
                     ModeCard {
                         Layout.fillWidth: true
                         Layout.preferredHeight: Math.max(150, Math.min(200, page.height * 0.23))
-                        title: "操作"
+                        title: App.translate("操作", App.language)
                         icon: "sliders-horizontal"
                         accentColor: page.modeColor
 
@@ -227,7 +227,7 @@ Item {
 
                             AppButton {
                                 Layout.fillWidth: true
-                                text: "一键刷机"
+                                text: App.translate("一键刷机", App.language)
                                 icon: "zap"
                                 kind: 0
                                 small: true
@@ -245,7 +245,7 @@ RowLayout {
 
                                 AppButton {
                                     Layout.fillWidth: true
-                                    text: "分区刷写"
+                                    text: App.translate("分区刷写", App.language)
                                     icon: "list-checks"
                                     kind: 1
                                     small: true
@@ -253,7 +253,7 @@ RowLayout {
                                 }
                                 AppButton {
                                     Layout.fillWidth: true
-                                    text: "备份"
+                                    text: App.translate("备份", App.language)
                                     icon: "hard-drive-upload"
                                     kind: 1
                                     small: true
@@ -261,7 +261,7 @@ RowLayout {
                                 }
                                 AppButton {
                                     Layout.fillWidth: true
-                                    text: "擦除"
+                                    text: App.translate("擦除", App.language)
                                     icon: "trash-2"
                                     kind: 1
                                     small: true
@@ -279,7 +279,7 @@ RowLayout {
                                 Text {
                                     Layout.fillWidth: true
                                     Layout.alignment: Qt.AlignVCenter
-                                    text: "刷机完成后自动重启"
+                                    text: App.translate("刷机完成后自动重启", App.language)
                                     color: Theme.textSub
                                     font.pixelSize: Theme.fs(10)
                                     elide: Text.ElideRight
@@ -310,7 +310,7 @@ RowLayout {
 
     AppFileDialog {
         id: firmwareDialog
-        title: "选择全志固件"
+        title: App.translate("选择全志固件", App.language)
         nameFilters: [
             "全志固件 (*.img *.img.gz *.bin)",
             "所有文件 (*.*)"

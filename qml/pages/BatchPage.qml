@@ -87,13 +87,13 @@ Item {
 
         PageHeader {
             width: parent.width
-            title: "批量任务"
-            subtitle: "同一工具按文件排队执行 · " + files.length + " 个文件"
+            title: App.translate("批量任务", App.language)
+            subtitle: App.translate("同一工具按文件排队执行 · ", App.language) + files.length + " 个文件"
             icon: "list-checks"
-            AppButton { text: "添加文件"; kind: 1; small: true; onClicked: fileDialog.open() }
-            AppButton { text: "添加文件夹"; kind: 1; small: true; onClicked: folderDialog.open() }
+            AppButton { text: App.translate("添加文件", App.language); kind: 1; small: true; onClicked: fileDialog.open() }
+            AppButton { text: App.translate("添加文件夹", App.language); kind: 1; small: true; onClicked: folderDialog.open() }
             AppButton {
-                text: "清空列表"
+                text: App.translate("清空列表", App.language)
                 kind: 1
                 small: true
                 enabled: !page.running
@@ -112,7 +112,7 @@ Item {
                     width: parent.width
                     spacing: 8
                     Text {
-                        text: "执行工具"
+                        text: App.translate("执行工具", App.language)
                         color: Theme.textSub
                         font.pixelSize: Theme.fs(11)
                         width: 56
@@ -152,7 +152,7 @@ Item {
                     }
                     Item { width: Math.max(0, parent.width - 700); height: 1 }
                     Text {
-                        text: "并发"
+                        text: App.translate("并发", App.language)
                         color: Theme.textMuted
                         font.pixelSize: Theme.fs(10)
                         anchors.verticalCenter: parent.verticalCenter
@@ -240,13 +240,13 @@ Item {
             width: parent.width
             spacing: 6
             AppButton {
-                text: "开始批量"
+                text: App.translate("开始批量", App.language)
                 kind: 0
                 enabled: !page.running && page.files.length > 0 && page.batchTools.length > 0
                 onClicked: page.start()
             }
             AppButton {
-                text: "取消"
+                text: App.translate("取消", App.language)
                 kind: 1
                 enabled: page.running
                 onClicked: App.cancelBatch()
@@ -257,7 +257,7 @@ Item {
         GlassSurface {
             width: parent.width
             height: Math.max(150, parent.height - 218)
-            title: "文件列表"
+            title: App.translate("文件列表", App.language)
 
             Column {
                 anchors.fill: parent
@@ -267,10 +267,10 @@ Item {
                     width: parent.width
                     height: 20
                     Text { width: 30; text: "#"; color: Theme.textMuted; font.pixelSize: Theme.fs(10) }
-                    Text { width: parent.width - 30 - 90 - 260 - 210; text: "文件"; color: Theme.textMuted; font.pixelSize: Theme.fs(10) }
-                    Text { width: 90; text: "大小"; color: Theme.textMuted; font.pixelSize: Theme.fs(10) }
-                    Text { width: 260; text: "路径"; color: Theme.textMuted; font.pixelSize: Theme.fs(10) }
-                    Text { width: 110; text: "状态"; color: Theme.textMuted; font.pixelSize: Theme.fs(10) }
+                    Text { width: parent.width - 30 - 90 - 260 - 210; text: App.translate("文件", App.language); color: Theme.textMuted; font.pixelSize: Theme.fs(10) }
+                    Text { width: 90; text: App.translate("大小", App.language); color: Theme.textMuted; font.pixelSize: Theme.fs(10) }
+                    Text { width: 260; text: App.translate("路径", App.language); color: Theme.textMuted; font.pixelSize: Theme.fs(10) }
+                    Text { width: 110; text: App.translate("状态", App.language); color: Theme.textMuted; font.pixelSize: Theme.fs(10) }
                 }
                 Rectangle { width: parent.width; height: 1; color: Theme.divider }
 
@@ -305,8 +305,8 @@ Item {
                         anchors.fill: parent
                         visible: page.files.length === 0
                         icon: "list-checks"
-                        title: "列表为空"
-                        text: "添加要批量处理的镜像 / 固件文件，或直接选择一个文件夹。"
+                        title: App.translate("列表为空", App.language)
+                        text: App.translate("添加要批量处理的镜像 / 固件文件，或直接选择一个文件夹。", App.language)
                         actionText: "添加文件"
                         onAction: fileDialog.open()
                     }
@@ -317,7 +317,7 @@ Item {
 
     AppFileDialog {
         id: fileDialog
-        title: "添加文件（可多选）"
+        title: App.translate("添加文件（可多选）", App.language)
         nameFilters: ["镜像与固件 (*.img *.bin *.tgz *.tar.gz *.zip *.pac *.elf *.mbn *.xml *.txt)", "所有文件 (*.*)"]
         onAccepted: {
             const p = String(selectedFile).replace(/^file:\/\/\//, "").replace(/\//g, "\\")
@@ -327,7 +327,7 @@ Item {
 
     AppFolderDialog {
         id: folderDialog
-        title: "选择包含镜像/固件的文件夹"
+        title: App.translate("选择包含镜像/固件的文件夹", App.language)
         onAccepted: {
             const dir = String(selectedFolder).replace(/^file:\/\/\//, "").replace(/\//g, "\\")
             const list = App.filesInDirectory(dir, "*.img;*.bin;*.tgz;*.zip;*.pac;*.elf;*.mbn")

@@ -56,11 +56,11 @@ Item {
 
         PageHeader {
             width: parent.width
-            title: "控制台"
-            subtitle: "直接执行 ADB shell / Fastboot 命令 · 输出实时显示"
+            title: App.translate("控制台", App.language)
+            subtitle: App.translate("直接执行 ADB shell / Fastboot 命令 · 输出实时显示", App.language)
             icon: "terminal"
             AppButton {
-                text: "清空输出"
+                text: App.translate("清空输出", App.language)
                 kind: 1
                 small: true
                 onClicked: outputArea.text = ""
@@ -86,7 +86,7 @@ Item {
             }
 
             Text {
-                text: "设备"
+                text: App.translate("设备", App.language)
                 color: Theme.textMuted
                 font.pixelSize: Theme.fs(11)
                 anchors.verticalCenter: parent.verticalCenter
@@ -153,7 +153,7 @@ Item {
                 }
             }
             AppButton {
-                text: "运行"
+                text: App.translate("运行", App.language)
                 kind: 0
                 small: true
                 anchors.verticalCenter: parent.verticalCenter
@@ -183,7 +183,7 @@ Item {
         GlassSurface {
             width: parent.width
             height: parent.height - 120
-            title: "输出"
+            title: App.translate("输出", App.language)
 
             Flickable {
                 id: consoleView
@@ -205,7 +205,7 @@ Item {
                     font.family: "Consolas"
                     font.pixelSize: Theme.fs(11)
                     background: null
-                    text: "# XMF 命令控制台\n# ADB / Fastboot 命令会直接发送到当前设备\n\n"
+                    text: App.translate("# XMF 命令控制台\\n# ADB / Fastboot 命令会直接发送到当前设备\\n\\n", App.language)
                 }
             }
         }

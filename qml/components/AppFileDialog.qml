@@ -11,7 +11,7 @@ Item {
     visible: false
     z: 6000
 
-    property string title: "选择文件"
+    property string title: App.translate("选择文件", App.language)
     property var nameFilters: ["所有文件 (*.*)"]
     property url selectedFile
     property url selectedFolder
@@ -191,7 +191,7 @@ Item {
                     anchors.verticalCenter: parent.verticalCenter
                 }
                 AppButton {
-                    text: "取消"
+                    text: App.translate("取消", App.language)
                     kind: 2
                     small: true
                     onClicked: { root.rejected(); root.close() }

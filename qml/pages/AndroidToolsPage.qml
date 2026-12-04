@@ -13,21 +13,21 @@ Item {
 
     readonly property var groups: [
         { id: "all", name: "全部", icon: "grid-2x2", color: "#E8A33D",
-          desc: "所有安卓工具" },
+          desc: App.translate("所有安卓工具", App.language) },
         { id: "root", name: "Root / 模块", icon: "key-round", color: "#34D399",
           desc: "Magisk / KSU / APatch" },
         { id: "adb", name: "ADB", icon: "terminal", color: "#38BDF8",
-          desc: "Shell / 文件 / 无线" },
+          desc: App.translate("Shell / 文件 / 无线", App.language) },
         { id: "fastboot", name: "Fastboot", icon: "zap", color: "#FB7185",
-          desc: "分区 / 解锁 / 槽位" },
+          desc: App.translate("分区 / 解锁 / 槽位", App.language) },
         { id: "apps", name: "应用管理", icon: "package", color: "#A78BFA",
-          desc: "冻结 / 提取 / 安装" },
+          desc: App.translate("冻结 / 提取 / 安装", App.language) },
         { id: "scrcpy", name: "投屏", icon: "monitor-smartphone", color: "#22D3EE",
-          desc: "参数化 scrcpy" },
+          desc: App.translate("参数化 scrcpy", App.language) },
         { id: "twrp", name: "TWRP", icon: "table", color: "#F2A93B",
-          desc: "分区读 / 写 / 擦" },
+          desc: App.translate("分区读 / 写 / 擦", App.language) },
         { id: "backup", name: "备份", icon: "save", color: "#84CC16",
-          desc: "媒体 / 通讯录 / Boot" }
+          desc: App.translate("媒体 / 通讯录 / Boot", App.language) }
     ]
 
     function idOf(t) { return String(t.id || "") }
@@ -86,8 +86,8 @@ Item {
 
         PageHeader {
             width: parent.width
-            title: "安卓工具"
-            subtitle: "Root · ADB · Fastboot · 应用 · 投屏 · TWRP · 备份"
+            title: App.translate("安卓工具", App.language)
+            subtitle: App.translate("Root · ADB · Fastboot · 应用 · 投屏 · TWRP · 备份", App.language)
             icon: "smartphone"
 
             SearchField {
@@ -102,7 +102,9 @@ Item {
                 border.color: Theme.alpha(Theme.accent, 0.35)
                 Text {
                     anchors.centerIn: parent
-                    text: page.filtered.length + " 个工具"
+                    text: App.language.startsWith("en")
+                          ? page.filtered.length + " tools"
+                          : page.filtered.length + " 个工具"
                     color: Theme.accent
                     font.pixelSize: Theme.fs(10)
                 }
@@ -271,7 +273,7 @@ Item {
         Text {
             width: parent.width
             visible: page.filtered.length === 0
-            text: "没有匹配的安卓工具，换个关键词试试。"
+            text: App.translate("没有匹配的安卓工具，换个关键词试试。", App.language)
             color: Theme.textMuted
             font.pixelSize: Theme.fs(11)
             horizontalAlignment: Text.AlignHCenter

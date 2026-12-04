@@ -56,7 +56,7 @@ Item {
         }
         Text {
             visible: root.text !== ""
-            text: root.busy ? "执行中…" : root.text
+            text: App.translate(root.busy ? "执行中…" : root.text, App.language)
             color: root.kind === 0 ? Theme.textOnAccent
                    : (root.kind === 3 ? Theme.danger : (root.onDark ? Theme.sectionText : Theme.text))
             font.pixelSize: root.small ? 12 : 13

@@ -37,7 +37,7 @@ Item {
             spacing: 2
             Text {
                 width: parent.width
-                text: root.title
+                text: App.translate(root.title, App.language)
                 color: Theme.text
                 font.pixelSize: Theme.fs(22)
                 font.weight: Font.Bold
@@ -46,7 +46,7 @@ Item {
             Text {
                 width: parent.width
                 visible: root.subtitle !== ""
-                text: root.subtitle
+                text: App.translate(root.subtitle, App.language)
                 color: Theme.textMuted
                 font.pixelSize: Theme.fs(12)
                 elide: Text.ElideRight

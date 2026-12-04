@@ -88,7 +88,7 @@ Item {
 
             AppButton {
                 visible: page.showBack
-                text: "返回"
+                text: App.translate("返回", App.language)
                 icon: "arrow-left"
                 kind: 2
                 small: true
@@ -135,7 +135,7 @@ Item {
             Item { width: Math.max(0, parent.width - 620); height: 1 }
 
             AppButton {
-                text: "重新启动"
+                text: App.translate("重新启动", App.language)
                 icon: "refresh-cw"
                 kind: 1
                 small: true
@@ -146,7 +146,7 @@ Item {
                 }
             }
             AppButton {
-                text: "独立窗口"
+                text: App.translate("独立窗口", App.language)
                 icon: "external-link"
                 kind: 1
                 small: true
@@ -154,7 +154,7 @@ Item {
                 onClicked: App.embedded.detachToDesktop()
             }
             AppButton {
-                text: "关闭工具"
+                text: App.translate("关闭工具", App.language)
                 icon: "x"
                 kind: 2
                 small: true
@@ -227,7 +227,7 @@ Item {
             AppButton {
                 id: elevatedButton
                 visible: App.embedded.error.indexOf("管理员") >= 0 && !App.admin
-                text: "以管理员重启"
+                text: App.translate("以管理员重启", App.language)
                 kind: 0
                 small: true
                 anchors.verticalCenter: parent.verticalCenter

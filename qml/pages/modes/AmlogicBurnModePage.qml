@@ -40,7 +40,7 @@ Item {
         id: frame
         anchors.fill: parent
         title: "Amlogic USB Burning"
-        subtitle: "晶晨 WorldCup / ADNL USB 烧录"
+        subtitle: App.translate("晶晨 WorldCup / ADNL USB 烧录", App.language)
         icon: "cpu"
         tag: "AML"
         accentColor: page.modeColor
@@ -63,14 +63,14 @@ Item {
         onReloadRequested: { App.scanPorts(); App.refreshDevices() }
         headerActions: [
             AppButton {
-                text: "刷新端口"
+                text: App.translate("刷新端口", App.language)
                 icon: "refresh-cw"
                 kind: 1
                 small: true
                 onClicked: { App.scanPorts(); App.refreshDevices() }
             },
             AppButton {
-                text: "开始烧写"
+                text: App.translate("开始烧写", App.language)
                 icon: "flame"
                 kind: 0
                 small: true
@@ -83,14 +83,14 @@ Item {
                 }
             },
             AppButton {
-                text: "解析烧录包"
+                text: App.translate("解析烧录包", App.language)
                 icon: "file-search"
                 kind: 1
                 small: true
                 onClicked: toolSheet.open(App.toolInfo("amlogic.image.info"))
             },
             AppButton {
-                text: "Zadig 驱动"
+                text: App.translate("Zadig 驱动", App.language)
                 icon: "external-link"
                 kind: 2
                 small: true
@@ -105,7 +105,7 @@ Item {
             ModeCard {
                 Layout.fillWidth: true
                 Layout.fillHeight: true
-                title: "USB Burning 设备"
+                title: App.translate("USB Burning 设备", App.language)
                 subtitle: page.amlPorts.length > 0
                           ? "WorldCup / ADNL 端口已就绪"
                           : "请让设备进入 USB Burning 模式"
@@ -142,7 +142,7 @@ Item {
                         spacing: 6
                         Text {
                             width: parent.width
-                            text: "未检测到 Amlogic USB Burning 设备。\n\n"
+                            text: App.translate("未检测到 Amlogic USB Burning 设备。\\n\\n", App.language)
                                   + "1. 断开设备电源，按住复位/烧录键再上电进入 USB Burning 模式。\n"
                                   + "2. 设备应显示为 1B8E:C003（WorldCup）或 1B8E:C004（ADNL）。\n"
                                   + "3. 如果没有端口，请安装 WorldCup USB 驱动（可用 Zadig 绑定 WinUSB）。"
@@ -156,7 +156,7 @@ Item {
 
                     Text {
                         Layout.fillWidth: true
-                        text: "Amlogic USB Burning 后端已接入。\n"
+                        text: App.translate("Amlogic USB Burning 后端已接入。\\n", App.language)
                               + "先用 Zadig 将 1B8E:C003 绑定 libusb0，再选择固件开始烧写。"
                         color: Theme.success
                         font.pixelSize: Theme.fs(10)
@@ -168,7 +168,7 @@ Item {
             ModeCard {
                 Layout.preferredWidth: Math.max(300, Math.min(430, page.width * 0.27))
                 Layout.fillHeight: true
-                title: "USB Burning 状态"
+                title: App.translate("USB Burning 状态", App.language)
                 icon: "shield-check"
                 accentColor: page.modeColor
 
@@ -184,7 +184,7 @@ Item {
                     ModeStatusLamp {
                         Layout.fillWidth: true
                         stateName: page.imagePath.length > 0 ? "ok" : "idle"
-                        label: "固件"
+                        label: App.translate("固件", App.language)
                         detail: page.imagePath.length > 0
                                 ? (page.imagePath.split("\\").pop())
                                 : "未选择"
@@ -192,7 +192,7 @@ Item {
                     Item { Layout.fillHeight: true }
                     Text {
                         Layout.fillWidth: true
-                        text: "Amlogic 平台 · VID 1B8E\nWorldCup C003 / ADNL C004"
+                        text: App.translate("Amlogic 平台 · VID 1B8E\\nWorldCup C003 / ADNL C004", App.language)
                         color: Theme.textMuted
                         font.pixelSize: Theme.fs(10)
                     }
@@ -203,7 +203,7 @@ Item {
 
     AppFileDialog {
         id: imageDialog
-        title: "选择 Amlogic USB Burning 固件"
+        title: App.translate("选择 Amlogic USB Burning 固件", App.language)
         nameFilters: ["Amlogic 固件 (*.img)", "所有文件 (*.*)"]
         onAccepted: page.chooseImage(String(selectedFile).replace(/^file:\/\/\//, "").replace(/\//g, "\\"))
     }

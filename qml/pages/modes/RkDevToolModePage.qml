@@ -72,7 +72,7 @@ Item {
         anchors.fill: parent
 
         title: "RKDevTool"
-        subtitle: "瑞芯微固件与分区镜像 · MaskROM / Loader 下载（RockUSB 真实读写）"
+        subtitle: App.translate("瑞芯微固件与分区镜像 · MaskROM / Loader 下载（RockUSB 真实读写）", App.language)
         icon: "box"
         tag: "ROCKUSB"
         accentColor: page.modeColor
@@ -99,14 +99,14 @@ Item {
 
         headerActions: [
             AppButton {
-                text: "刷新设备"
+                text: App.translate("刷新设备", App.language)
                 icon: "refresh-cw"
                 kind: 1
                 small: true
                 onClicked: page.scanDevice()
             },
             AppButton {
-                text: "下载"
+                text: App.translate("下载", App.language)
                 icon: "download"
                 kind: 0
                 small: true
@@ -122,7 +122,7 @@ Item {
             ModeCard {
                 Layout.fillWidth: true
                 Layout.fillHeight: true
-                title: "分区列表"
+                title: App.translate("分区列表", App.language)
                 subtitle: page.tableSubtitle.length > 0 ? page.tableSubtitle : "尚未解析固件"
                 icon: "hard-drive"
                 accentColor: page.modeColor
@@ -137,7 +137,7 @@ Item {
                     },
                     Text {
                         visible: table.count > 0
-                        text: "全选"
+                        text: App.translate("全选", App.language)
                         color: table.allSelected ? Theme.text : Theme.textMuted
                         font.pixelSize: Theme.fs(10)
                     },
@@ -156,10 +156,10 @@ Item {
                     checkable: true
                     columns: [
                         { label: "LUN", role: "lun", width: 78 },
-                        { label: "名称", role: "name", flex: true },
-                        { label: "大小", role: "size", width: 68, align: "right", mono: true },
-                        { label: "镜像文件", role: "file", width: 150, mono: true },
-                        { label: "操作", role: "action", width: 44, align: "right" }
+                        { label: App.translate("名称", App.language), role: "name", flex: true },
+                        { label: App.translate("大小", App.language), role: "size", width: 68, align: "right", mono: true },
+                        { label: App.translate("镜像文件", App.language), role: "file", width: 150, mono: true },
+                        { label: App.translate("操作", App.language), role: "action", width: 44, align: "right" }
                     ]
                     emptyIcon: "file-archive"
                     emptyTitle: "尚未解析 RK 固件"
@@ -185,7 +185,7 @@ Item {
                     ModeCard {
                         Layout.fillWidth: true
                         Layout.preferredHeight: Math.max(120, Math.min(154, page.height * 0.18))
-                        title: "设备状态"
+                        title: App.translate("设备状态", App.language)
                         icon: "cpu"
                         accentColor: page.modeColor
 
@@ -208,7 +208,7 @@ Item {
                             ModeStatusLamp {
                                 Layout.fillWidth: true
                                 stateName: App.adbDevices.length > 0 ? "ok" : "idle"
-                                label: "ADB 设备"
+                                label: App.translate("ADB 设备", App.language)
                                 detail: App.adbDevices.length > 0 ? ("已连接 " + App.adbDevices.length) : "未连接"
                             }
                         }
@@ -217,7 +217,7 @@ Item {
                     ModeCard {
                         Layout.fillWidth: true
                         Layout.preferredHeight: Math.max(148, Math.min(196, page.height * 0.22))
-                        title: "操作"
+                        title: App.translate("操作", App.language)
                         icon: "sliders-horizontal"
                         accentColor: page.modeColor
 
@@ -231,7 +231,7 @@ Item {
 
                                 AppButton {
                                     Layout.fillWidth: true
-                                    text: "下载"
+                                    text: App.translate("下载", App.language)
                                     icon: "download"
                                     kind: 0
                                     small: true
@@ -239,7 +239,7 @@ Item {
                                 }
                                 AppButton {
                                     Layout.fillWidth: true
-                                    text: "烧录"
+                                    text: App.translate("烧录", App.language)
                                     icon: "zap"
                                     kind: 1
                                     small: true
@@ -258,7 +258,7 @@ RowLayout {
 
                                 AppButton {
                                     Layout.fillWidth: true
-                                    text: "读回"
+                                    text: App.translate("读回", App.language)
                                     icon: "upload"
                                     kind: 1
                                     small: true
@@ -266,7 +266,7 @@ RowLayout {
                                 }
                                 AppButton {
                                     Layout.fillWidth: true
-                                    text: "擦除"
+                                    text: App.translate("擦除", App.language)
                                     icon: "trash-2"
                                     kind: 1
                                     small: true
@@ -284,7 +284,7 @@ RowLayout {
                                 Text {
                                     Layout.fillWidth: true
                                     Layout.alignment: Qt.AlignVCenter
-                                    text: "烧录完成后自动重启"
+                                    text: App.translate("烧录完成后自动重启", App.language)
                                     color: Theme.textSub
                                     font.pixelSize: Theme.fs(10)
                                     elide: Text.ElideRight
@@ -315,7 +315,7 @@ RowLayout {
 
     AppFileDialog {
         id: firmwareDialog
-        title: "选择 RK 固件"
+        title: App.translate("选择 RK 固件", App.language)
         nameFilters: [
             "RK 固件 (*.img *.bin *.update)",
             "所有文件 (*.*)"

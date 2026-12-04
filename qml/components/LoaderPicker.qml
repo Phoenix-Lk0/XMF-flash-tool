@@ -116,7 +116,7 @@ Item {
         width: Math.min(1000, parent.width - 60)
         height: Math.min(720, parent.height - 40)
         anchors.centerIn: parent
-        title: "选择设备 / 引导 / 配置"
+        title: App.translate("选择设备 / 引导 / 配置", App.language)
 
         Item {
             anchors.top: parent.top
@@ -140,7 +140,7 @@ Item {
                 Rectangle {
                     width: 120; height: 30; radius: 8
                     color: Theme.selection
-                    Text { anchors.centerIn: parent; text: "资源包"; color: Theme.accent; font.pixelSize: Theme.fs(11) }
+                    Text { anchors.centerIn: parent; text: App.translate("资源包", App.language); color: Theme.accent; font.pixelSize: Theme.fs(11) }
                 }
                 SearchField {
                     width: 230
@@ -182,7 +182,7 @@ Item {
                         anchors.verticalCenter: parent.verticalCenter
                         spacing: 2
                         Text {
-                            text: "本地引导文件"
+                            text: App.translate("本地引导文件", App.language)
                             color: root.fromPacket ? Theme.textSub : Theme.accent
                             font.pixelSize: Theme.fs(11)
                             font.weight: Font.DemiBold
@@ -196,7 +196,7 @@ Item {
                         }
                     }
                     AppButton {
-                        text: "选择文件"
+                        text: App.translate("选择文件", App.language)
                         icon: "folder-open"
                         kind: 0
                         small: true
@@ -216,7 +216,7 @@ Item {
                 // brands
                 Column {
                     width: 160; height: parent.height
-                    Text { text: "厂商"; color: Theme.textMuted; font.pixelSize: Theme.fs(10); height: 20 }
+                    Text { text: App.translate("厂商", App.language); color: Theme.textMuted; font.pixelSize: Theme.fs(10); height: 20 }
                     ListView {
                         width: parent.width
                         height: parent.height - 22
@@ -248,7 +248,7 @@ Item {
                 // models
                 Column {
                     width: 300; height: parent.height
-                    Text { text: "机型 / 系列"; color: Theme.textMuted; font.pixelSize: Theme.fs(10); height: 20 }
+                    Text { text: App.translate("机型 / 系列", App.language); color: Theme.textMuted; font.pixelSize: Theme.fs(10); height: 20 }
                     ListView {
                         width: parent.width
                         height: parent.height - 22
@@ -325,14 +325,14 @@ Item {
                             elide: Text.ElideRight
                         }
                         Rectangle { width: parent.width; height: 1; color: Theme.divider }
-                        Text { text: "配置"; color: Theme.textMuted; font.pixelSize: Theme.fs(10) }
+                        Text { text: App.translate("配置", App.language); color: Theme.textMuted; font.pixelSize: Theme.fs(10) }
                         Row {
                             width: parent.width
                             spacing: 10
                             Column {
                                 width: (parent.width - 10) / 2
                                 spacing: 4
-                                Text { text: "存储类型"; color: Theme.textMuted; font.pixelSize: Theme.fs(9) }
+                                Text { text: App.translate("存储类型", App.language); color: Theme.textMuted; font.pixelSize: Theme.fs(9) }
                                 ComboBox {
                                     id: storageCombo
                                     width: parent.width; height: 30
@@ -348,7 +348,7 @@ Item {
                             Column {
                                 width: (parent.width - 10) / 2
                                 spacing: 4
-                                Text { text: "授权方案"; color: Theme.textMuted; font.pixelSize: Theme.fs(9) }
+                                Text { text: App.translate("授权方案", App.language); color: Theme.textMuted; font.pixelSize: Theme.fs(9) }
                                 ComboBox {
                                     id: authCombo
                                     width: parent.width; height: 30
@@ -398,7 +398,7 @@ Item {
 
     AppFileDialog {
         id: localDialog
-        title: "选择本地引导文件"
+        title: App.translate("选择本地引导文件", App.language)
         nameFilters: ["引导文件 (*.mbn *.elf *.bin *.devprg)", "所有文件 (*.*)"]
         onAccepted: {
             root.localPath = String(selectedFile).replace(/^file:\/\/\//, "").replace(/\//g, "\\")

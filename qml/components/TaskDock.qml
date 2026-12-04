@@ -30,7 +30,7 @@ Item {
 
     GlassSurface {
         anchors.fill: parent
-        title: "后台任务"
+        title: App.translate("后台任务", App.language)
     }
 
     Column {
@@ -131,7 +131,7 @@ Item {
         Text {
             anchors.left: parent.left
             anchors.verticalCenter: parent.verticalCenter
-            text: "总进度"
+            text: App.translate("总进度", App.language)
             color: Theme.textMuted
             font.pixelSize: Theme.fs(9)
         }

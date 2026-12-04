@@ -128,8 +128,8 @@ Item {
     ModeFrame {
         id: frame
         anchors.fill: parent
-        title: "Qualcomm 9008 深度刷机"
-        subtitle: "Sahara + Firehose · GPT / 备份 / 恢复 / 写入"
+        title: App.translate("Qualcomm 9008 深度刷机", App.language)
+        subtitle: App.translate("Sahara + Firehose · GPT / 备份 / 恢复 / 写入", App.language)
         icon: "cpu"; tag: "EDL"; accentColor: page.modeColor
         firmwareLabel: "Loader"
         firmwarePlaceholder: "选择 Qualcomm Firehose programmer（.mbn / .elf / .bin）"
@@ -148,12 +148,12 @@ Item {
         onLoadRequested: page.readTable()
         onReloadRequested: { App.scanPorts(); App.refreshDevices() }
         headerActions: [
-            AppButton { text: "刷新端口"; icon: "refresh-cw"; kind: 1; small: true; onClicked: { App.scanPorts(); App.refreshDevices() } },
-            AppButton { text: "引导库"; icon: "package"; kind: 1; small: true; onClicked: loaderPicker.open() },
-            AppButton { text: "加载 XML"; kind: 2; small: true; onClicked: xmlDialog.open() },
-            AppButton { text: "选择镜像目录"; icon: "folder-open"; kind: 1; small: true; onClicked: imageDirDialog.open() },
-            AppButton { text: "刷入选中文件"; icon: "upload"; kind: 0; small: true; enabled: page.partitions.length > 0; onClicked: page.flashWithFiles() },
-            AppButton { text: "读取 GPT"; icon: "hard-drive"; kind: 0; small: true; enabled: !page.reading; onClicked: page.readTable() }
+            AppButton { text: App.translate("刷新端口", App.language); icon: "refresh-cw"; kind: 1; small: true; onClicked: { App.scanPorts(); App.refreshDevices() } },
+            AppButton { text: App.translate("引导库", App.language); icon: "package"; kind: 1; small: true; onClicked: loaderPicker.open() },
+            AppButton { text: App.translate("加载 XML", App.language); kind: 2; small: true; onClicked: xmlDialog.open() },
+            AppButton { text: App.translate("选择镜像目录", App.language); icon: "folder-open"; kind: 1; small: true; onClicked: imageDirDialog.open() },
+            AppButton { text: App.translate("刷入选中文件", App.language); icon: "upload"; kind: 0; small: true; enabled: page.partitions.length > 0; onClicked: page.flashWithFiles() },
+            AppButton { text: App.translate("读取 GPT", App.language); icon: "hard-drive"; kind: 0; small: true; enabled: !page.reading; onClicked: page.readTable() }
         ]
 
         RowLayout {
@@ -161,7 +161,7 @@ Item {
             spacing: 12
             ModeCard {
                 Layout.fillWidth: true; Layout.fillHeight: true
-                title: "GPT 分区表"; subtitle: page.tableSubtitle.length > 0 ? page.tableSubtitle : "尚未读取分区表"
+                title: App.translate("GPT 分区表", App.language); subtitle: page.tableSubtitle.length > 0 ? page.tableSubtitle : "尚未读取分区表"
                 icon: "list-checks"; accentColor: page.modeColor
                 actions: [ Text { visible: table.count > 0; text: table.selectedCount + " / " + table.count; color: Theme.accent; font.pixelSize: Theme.fs(10); font.family: "Consolas" } ]
                 ColumnLayout {
@@ -170,9 +170,9 @@ Item {
                         Layout.fillWidth: true; Layout.preferredHeight: 24; spacing: 6
                         AppButton { text: page.lunCollapsed ? "▶ LUN 0 (" + page.allPartitions.length + ")" : "▼ LUN 0 (" + page.allPartitions.length + ")"; kind: 2; small: true; onClicked: { page.lunCollapsed = !page.lunCollapsed; page.applyLunView() } }
                         Item { Layout.fillWidth: true }
-                        AppButton { text: "设备分区表"; kind: page.tableMode === "device" ? 0 : 2; small: true; onClicked: page.setTableMode("device") }
+                        AppButton { text: App.translate("设备分区表", App.language); kind: page.tableMode === "device" ? 0 : 2; small: true; onClicked: page.setTableMode("device") }
                         AppButton { text: "XML"; kind: page.tableMode === "xml" ? 0 : 2; small: true; onClicked: page.setTableMode("xml") }
-                        AppButton { text: "自定义地址"; kind: page.tableMode === "custom" ? 0 : 2; small: true; onClicked: page.setTableMode("custom") }
+                        AppButton { text: App.translate("自定义地址", App.language); kind: page.tableMode === "custom" ? 0 : 2; small: true; onClicked: page.setTableMode("custom") }
                     }
                     ModePartitionTable {
                         id: table
@@ -181,11 +181,11 @@ Item {
                         columns: [
                             { label: "LUN", role: "lun", width: 45, mono: true },
                             { label: "#", role: "index", width: 35, mono: true },
-                            { label: "分区", role: "name", flex: true },
-                            { label: "起始扇区", role: "startSector", width: 100, mono: true },
-                            { label: "大小", role: "size", width: 80, align: "right", mono: true },
-                            { label: "文件", role: "file", width: 120, mono: true },
-                            { label: "操作", role: "action", width: 72 }
+                            { label: App.translate("分区", App.language), role: "name", flex: true },
+                            { label: App.translate("起始扇区", App.language), role: "startSector", width: 100, mono: true },
+                            { label: App.translate("大小", App.language), role: "size", width: 80, align: "right", mono: true },
+                            { label: App.translate("文件", App.language), role: "file", width: 120, mono: true },
+                            { label: App.translate("操作", App.language), role: "action", width: 72 }
                         ]
                         rowActionText: "选择文件"
                         emptyIcon: "hard-drive"; emptyTitle: "尚未读取 9008 分区表"
@@ -209,36 +209,36 @@ Item {
                     id: rightColumn; width: parent.width; spacing: 12
                     ModeCard {
                         Layout.fillWidth: true; Layout.preferredHeight: 320
-                        title: "9008 操作"; icon: "flame"; accentColor: page.modeColor
+                        title: App.translate("9008 操作", App.language); icon: "flame"; accentColor: page.modeColor
                         ColumnLayout {
                             anchors.fill: parent; spacing: 6
-                            AppButton { Layout.fillWidth: true; text: "备份选中分区"; icon: "download"; kind: 1; small: true; enabled: page.partitions.length > 0; onClicked: page.openTool("qcom.flow.backup", { partitions: page.selectedNames().join(",") }) }
-                            AppButton { Layout.fillWidth: true; text: "恢复分区"; icon: "upload"; kind: 1; small: true; onClicked: page.openTool("qcom.flow.restore") }
-                            AppButton { Layout.fillWidth: true; text: "写入选中分区"; icon: "flame"; kind: 0; small: true; enabled: page.partitions.length > 0; onClicked: page.openTool("qcom.flow.write", { partition: page.selectedNames().length > 0 ? page.selectedNames()[0] : "" }) }
-                            AppButton { Layout.fillWidth: true; text: "擦除选中分区"; icon: "zap"; kind: 3; small: true; enabled: page.partitions.length > 0; onClicked: eraseMenu.popup() }
-                            AppButton { Layout.fillWidth: true; text: "重启设备"; icon: "rotate-ccw"; kind: 2; small: true; onClicked: rebootMenu.popup() }
-                            AppButton { Layout.fillWidth: true; text: "生成 rawprogram XML"; icon: "file-code"; kind: 1; small: true; enabled: page.partitions.length > 0; onClicked: page.openTool("qcom.partitions.xml") }
-                            AppButton { Layout.fillWidth: true; text: "读取分区表 / 导出 CSV"; icon: "file-text"; kind: 2; small: true; onClicked: page.openTool("qcom.flow.partitions") }
+                            AppButton { Layout.fillWidth: true; text: App.translate("备份选中分区", App.language); icon: "download"; kind: 1; small: true; enabled: page.partitions.length > 0; onClicked: page.openTool("qcom.flow.backup", { partitions: page.selectedNames().join(",") }) }
+                            AppButton { Layout.fillWidth: true; text: App.translate("恢复分区", App.language); icon: "upload"; kind: 1; small: true; onClicked: page.openTool("qcom.flow.restore") }
+                            AppButton { Layout.fillWidth: true; text: App.translate("写入选中分区", App.language); icon: "flame"; kind: 0; small: true; enabled: page.partitions.length > 0; onClicked: page.openTool("qcom.flow.write", { partition: page.selectedNames().length > 0 ? page.selectedNames()[0] : "" }) }
+                            AppButton { Layout.fillWidth: true; text: App.translate("擦除选中分区", App.language); icon: "zap"; kind: 3; small: true; enabled: page.partitions.length > 0; onClicked: eraseMenu.popup() }
+                            AppButton { Layout.fillWidth: true; text: App.translate("重启设备", App.language); icon: "rotate-ccw"; kind: 2; small: true; onClicked: rebootMenu.popup() }
+                            AppButton { Layout.fillWidth: true; text: App.translate("生成 rawprogram XML", App.language); icon: "file-code"; kind: 1; small: true; enabled: page.partitions.length > 0; onClicked: page.openTool("qcom.partitions.xml") }
+                            AppButton { Layout.fillWidth: true; text: App.translate("读取分区表 / 导出 CSV", App.language); icon: "file-text"; kind: 2; small: true; onClicked: page.openTool("qcom.flow.partitions") }
                         }
                     }
                     ModeCard {
                         Layout.fillWidth: true; Layout.preferredHeight: 260
-                        title: "更多功能"; icon: "wrench"; accentColor: page.modeColor
+                        title: App.translate("更多功能", App.language); icon: "wrench"; accentColor: page.modeColor
                         ColumnLayout {
                             anchors.fill: parent; spacing: 6
-                            AppButton { Layout.fillWidth: true; text: "qedl 加载引导 / 读 GPT"; icon: "terminal"; kind: 0; small: true; onClicked: page.openTool("qcom.qedl.gpt") }
-                            AppButton { Layout.fillWidth: true; text: "qedl 导出分区"; icon: "download"; kind: 1; small: true; onClicked: page.openTool("qcom.qedl.dump") }
-                            AppButton { Layout.fillWidth: true; text: "脚本执行 / 命令控制台"; icon: "terminal"; kind: 1; small: true; onClicked: page.openPage("cmd-console") }
+                            AppButton { Layout.fillWidth: true; text: App.translate("qedl 加载引导 / 读 GPT", App.language); icon: "terminal"; kind: 0; small: true; onClicked: page.openTool("qcom.qedl.gpt") }
+                            AppButton { Layout.fillWidth: true; text: App.translate("qedl 导出分区", App.language); icon: "download"; kind: 1; small: true; onClicked: page.openTool("qcom.qedl.dump") }
+                            AppButton { Layout.fillWidth: true; text: App.translate("脚本执行 / 命令控制台", App.language); icon: "terminal"; kind: 1; small: true; onClicked: page.openPage("cmd-console") }
                             RowLayout {
                                 Layout.fillWidth: true; spacing: 6
-                                AppButton { Layout.fillWidth: true; text: "槽位 A"; kind: 1; small: true; onClicked: page.openTool("qcom.flow.slot", { slot: "a" }) }
-                                AppButton { Layout.fillWidth: true; text: "槽位 B"; kind: 1; small: true; onClicked: page.openTool("qcom.flow.slot", { slot: "b" }) }
+                                AppButton { Layout.fillWidth: true; text: App.translate("槽位 A", App.language); kind: 1; small: true; onClicked: page.openTool("qcom.flow.slot", { slot: "a" }) }
+                                AppButton { Layout.fillWidth: true; text: App.translate("槽位 B", App.language); kind: 1; small: true; onClicked: page.openTool("qcom.flow.slot", { slot: "b" }) }
                             }
-                            AppButton { Layout.fillWidth: true; text: "偏移读写 / 自定义地址"; icon: "terminal"; kind: 2; small: true; onClicked: page.openTool("qcom.flow.raw") }
+                            AppButton { Layout.fillWidth: true; text: App.translate("偏移读写 / 自定义地址", App.language); icon: "terminal"; kind: 2; small: true; onClicked: page.openTool("qcom.flow.raw") }
                             RowLayout {
                                 Layout.fillWidth: true; spacing: 6
-                                AppButton { Layout.fillWidth: true; text: "Sahara 握手"; kind: 1; small: true; onClicked: page.openTool("qcom.sahara.handshake") }
-                                AppButton { Layout.fillWidth: true; text: "存储信息"; kind: 1; small: true; onClicked: page.openTool("qcom.firehose.info") }
+                                AppButton { Layout.fillWidth: true; text: App.translate("Sahara 握手", App.language); kind: 1; small: true; onClicked: page.openTool("qcom.sahara.handshake") }
+                                AppButton { Layout.fillWidth: true; text: App.translate("存储信息", App.language); kind: 1; small: true; onClicked: page.openTool("qcom.firehose.info") }
                             }
                         }
                     }
@@ -250,30 +250,30 @@ Item {
 
     Menu {
         id: eraseMenu
-        MenuItem { text: "快速擦除（用户数据）"; onTriggered: page.openTool("qcom.flow.wipe", { mode: "quick", confirm: true }) }
-        MenuItem { text: "完整擦除（保护关键分区）"; onTriggered: page.openTool("qcom.flow.wipe", { mode: "full", confirm: true }) }
+        MenuItem { text: App.translate("快速擦除（用户数据）", App.language); onTriggered: page.openTool("qcom.flow.wipe", { mode: "quick", confirm: true }) }
+        MenuItem { text: App.translate("完整擦除（保护关键分区）", App.language); onTriggered: page.openTool("qcom.flow.wipe", { mode: "full", confirm: true }) }
     }
     Menu {
         id: rebootMenu
-        MenuItem { text: "重启到系统"; onTriggered: page.openTool("qcom.flow.reboot", { target: "system" }) }
-        MenuItem { text: "重启到 Fastboot"; onTriggered: page.openTool("qcom.flow.reboot", { target: "fastboot" }) }
-        MenuItem { text: "重启到 Recovery"; onTriggered: page.openTool("qcom.flow.reboot", { target: "recovery" }) }
-        MenuItem { text: "重启到 9008"; onTriggered: page.openTool("qcom.flow.reboot", { target: "9008" }) }
+        MenuItem { text: App.translate("重启到系统", App.language); onTriggered: page.openTool("qcom.flow.reboot", { target: "system" }) }
+        MenuItem { text: App.translate("重启到 Fastboot", App.language); onTriggered: page.openTool("qcom.flow.reboot", { target: "fastboot" }) }
+        MenuItem { text: App.translate("重启到 Recovery", App.language); onTriggered: page.openTool("qcom.flow.reboot", { target: "recovery" }) }
+        MenuItem { text: App.translate("重启到 9008", App.language); onTriggered: page.openTool("qcom.flow.reboot", { target: "9008" }) }
     }
     AppFileDialog {
         id: xmlDialog
-        title: "选择 rawprogram XML"
+        title: App.translate("选择 rawprogram XML", App.language)
         nameFilters: ["XML (*.xml)", "所有文件 (*.*)"]
         onAccepted: page.loadXml(String(selectedFile).replace(/^file:\/\/\//, "").replace(/\//g, "\\"))
     }
     AppFolderDialog {
         id: imageDirDialog
-        title: "选择包含分区镜像的目录"
+        title: App.translate("选择包含分区镜像的目录", App.language)
         onAccepted: page.mapDirectory(String(selectedFolder).replace(/^file:\/\/\//, "").replace(/\//g, "\\"))
     }
     AppFileDialog {
         id: imageDialog
-        title: "选择该分区的镜像"
+        title: App.translate("选择该分区的镜像", App.language)
         nameFilters: ["镜像 (*.img *.bin *.raw)", "所有文件 (*.*)"]
         onAccepted: {
             const path = String(selectedFile).replace(/^file:\/\/\//, "").replace(/\//g, "\\")
@@ -282,7 +282,7 @@ Item {
     }
     AppFileDialog {
         id: loaderDialog
-        title: "选择 Qualcomm Firehose programmer"
+        title: App.translate("选择 Qualcomm Firehose programmer", App.language)
         nameFilters: ["Loader (*.mbn *.elf *.bin *.devprg)", "所有文件 (*.*)"]
         onAccepted: {
             App.guideFile = String(selectedFile).replace(/^file:\/\/\//, "").replace(/\//g, "\\")

@@ -40,20 +40,20 @@ Item {
 
         PageHeader {
             width: parent.width
-            title: "Recovery 模式卡刷"
+            title: App.translate("Recovery 模式卡刷", App.language)
             subtitle: (page.platformNames[page.platform] || page.platform)
                       + " · 通过 Recovery + ADB Sideload 刷入 zip；这不是 Fastboot，也不是 9008(EDL)"
             icon: "rotate-ccw"
 
             AppButton {
-                text: "返回"
+                text: App.translate("返回", App.language)
                 icon: "arrow-left"
                 kind: 2
                 small: true
                 onClicked: page.backRequested()
             }
             AppButton {
-                text: "刷新设备"
+                text: App.translate("刷新设备", App.language)
                 icon: "refresh-cw"
                 kind: 1
                 small: true
@@ -69,7 +69,7 @@ Item {
             GlassSurface {
                 width: parent.width * 0.5
                 height: parent.height
-                title: "ADB / Sideload 设备状态"
+                title: App.translate("ADB / Sideload 设备状态", App.language)
 
                 Column {
                     anchors.fill: parent
@@ -79,7 +79,7 @@ Item {
                     Text {
                         width: parent.width
                         visible: App.adbDevices.length === 0
-                        text: "未检测到 ADB 设备。\n请先进入 Recovery（关机后按住 音量+ + 电源），\n并在 Recovery 中开启 ADB / Sideload。"
+                        text: App.translate("未检测到 ADB 设备。\\n请先进入 Recovery（关机后按住 音量+ + 电源），\\n并在 Recovery 中开启 ADB / Sideload。", App.language)
                         color: Theme.textMuted
                         font.pixelSize: Theme.fs(11)
                         wrapMode: Text.Wrap
@@ -118,7 +118,7 @@ Item {
                             }
                             Text {
                                 visible: String(modelData.state || "") === "sideload"
-                                text: "← 可以开始卡刷"
+                                text: App.translate("← 可以开始卡刷", App.language)
                                 color: Theme.success
                                 font.pixelSize: Theme.fs(10)
                                 anchors.verticalCenter: parent.verticalCenter
@@ -131,7 +131,7 @@ Item {
             GlassSurface {
                 width: parent.width - parent.width * 0.5 - 12
                 height: parent.height
-                title: "进入 Recovery 的方式"
+                title: App.translate("进入 Recovery 的方式", App.language)
 
                 Column {
                     anchors.fill: parent
@@ -142,7 +142,7 @@ Item {
                         color: Theme.textSub
                         font.pixelSize: Theme.fs(11)
                         wrapMode: Text.Wrap
-                        text: "• 系统可启动：`adb reboot recovery`\n"
+                        text: App.translate("• 系统可启动：`adb reboot recovery`\\n", App.language)
                               + "• 系统无法启动：关机后按住 音量+ + 电源 进入 Recovery\n"
                               + "• 第三方 Recovery（TWRP 等）：进入后选择 Apply update → ADB Sideload\n"
                               + "• 官方 Recovery：部分机型支持 ADB Sideload，小米/OPPO 等可能只允许官方 OTA 包"
@@ -152,7 +152,7 @@ Item {
                         color: Theme.textMuted
                         font.pixelSize: Theme.fs(10)
                         wrapMode: Text.Wrap
-                        text: "注意：Recovery 卡刷 ≠ Fastboot 刷分区；A/B 设备 sideload 会走 update_engine 写入非活动槽。"
+                        text: App.translate("注意：Recovery 卡刷 ≠ Fastboot 刷分区；A/B 设备 sideload 会走 update_engine 写入非活动槽。", App.language)
                     }
                 }
             }
@@ -161,7 +161,7 @@ Item {
         GlassSurface {
             width: parent.width
             height: parent.height - 240
-            title: "卡刷步骤"
+            title: App.translate("卡刷步骤", App.language)
 
             Column {
                 anchors.fill: parent
@@ -173,28 +173,28 @@ Item {
                     height: 28
                     spacing: 8
                     AppButton {
-                        text: "重启到 Recovery"
+                        text: App.translate("重启到 Recovery", App.language)
                         icon: "rotate-ccw"
                         kind: 1
                         small: true
                         onClicked: toolSheet.open(App.toolInfo("adb.reboot"))
                     }
                     AppButton {
-                        text: "等待设备上线"
+                        text: App.translate("等待设备上线", App.language)
                         icon: "clock"
                         kind: 1
                         small: true
                         onClicked: toolSheet.open(App.toolInfo("adb.waitDevice"))
                     }
                     AppButton {
-                        text: "选择 zip 并 Sideload"
+                        text: App.translate("选择 zip 并 Sideload", App.language)
                         icon: "package-open"
                         kind: 0
                         small: true
                         onClicked: toolSheet.open(App.toolInfo("adb.sideload"))
                     }
                     AppButton {
-                        text: "推送 zip 到设备"
+                        text: App.translate("推送 zip 到设备", App.language)
                         icon: "upload"
                         kind: 2
                         small: true
@@ -209,7 +209,7 @@ Item {
                     color: Theme.textSub
                     font.pixelSize: Theme.fs(11)
                     wrapMode: Text.Wrap
-                    text: "1. 用「重启到 Recovery」把设备送入 Recovery（或手动按键进入）。\n"
+                    text: App.translate("1. 用「重启到 Recovery」把设备送入 Recovery（或手动按键进入）。\\n", App.language)
                           + "2. 在 Recovery 中开启 ADB Sideload（TWRP：Apply update → ADB Sideload；官方 Recovery：Apply update from ADB）。\n"
                           + "3. 点「等待设备上线」，确认设备状态显示 sideload。\n"
                           + "4. 选择 OTA / 卡刷 zip，执行 Sideload，过程中不要断开数据线。\n"
@@ -221,7 +221,7 @@ Item {
                     color: Theme.textMuted
                     font.pixelSize: Theme.fs(10)
                     wrapMode: Text.Wrap
-                    text: "参考开源项目：PixelFlasher（ADB/fastboot 封装）、OpenAndroidInstaller（Recovery 卡刷流程）。"
+                    text: App.translate("参考开源项目：PixelFlasher（ADB/fastboot 封装）、OpenAndroidInstaller（Recovery 卡刷流程）。", App.language)
                 }
             }
         }

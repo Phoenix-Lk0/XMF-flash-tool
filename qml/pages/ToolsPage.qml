@@ -61,7 +61,9 @@ Item {
         PageHeader {
             width: parent.width
             title: category === "" ? "工具库" : categoryName(category)
-            subtitle: filtered.length + " 个工具 · 共 " + App.tools.length + " 个"
+            subtitle: App.language.startsWith("en")
+                      ? filtered.length + " tools · " + App.tools.length + " total"
+                      : filtered.length + " 个工具 · 共 " + App.tools.length + " 个"
             icon: "disc-3"
 
             SearchField {
@@ -86,7 +88,7 @@ Item {
             GlassSurface {
                 width: 216
                 height: parent.height
-                title: "分类"
+                title: App.translate("分类", App.language)
 
                 ListView {
                     anchors.fill: parent
@@ -123,7 +125,7 @@ Item {
                             Text {
                                 anchors.verticalCenter: parent.verticalCenter
                                 width: 104
-                                text: modelData.name
+                                text: App.translate(modelData.name, App.language)
                                 color: page.category === modelData.id ? Theme.text : Theme.textSub
                                 font.pixelSize: Theme.fs(10)
                                 elide: Text.ElideRight
@@ -213,7 +215,7 @@ Item {
                                         spacing: 6
                                         Text {
                                             width: parent.width - 60
-                                            text: modelData.name || modelData.id
+                                            text: App.translate(modelData.name, App.language) || modelData.id
                                             color: Theme.text
                                             font.pixelSize: Theme.fs(12)
                                             font.weight: Font.DemiBold
@@ -234,8 +236,8 @@ Item {
                                         elide: Text.ElideRight
                                     }
                                     Text {
-                                        text: (modelData.runnable === false ? "未接入" : "可运行")
-                                              + " · " + page.categoryName(modelData.category)
+                                        text: App.translate(modelData.runnable === false ? "未接入" : "可运行", App.language)
+                                              + " · " + App.translate(page.categoryName(modelData.category), App.language)
                                         color: modelData.runnable === false ? Theme.textDim : Theme.textSub
                                         font.pixelSize: Theme.fs(8)
                                     }
@@ -264,8 +266,8 @@ Item {
                     anchors.fill: parent
                     visible: page.filtered.length === 0
                     icon: "search"
-                    title: "没有匹配的工具"
-                    text: "调整分类或关键词；也可以在首页查看常用流程。"
+                    title: App.translate("没有匹配的工具", App.language)
+                    text: App.translate("调整分类或关键词；也可以在首页查看常用流程。", App.language)
                 }
             }
         }

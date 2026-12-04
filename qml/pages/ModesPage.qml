@@ -27,11 +27,11 @@ Item {
 
         PageHeader {
             width: parent.width
-            title: "内置模式"
-            subtitle: "经典刷机工具的工作台，全部在主窗口内完成"
+            title: App.translate("内置模式", App.language)
+            subtitle: App.translate("经典刷机工具的工作台，全部在主窗口内完成", App.language)
             icon: "layout-dashboard"
             AppButton {
-                text: "模式说明"
+                text: App.translate("模式说明", App.language)
                 icon: "circle-help"
                 kind: 1
                 small: true
@@ -128,7 +128,7 @@ Item {
                             Item { width: 1; height: 1 }
 
                             AppButton {
-                                text: "打开工作台"
+                                text: App.translate("打开工作台", App.language)
                                 kind: 1
                                 small: true
                                 width: 118
@@ -156,7 +156,7 @@ Item {
                         }
                         Text {
                             width: parent.width - 40
-                            text: "所有工作台共用同一套设备端口、日志与任务系统；切换模式不会中断正在执行的操作，也不会另开窗口。"
+                            text: App.translate("所有工作台共用同一套设备端口、日志与任务系统；切换模式不会中断正在执行的操作，也不会另开窗口。", App.language)
                             color: Theme.textSub
                             font.pixelSize: Theme.fs(10)
                             wrapMode: Text.WordWrap

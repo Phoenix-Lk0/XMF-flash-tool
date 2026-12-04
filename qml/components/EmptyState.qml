@@ -4,7 +4,7 @@ import XMF
 Item {
     id: root
     property string icon: "package"
-    property string title: "暂无内容"
+    property string title: App.translate("暂无内容", App.language)
     property string text: ""
     property string actionText: ""
     signal action()

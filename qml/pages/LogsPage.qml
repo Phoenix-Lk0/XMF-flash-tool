@@ -20,7 +20,7 @@ Item {
 
     AppFileDialog {
         id: exportDialog
-        title: "导出日志"
+        title: App.translate("导出日志", App.language)
         nameFilters: ["日志文件 (*.log *.txt)", "所有文件 (*.*)"]
         onAccepted: {
             const path = String(selectedFile).replace(/^file:\/\/\//, "").replace(/\//g, "\\")
@@ -39,18 +39,18 @@ Item {
 
         PageHeader {
             width: parent.width
-            title: "运行日志"
-            subtitle: "所有工具、设备与刷写流程的实时输出"
+            title: App.translate("运行日志", App.language)
+            subtitle: App.translate("所有工具、设备与刷写流程的实时输出", App.language)
             icon: "file-text"
             AppButton {
-                text: "导出"
+                text: App.translate("导出", App.language)
                 icon: "download"
                 kind: 1
                 small: true
                 onClicked: exportDialog.open()
             }
             AppButton {
-                text: "复制"
+                text: App.translate("复制", App.language)
                 icon: "copy"
                 kind: 1
                 small: true
@@ -60,7 +60,7 @@ Item {
                 }
             }
             AppButton {
-                text: "清空"
+                text: App.translate("清空", App.language)
                 icon: "trash-2"
                 kind: 2
                 small: true

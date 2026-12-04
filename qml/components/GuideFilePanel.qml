@@ -12,7 +12,7 @@ Item {
     property string platform: "qcom"
     /// Optional explicit attribute list (packets page uses a combined list).
     property var attributeList: []
-    property string title: "深度刷机引导文件（免授权）"
+    property string title: App.translate("深度刷机引导文件（免授权）", App.language)
     property int packetIndex: 0
     property int modelIndex: 0
     property int attributeIndex: 0
@@ -96,7 +96,7 @@ Item {
 
     AppFileDialog {
         id: fileDialog
-        title: "选择本地引导文件"
+        title: App.translate("选择本地引导文件", App.language)
         nameFilters: panel.fileFilters()
         onAccepted: panel.useLocal(String(selectedFile).replace(/^file:\/\/\//, "").replace(/\//g, "\\"))
     }
@@ -115,7 +115,7 @@ Item {
                 height: 26
                 spacing: 8
                 Text {
-                    text: "当前引导文件"
+                    text: App.translate("当前引导文件", App.language)
                     color: Theme.textMuted
                     font.pixelSize: Theme.fs(10)
                     anchors.verticalCenter: parent.verticalCenter
@@ -130,7 +130,7 @@ Item {
                     anchors.verticalCenter: parent.verticalCenter
                 }
                 AppButton {
-                    text: "选择本地文件"
+                    text: App.translate("选择本地文件", App.language)
                     icon: "folder-open"
                     kind: 1
                     small: true
@@ -138,7 +138,7 @@ Item {
                     onClicked: fileDialog.open()
                 }
                 AppButton {
-                    text: "复制路径"
+                    text: App.translate("复制路径", App.language)
                     icon: "copy"
                     kind: 2
                     small: true
@@ -147,7 +147,7 @@ Item {
                     onClicked: App.copyText(App.guideFile)
                 }
                 AppButton {
-                    text: "清除"
+                    text: App.translate("清除", App.language)
                     kind: 2
                     small: true
                     visible: App.guideFile.length > 0
@@ -163,7 +163,7 @@ Item {
                 height: 28
                 spacing: 6
                 Text {
-                    text: "引导包"
+                    text: App.translate("引导包", App.language)
                     color: Theme.textMuted
                     font.pixelSize: Theme.fs(10)
                     anchors.verticalCenter: parent.verticalCenter
@@ -190,7 +190,7 @@ Item {
                     }
                 }
                 Text {
-                    text: "机型"
+                    text: App.translate("机型", App.language)
                     color: Theme.textMuted
                     font.pixelSize: Theme.fs(10)
                     anchors.verticalCenter: parent.verticalCenter
@@ -217,7 +217,7 @@ Item {
                     }
                 }
                 Text {
-                    text: "文件"
+                    text: App.translate("文件", App.language)
                     color: Theme.textMuted
                     font.pixelSize: Theme.fs(10)
                     anchors.verticalCenter: parent.verticalCenter
@@ -242,7 +242,7 @@ Item {
                     }
                 }
                 AppButton {
-                    text: "从引导包提取"
+                    text: App.translate("从引导包提取", App.language)
                     icon: "package"
                     kind: 0
                     small: true

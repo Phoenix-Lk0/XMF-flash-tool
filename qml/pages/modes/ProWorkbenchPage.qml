@@ -37,19 +37,19 @@ Item {
 
         PageHeader {
             width: parent.width
-            title: "专业工作台"
-            subtitle: "欧加刷写 · ROM 资源 · EDL 维护 · 投屏 · OCDT · TWRP"
+            title: App.translate("专业工作台", App.language)
+            subtitle: App.translate("欧加刷写 · ROM 资源 · EDL 维护 · 投屏 · OCDT · TWRP", App.language)
             icon: "wrench"
 
             AppButton {
-                text: "返回"
+                text: App.translate("返回", App.language)
                 icon: "arrow-left"
                 kind: 2
                 small: true
                 onClicked: page.backRequested()
             }
             AppButton {
-                text: "刷新设备"
+                text: App.translate("刷新设备", App.language)
                 icon: "refresh-cw"
                 kind: 1
                 small: true
@@ -66,7 +66,7 @@ Item {
             GlassSurface {
                 width: 190
                 height: parent.height
-                title: "工具"
+                title: App.translate("工具", App.language)
 
                 Column {
                     anchors.fill: parent
@@ -132,7 +132,7 @@ Item {
                         width: parent.width
                         height: Math.max(430, page.height - 120)
                         visible: page.tab === "oplus"
-                        title: "欧加刷写工作台 · OPPO / 一加 / realme"
+                        title: App.translate("欧加刷写工作台 · OPPO / 一加 / realme", App.language)
 
                         Column {
                             anchors.fill: parent
@@ -141,7 +141,7 @@ Item {
 
                             Text {
                                 width: parent.width
-                                text: "流程：检查全量包 / 售后包 → 解包 OFP / OZIP / OTA → 生成 Fastboot 刷写计划 → 执行。"
+                                text: App.translate("流程：检查全量包 / 售后包 → 解包 OFP / OZIP / OTA → 生成 Fastboot 刷写计划 → 执行。", App.language)
                                       + "写操作需二次确认，默认只刷 boot 类安全分区。"
                                 color: Theme.textMuted
                                 font.pixelSize: Theme.fs(11)
@@ -149,24 +149,24 @@ Item {
                             }
                             Row {
                                 spacing: 8
-                                AppButton { text: "检查固件包"; icon: "package-search"; small: true; kind: 0; onClicked: page.open("oplus.package.inspect") }
-                                AppButton { text: "生成刷写计划"; icon: "list-ordered"; small: true; kind: 1; onClicked: page.open("oplus.flash.plan") }
-                                AppButton { text: "Fastboot 刷写"; icon: "flame"; small: true; kind: 1; onClicked: page.open("oplus.flash.run") }
-                                AppButton { text: "OTA / 降级检查"; icon: "history"; small: true; kind: 1; onClicked: page.open("oplus.ota.inspect") }
+                                AppButton { text: App.translate("检查固件包", App.language); icon: "package-search"; small: true; kind: 0; onClicked: page.open("oplus.package.inspect") }
+                                AppButton { text: App.translate("生成刷写计划", App.language); icon: "list-ordered"; small: true; kind: 1; onClicked: page.open("oplus.flash.plan") }
+                                AppButton { text: App.translate("Fastboot 刷写", App.language); icon: "flame"; small: true; kind: 1; onClicked: page.open("oplus.flash.run") }
+                                AppButton { text: App.translate("OTA / 降级检查", App.language); icon: "history"; small: true; kind: 1; onClicked: page.open("oplus.ota.inspect") }
                             }
                             Row {
                                 spacing: 8
-                                AppButton { text: "OFP / OZIP 解包"; icon: "file-archive"; small: true; kind: 2; onClicked: page.open("firmware.file.unpackOfp") }
-                                AppButton { text: "Payload 解包"; icon: "package"; small: true; kind: 2; onClicked: page.open("image.payload.unpack") }
-                                AppButton { text: "Super 修复"; icon: "layers"; small: true; kind: 2; onClicked: page.open("image.super.merge") }
-                                AppButton { text: "ARB / 熔断检查"; icon: "shield-alert"; small: true; kind: 2; onClicked: page.open("oplus.ota.inspect") }
+                                AppButton { text: App.translate("OFP / OZIP 解包", App.language); icon: "file-archive"; small: true; kind: 2; onClicked: page.open("firmware.file.unpackOfp") }
+                                AppButton { text: App.translate("Payload 解包", App.language); icon: "package"; small: true; kind: 2; onClicked: page.open("image.payload.unpack") }
+                                AppButton { text: App.translate("Super 修复", App.language); icon: "layers"; small: true; kind: 2; onClicked: page.open("image.super.merge") }
+                                AppButton { text: App.translate("ARB / 熔断检查", App.language); icon: "shield-alert"; small: true; kind: 2; onClicked: page.open("oplus.ota.inspect") }
                             }
 
                             Rectangle { width: parent.width; height: 1; color: Theme.divider }
 
                             Text {
                                 width: parent.width
-                                text: "全量包 / 售后包 / 救砖"
+                                text: App.translate("全量包 / 售后包 / 救砖", App.language)
                                 color: Theme.text
                                 font.pixelSize: Theme.fs(12)
                                 font.weight: Font.DemiBold
@@ -201,7 +201,7 @@ Item {
                         width: parent.width
                         height: Math.max(430, page.height - 120)
                         visible: page.tab === "rom"
-                        title: "ROM 资源中心"
+                        title: App.translate("ROM 资源中心", App.language)
 
                         Column {
                             anchors.fill: parent
@@ -210,21 +210,21 @@ Item {
 
                             Text {
                                 width: parent.width
-                                text: "小米 / Redmi 支持在线检索与下载；OPPO / realme / 魅族 / 联想 提供官方入口与通用 URL 下载。"
+                                text: App.translate("小米 / Redmi 支持在线检索与下载；OPPO / realme / 魅族 / 联想 提供官方入口与通用 URL 下载。", App.language)
                                 color: Theme.textMuted
                                 font.pixelSize: Theme.fs(11)
                                 wrapMode: Text.Wrap
                             }
                             Row {
                                 spacing: 8
-                                AppButton { text: "小米 / Redmi 检索"; icon: "search"; small: true; kind: 0; onClicked: page.open("firmware.xiaomi.search") }
-                                AppButton { text: "小米 / Redmi 下载"; icon: "download"; small: true; kind: 0; onClicked: page.open("firmware.xiaomi.download") }
-                                AppButton { text: "通用 ROM 下载"; icon: "download-cloud"; small: true; kind: 1; onClicked: page.open("firmware.rom.download") }
-                                AppButton { text: "多线程下载"; icon: "download"; small: true; kind: 1; onClicked: page.open("firmware.rom.multidownload") }
-                                AppButton { text: "OTA 检查"; icon: "history"; small: true; kind: 1; onClicked: page.open("firmware.xiaomi.otaCheck") }
+                                AppButton { text: App.translate("小米 / Redmi 检索", App.language); icon: "search"; small: true; kind: 0; onClicked: page.open("firmware.xiaomi.search") }
+                                AppButton { text: App.translate("小米 / Redmi 下载", App.language); icon: "download"; small: true; kind: 0; onClicked: page.open("firmware.xiaomi.download") }
+                                AppButton { text: App.translate("通用 ROM 下载", App.language); icon: "download-cloud"; small: true; kind: 1; onClicked: page.open("firmware.rom.download") }
+                                AppButton { text: App.translate("多线程下载", App.language); icon: "download"; small: true; kind: 1; onClicked: page.open("firmware.rom.multidownload") }
+                                AppButton { text: App.translate("OTA 检查", App.language); icon: "history"; small: true; kind: 1; onClicked: page.open("firmware.xiaomi.otaCheck") }
                             }
                             Rectangle { width: parent.width; height: 1; color: Theme.divider }
-                            Text { text: "品牌入口"; color: Theme.text; font.pixelSize: Theme.fs(12); font.weight: Font.DemiBold }
+                            Text { text: App.translate("品牌入口", App.language); color: Theme.text; font.pixelSize: Theme.fs(12); font.weight: Font.DemiBold }
                             Grid {
                                 columns: 3
                                 spacing: 8
@@ -238,7 +238,7 @@ Item {
                                         width: 190; height: 60; radius: Theme.r12
                                         color: Theme.panel; border.width: 1; border.color: Theme.border
                                         Text { x: 10; y: 10; text: modelData.n; color: Theme.text; font.pixelSize: Theme.fs(12); font.weight: Font.DemiBold }
-                                        Text { x: 10; y: 33; text: "官方固件入口 →"; color: Theme.accent; font.pixelSize: Theme.fs(9) }
+                                        Text { x: 10; y: 33; text: App.translate("官方固件入口 →", App.language); color: Theme.accent; font.pixelSize: Theme.fs(9) }
                                         MouseArea {
                                             anchors.fill: parent; cursorShape: Qt.PointingHandCursor
                                             onClicked: {
@@ -260,7 +260,7 @@ Item {
                             }
                             Text {
                                 width: parent.width
-                                text: "下载支持 HTTP Range 断点续传；大文件建议使用「通用 ROM 下载」并填写直链。"
+                                text: App.translate("下载支持 HTTP Range 断点续传；大文件建议使用「通用 ROM 下载」并填写直链。", App.language)
                                 color: Theme.textDim
                                 font.pixelSize: Theme.fs(9)
                                 wrapMode: Text.Wrap
@@ -273,7 +273,7 @@ Item {
                         width: parent.width
                         height: Math.max(430, page.height - 120)
                         visible: page.tab === "edl"
-                        title: "EDL 专用维护 · Qualcomm 9008"
+                        title: App.translate("EDL 专用维护 · Qualcomm 9008", App.language)
 
                         Column {
                             anchors.fill: parent
@@ -281,7 +281,7 @@ Item {
                             spacing: 10
                             Text {
                                 width: parent.width
-                                text: "复用 XMF 的 Firehose / qedl 后端。GPT 写入和格式化 LUN 属于危险操作，必须二次确认。"
+                                text: App.translate("复用 XMF 的 Firehose / qedl 后端。GPT 写入和格式化 LUN 属于危险操作，必须二次确认。", App.language)
                                 color: Theme.textMuted
                                 font.pixelSize: Theme.fs(11)
                                 wrapMode: Text.Wrap
@@ -309,15 +309,15 @@ Item {
                             }
                             Text {
                                 width: parent.width
-                                text: "强开 OEM / 解锁：请在 Bootloader 使用「OEM 解锁 / 回锁」工具；不同厂商策略不同。"
+                                text: App.translate("强开 OEM / 解锁：请在 Bootloader 使用「OEM 解锁 / 回锁」工具；不同厂商策略不同。", App.language)
                                 color: Theme.textDim
                                 font.pixelSize: Theme.fs(9)
                                 wrapMode: Text.Wrap
                             }
                             Row {
                                 spacing: 8
-                                AppButton { text: "打开 Bootloader OEM 工具"; icon: "unlock"; small: true; kind: 2; onClicked: page.open("fastboot.oem") }
-                                AppButton { text: "强开 OEM（厂商策略）"; icon: "unlock-keyhole"; small: true; kind: 2; onClicked: page.open("oem.unlock.strategy") }
+                                AppButton { text: App.translate("打开 Bootloader OEM 工具", App.language); icon: "unlock"; small: true; kind: 2; onClicked: page.open("fastboot.oem") }
+                                AppButton { text: App.translate("强开 OEM（厂商策略）", App.language); icon: "unlock-keyhole"; small: true; kind: 2; onClicked: page.open("oem.unlock.strategy") }
                             }
                         }
                     }
@@ -327,7 +327,7 @@ Item {
                         width: parent.width
                         height: Math.max(430, page.height - 120)
                         visible: page.tab === "scrcpy"
-                        title: "scrcpy 参数面板"
+                        title: App.translate("scrcpy 参数面板", App.language)
 
                         Column {
                             anchors.fill: parent
@@ -335,18 +335,18 @@ Item {
                             spacing: 10
                             Text {
                                 width: parent.width
-                                text: "分辨率 / 帧率 / 码率 / 标题 / 虚拟按键 / 保持唤醒 / 录制。启动后使用 scrcpy 自带窗口。"
+                                text: App.translate("分辨率 / 帧率 / 码率 / 标题 / 虚拟按键 / 保持唤醒 / 录制。启动后使用 scrcpy 自带窗口。", App.language)
                                 color: Theme.textMuted
                                 font.pixelSize: Theme.fs(11)
                                 wrapMode: Text.Wrap
                             }
                             Row {
                                 spacing: 8
-                                AppButton { text: "参数投屏"; icon: "monitor-smartphone"; small: true; kind: 0; onClicked: page.open("scrcpy.launch") }
-                                AppButton { text: "快速投屏"; icon: "play"; small: true; kind: 1; onClicked: App.officialTools.launch("scrcpy") }
-                                AppButton { text: "刷新设备"; icon: "refresh-cw"; small: true; kind: 2; onClicked: App.refreshDevices() }
+                                AppButton { text: App.translate("参数投屏", App.language); icon: "monitor-smartphone"; small: true; kind: 0; onClicked: page.open("scrcpy.launch") }
+                                AppButton { text: App.translate("快速投屏", App.language); icon: "play"; small: true; kind: 1; onClicked: App.officialTools.launch("scrcpy") }
+                                AppButton { text: App.translate("刷新设备", App.language); icon: "refresh-cw"; small: true; kind: 2; onClicked: App.refreshDevices() }
                             }
-                            Text { text: "默认：1600 宽 · 60 FPS · 8 Mbps · 无音频 · 保持唤醒"; color: Theme.textDim; font.pixelSize: Theme.fs(10) }
+                            Text { text: App.translate("默认：1600 宽 · 60 FPS · 8 Mbps · 无音频 · 保持唤醒", App.language); color: Theme.textDim; font.pixelSize: Theme.fs(10) }
                         }
                     }
 
@@ -363,15 +363,15 @@ Item {
                             spacing: 10
                             Text {
                                 width: parent.width
-                                text: "分析和生成 OCDT 配置。生成的是可读 XML 模板，正式刷机前需与官方 OCDT 对照。"
+                                text: App.translate("分析和生成 OCDT 配置。生成的是可读 XML 模板，正式刷机前需与官方 OCDT 对照。", App.language)
                                 color: Theme.textMuted
                                 font.pixelSize: Theme.fs(11)
                                 wrapMode: Text.Wrap
                             }
                             Row {
                                 spacing: 8
-                                AppButton { text: "分析 OCDT"; icon: "file-search"; small: true; kind: 0; onClicked: page.open("oplus.ocdt.inspect") }
-                                AppButton { text: "生成模板"; icon: "file-plus"; small: true; kind: 1; onClicked: page.open("oplus.ocdt.generate") }
+                                AppButton { text: App.translate("分析 OCDT", App.language); icon: "file-search"; small: true; kind: 0; onClicked: page.open("oplus.ocdt.inspect") }
+                                AppButton { text: App.translate("生成模板", App.language); icon: "file-plus"; small: true; kind: 1; onClicked: page.open("oplus.ocdt.generate") }
                             }
                         }
                     }
@@ -381,7 +381,7 @@ Item {
                         width: parent.width
                         height: Math.max(430, page.height - 120)
                         visible: page.tab === "gki"
-                        title: "GKI 制作 / AVB 签名"
+                        title: App.translate("GKI 制作 / AVB 签名", App.language)
 
                         Column {
                             anchors.fill: parent
@@ -389,26 +389,26 @@ Item {
                             spacing: 10
                             Text {
                                 width: parent.width
-                                text: "从 boot 提取 GKI Image，换回 boot；AVB 签名调用 AOSP avbtool，需要私钥与分区大小。"
+                                text: App.translate("从 boot 提取 GKI Image，换回 boot；AVB 签名调用 AOSP avbtool，需要私钥与分区大小。", App.language)
                                 color: Theme.textMuted
                                 font.pixelSize: Theme.fs(11)
                                 wrapMode: Text.Wrap
                             }
                             Row {
                                 spacing: 8
-                                AppButton { text: "GKI 解包"; icon: "cpu"; small: true; kind: 0; onClicked: page.open("image.gki.unpack") }
-                                AppButton { text: "GKI 重打包"; icon: "package"; small: true; kind: 1; onClicked: page.open("image.gki.pack") }
-                                AppButton { text: "AVB 签名"; icon: "shield-check"; small: true; kind: 1; onClicked: page.open("image.avb.sign") }
+                                AppButton { text: App.translate("GKI 解包", App.language); icon: "cpu"; small: true; kind: 0; onClicked: page.open("image.gki.unpack") }
+                                AppButton { text: App.translate("GKI 重打包", App.language); icon: "package"; small: true; kind: 1; onClicked: page.open("image.gki.pack") }
+                                AppButton { text: App.translate("AVB 签名", App.language); icon: "shield-check"; small: true; kind: 1; onClicked: page.open("image.avb.sign") }
                             }
                             Row {
                                 spacing: 8
-                                AppButton { text: "VBMeta 信息"; icon: "info"; small: true; kind: 2; onClicked: page.open("image.vbmeta.info") }
-                                AppButton { text: "关闭校验"; icon: "shield-off"; small: true; kind: 2; onClicked: page.open("image.vbmeta.disable") }
-                                AppButton { text: "DM-verity 校验"; icon: "shield"; small: true; kind: 2; onClicked: page.open("image.vbmeta.verify") }
+                                AppButton { text: App.translate("VBMeta 信息", App.language); icon: "info"; small: true; kind: 2; onClicked: page.open("image.vbmeta.info") }
+                                AppButton { text: App.translate("关闭校验", App.language); icon: "shield-off"; small: true; kind: 2; onClicked: page.open("image.vbmeta.disable") }
+                                AppButton { text: App.translate("DM-verity 校验", App.language); icon: "shield"; small: true; kind: 2; onClicked: page.open("image.vbmeta.verify") }
                             }
                             Text {
                                 width: parent.width
-                                text: "AVB 签名需要 avbtool；未安装时会明确报错，不会伪造签名。"
+                                text: App.translate("AVB 签名需要 avbtool；未安装时会明确报错，不会伪造签名。", App.language)
                                 color: Theme.textDim
                                 font.pixelSize: Theme.fs(9)
                                 wrapMode: Text.Wrap
@@ -421,7 +421,7 @@ Item {
                         width: parent.width
                         height: Math.max(430, page.height - 120)
                         visible: page.tab === "apps"
-                        title: "应用管理 / 数据备份"
+                        title: App.translate("应用管理 / 数据备份", App.language)
 
                         Column {
                             anchors.fill: parent
@@ -429,26 +429,26 @@ Item {
                             spacing: 10
                             Text {
                                 width: parent.width
-                                text: "冻结 / 解冻 / 卸载应用、提取 APK、安装 APK，以及相册 / 视频 / 通讯录备份。"
+                                text: App.translate("冻结 / 解冻 / 卸载应用、提取 APK、安装 APK，以及相册 / 视频 / 通讯录备份。", App.language)
                                 color: Theme.textMuted
                                 font.pixelSize: Theme.fs(11)
                                 wrapMode: Text.Wrap
                             }
                             Row {
                                 spacing: 8
-                                AppButton { text: "冻结 / 解冻 / 卸载"; icon: "package-x"; small: true; kind: 0; onClicked: page.open("adb.app.control") }
-                                AppButton { text: "提取 APK"; icon: "file-down"; small: true; kind: 1; onClicked: page.open("adb.apk.extract") }
-                                AppButton { text: "安装 APK"; icon: "download"; small: true; kind: 1; onClicked: page.open("adb.install") }
+                                AppButton { text: App.translate("冻结 / 解冻 / 卸载", App.language); icon: "package-x"; small: true; kind: 0; onClicked: page.open("adb.app.control") }
+                                AppButton { text: App.translate("提取 APK", App.language); icon: "file-down"; small: true; kind: 1; onClicked: page.open("adb.apk.extract") }
+                                AppButton { text: App.translate("安装 APK", App.language); icon: "download"; small: true; kind: 1; onClicked: page.open("adb.install") }
                             }
                             Row {
                                 spacing: 8
-                                AppButton { text: "相册 / 视频备份"; icon: "images"; small: true; kind: 2; onClicked: page.open("adb.media.backup") }
-                                AppButton { text: "通讯录导出"; icon: "contact"; small: true; kind: 2; onClicked: page.open("adb.contacts.backup") }
-                                AppButton { text: "设备信息"; icon: "info"; small: true; kind: 2; onClicked: page.open("adb.info") }
+                                AppButton { text: App.translate("相册 / 视频备份", App.language); icon: "images"; small: true; kind: 2; onClicked: page.open("adb.media.backup") }
+                                AppButton { text: App.translate("通讯录导出", App.language); icon: "contact"; small: true; kind: 2; onClicked: page.open("adb.contacts.backup") }
+                                AppButton { text: App.translate("设备信息", App.language); icon: "info"; small: true; kind: 2; onClicked: page.open("adb.info") }
                             }
                             Text {
                                 width: parent.width
-                                text: "应用管理依赖 ADB 调试授权；通讯录导出需要设备授权 content provider。"
+                                text: App.translate("应用管理依赖 ADB 调试授权；通讯录导出需要设备授权 content provider。", App.language)
                                 color: Theme.textDim
                                 font.pixelSize: Theme.fs(9)
                                 wrapMode: Text.Wrap
@@ -461,7 +461,7 @@ Item {
                         width: parent.width
                         height: Math.max(430, page.height - 120)
                         visible: page.tab === "twrp"
-                        title: "TWRP 分区工作台"
+                        title: App.translate("TWRP 分区工作台", App.language)
 
                         Column {
                             anchors.fill: parent
@@ -469,21 +469,21 @@ Item {
                             spacing: 10
                             Text {
                                 width: parent.width
-                                text: "通过 ADB 在 TWRP Recovery 中 dd 读取 / 写回 by-name 分区。写入与擦除都有保护与确认。"
+                                text: App.translate("通过 ADB 在 TWRP Recovery 中 dd 读取 / 写回 by-name 分区。写入与擦除都有保护与确认。", App.language)
                                 color: Theme.textMuted
                                 font.pixelSize: Theme.fs(11)
                                 wrapMode: Text.Wrap
                             }
                             Row {
                                 spacing: 8
-                                AppButton { text: "读取分区"; icon: "table"; small: true; kind: 0; onClicked: page.open("twrp.partitions") }
-                                AppButton { text: "备份"; icon: "save"; small: true; kind: 1; onClicked: page.open("twrp.backup") }
-                                AppButton { text: "恢复"; icon: "upload"; small: true; kind: 2; onClicked: page.open("twrp.restore") }
-                                AppButton { text: "擦除"; icon: "eraser"; small: true; kind: 2; onClicked: page.open("twrp.erase") }
+                                AppButton { text: App.translate("读取分区", App.language); icon: "table"; small: true; kind: 0; onClicked: page.open("twrp.partitions") }
+                                AppButton { text: App.translate("备份", App.language); icon: "save"; small: true; kind: 1; onClicked: page.open("twrp.backup") }
+                                AppButton { text: App.translate("恢复", App.language); icon: "upload"; small: true; kind: 2; onClicked: page.open("twrp.restore") }
+                                AppButton { text: App.translate("擦除", App.language); icon: "eraser"; small: true; kind: 2; onClicked: page.open("twrp.erase") }
                             }
                             Text {
                                 width: parent.width
-                                text: "提示：TWRP 需支持 /dev/block/by-name 与 dd；系统分区在保护列表内，禁止擦除。"
+                                text: App.translate("提示：TWRP 需支持 /dev/block/by-name 与 dd；系统分区在保护列表内，禁止擦除。", App.language)
                                 color: Theme.textDim
                                 font.pixelSize: Theme.fs(9)
                                 wrapMode: Text.Wrap

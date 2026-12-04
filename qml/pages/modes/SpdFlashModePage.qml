@@ -93,7 +93,7 @@ Item {
         anchors.fill: parent
 
         title: "SPD Flash Tool"
-        subtitle: "紫光展锐 PAC 固件 · FDL1 / FDL2 下载"
+        subtitle: App.translate("紫光展锐 PAC 固件 · FDL1 / FDL2 下载", App.language)
         icon: "layers"
         tag: "FDL"
         accentColor: page.modeColor
@@ -120,14 +120,14 @@ Item {
 
         headerActions: [
             AppButton {
-                text: "刷新设备"
+                text: App.translate("刷新设备", App.language)
                 icon: "refresh-cw"
                 kind: 1
                 small: true
                 onClicked: page.scanDevice()
             },
             AppButton {
-                text: "全部下载"
+                text: App.translate("全部下载", App.language)
                 icon: "download"
                 kind: 0
                 small: true
@@ -143,7 +143,7 @@ Item {
             ModeCard {
                 Layout.fillWidth: true
                 Layout.fillHeight: true
-                title: "PAC 镜像表"
+                title: App.translate("PAC 镜像表", App.language)
                 subtitle: page.tableSubtitle.length > 0 ? page.tableSubtitle : "尚未加载 PAC"
                 icon: "layers"
                 accentColor: page.modeColor
@@ -158,7 +158,7 @@ Item {
                     },
                     Text {
                         visible: table.count > 0
-                        text: "全选"
+                        text: App.translate("全选", App.language)
                         color: table.allSelected ? Theme.text : Theme.textMuted
                         font.pixelSize: Theme.fs(10)
                     },
@@ -177,10 +177,10 @@ Item {
                     checkable: true
                     columns: [
                         { label: "LUN", role: "lun", width: 78 },
-                        { label: "名称", role: "name", flex: true },
-                        { label: "大小", role: "size", width: 68, align: "right", mono: true },
-                        { label: "起始偏移", role: "address", width: 84, mono: true },
-                        { label: "操作", role: "action", width: 44, align: "right" }
+                        { label: App.translate("名称", App.language), role: "name", flex: true },
+                        { label: App.translate("大小", App.language), role: "size", width: 68, align: "right", mono: true },
+                        { label: App.translate("起始偏移", App.language), role: "address", width: 84, mono: true },
+                        { label: App.translate("操作", App.language), role: "action", width: 44, align: "right" }
                     ]
                     emptyIcon: "file-archive"
                     emptyTitle: "尚未加载 PAC 固件"
@@ -206,7 +206,7 @@ Item {
                     ModeCard {
                         Layout.fillWidth: true
                         Layout.preferredHeight: Math.max(112, Math.min(146, page.height * 0.17))
-                        title: "FDL 状态"
+                        title: App.translate("FDL 状态", App.language)
                         icon: "activity"
                         accentColor: page.modeColor
 
@@ -229,7 +229,7 @@ Item {
                             ModeStatusLamp {
                                 Layout.fillWidth: true
                                 stateName: App.adbDevices.length > 0 ? "ok" : "idle"
-                                label: "ADB 设备"
+                                label: App.translate("ADB 设备", App.language)
                                 detail: App.adbDevices.length > 0 ? ("已连接 " + App.adbDevices.length) : "未连接"
                             }
                         }
@@ -238,7 +238,7 @@ Item {
                     ModeCard {
                         Layout.fillWidth: true
                         Layout.preferredHeight: Math.max(132, Math.min(180, page.height * 0.21))
-                        title: "操作"
+                        title: App.translate("操作", App.language)
                         icon: "sliders-horizontal"
                         accentColor: page.modeColor
 
@@ -252,7 +252,7 @@ Item {
 
                                 AppButton {
                                     Layout.fillWidth: true
-                                    text: "全部下载"
+                                    text: App.translate("全部下载", App.language)
                                     icon: "download"
                                     kind: 0
                                     small: true
@@ -260,7 +260,7 @@ Item {
                                 }
                                 AppButton {
                                     Layout.fillWidth: true
-                                    text: "单分区"
+                                    text: App.translate("单分区", App.language)
                                     icon: "list-checks"
                                     kind: 1
                                     small: true
@@ -279,7 +279,7 @@ RowLayout {
 
                                 AppButton {
                                     Layout.fillWidth: true
-                                    text: "备份分区"
+                                    text: App.translate("备份分区", App.language)
                                     icon: "hard-drive-upload"
                                     kind: 1
                                     small: true
@@ -287,7 +287,7 @@ RowLayout {
                                 }
                                 AppButton {
                                     Layout.fillWidth: true
-                                    text: "格式化"
+                                    text: App.translate("格式化", App.language)
                                     icon: "trash-2"
                                     kind: 1
                                     small: true
@@ -309,7 +309,7 @@ RowLayout {
                     ModeCard {
                         Layout.fillWidth: true
                         Layout.preferredHeight: 86
-                        title: "最近结果"
+                        title: App.translate("最近结果", App.language)
                         icon: "badge-check"
                         accentColor: page.modeColor
 
@@ -342,14 +342,14 @@ RowLayout {
 
                                 Text {
                                     width: parent.width
-                                    text: "尚无刷机记录"
+                                    text: App.translate("尚无刷机记录", App.language)
                                     color: Theme.text
                                     font.pixelSize: Theme.fs(11)
                                     elide: Text.ElideRight
                                 }
                                 Text {
                                     width: parent.width
-                                    text: "执行下载后在这里显示 PASS / FAIL"
+                                    text: App.translate("执行下载后在这里显示 PASS / FAIL", App.language)
                                     color: Theme.textMuted
                                     font.pixelSize: Theme.fs(10)
                                     elide: Text.ElideRight
@@ -374,7 +374,7 @@ RowLayout {
 
     AppFileDialog {
         id: pacDialog
-        title: "选择展锐 PAC 固件"
+        title: App.translate("选择展锐 PAC 固件", App.language)
         nameFilters: [
             "展锐固件 (*.pac)",
             "所有文件 (*.*)"

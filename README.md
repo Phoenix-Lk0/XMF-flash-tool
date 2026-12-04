@@ -2,6 +2,8 @@
 
 # XMF Flash Tool
 
+[English](README.en.md) · 简体中文
+
 **Windows 桌面刷机工具箱 · 251 个工具 · 6 大芯片平台**
 
 高通 9008 / 联发科 / 紫光展锐 / 瑞芯微 / 全志 / 晶晨  
@@ -91,6 +93,7 @@ Fastboot · Recovery · EDL · Root · 镜像处理 · 固件资源
 - OPPO / realme / 一加 / 魅族 / 联想官方入口
 - 批量任务、多设备并行、命令控制台
 - 环境自检、工具链 SHA256 校验
+- 多语言：默认跟随系统，支持中文 / English，也可在设置中手动切换
 
 ## 界面
 

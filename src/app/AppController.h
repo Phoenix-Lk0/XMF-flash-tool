@@ -40,6 +40,8 @@ class AppController : public QObject {
     Q_PROPERTY(QVariantList recentTasks READ recentTasks NOTIFY tasksChanged)
     Q_PROPERTY(QString productName READ productName CONSTANT)
     Q_PROPERTY(QString version READ version CONSTANT)
+    Q_PROPERTY(QString language READ language NOTIFY languageChanged)
+    Q_PROPERTY(QString languageMode READ languageMode NOTIFY languageChanged)
     Q_PROPERTY(QString dataPath READ dataPath CONSTANT)
     Q_PROPERTY(bool admin READ isAdmin CONSTANT)
     Q_PROPERTY(bool darkTheme READ darkTheme NOTIFY darkThemeChanged)
@@ -83,6 +85,8 @@ public:
     QVariantList recentTasks() const;
     QString productName() const { return QStringLiteral("XMF Flash Tool"); }
     QString version() const;
+    QString language() const;
+    QString languageMode() const;
     QString dataPath() const;
     bool isAdmin() const;
     bool darkTheme() const;
@@ -124,6 +128,10 @@ public:
     Q_INVOKABLE QString pickGuideFromPacket(const QString& packetId, const QString& model,
                                             const QString& attribute);
 
+    /// Translate a UI source string. Passing the current App.language makes
+    /// QML bindings re-evaluate when the language changes.
+    Q_INVOKABLE QString translate(const QString& source, const QString& language = {}) const;
+    Q_INVOKABLE void setLanguage(const QString& mode);
     Q_INVOKABLE QString formatBytes(qint64 bytes) const;
     Q_INVOKABLE QString formatDuration(qint64 ms) const;
     Q_INVOKABLE void copyText(const QString& text) const;
@@ -178,6 +186,7 @@ signals:
     void usbSpeedTextChanged();
     void toolchainReadyChanged();
     void guideFileChanged();
+    void languageChanged();
     void updateStateChanged();
     void notifyRequested(const QString& type, const QString& message);
 
@@ -191,6 +200,8 @@ private:
     bool m_toolchainReady = true;
     QString m_toolchainError;
     QString m_guideFile;
+    QHash<QString, QString> m_translations;
+    void loadTranslations();
     device::PortsModel m_ports;
     FirmwareWorkspace m_workspace;
     FirmwareBrowser m_firmware;
@@ -204,6 +215,7 @@ private:
     bool m_refreshingDevices = false;
     bool m_initialized = false;
     mutable QVariantList m_toolsCache;
+    mutable QString m_toolsCacheLanguage;
     QNetworkAccessManager m_network;
     bool m_updateChecking = false;
     bool m_updateAvailable = false;

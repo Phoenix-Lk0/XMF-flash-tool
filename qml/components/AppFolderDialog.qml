@@ -9,7 +9,7 @@ Item {
     visible: false
     z: 6000
 
-    property string title: "选择文件夹"
+    property string title: App.translate("选择文件夹", App.language)
     property url selectedFolder
     property url currentFolder: "file:///C:/"
 

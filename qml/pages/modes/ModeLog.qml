@@ -103,7 +103,7 @@ GlassSurface {
 
             Text {
                 Layout.alignment: Qt.AlignVCenter
-                text: "运行日志"
+                text: App.translate("运行日志", App.language)
                 color: Theme.text
                 font.pixelSize: Theme.fs(12)
                 font.weight: Font.DemiBold
@@ -132,7 +132,7 @@ GlassSurface {
 
                 Text {
                     anchors.centerIn: parent
-                    text: "自动滚动"
+                    text: App.translate("自动滚动", App.language)
                     color: root.follow ? root.accentColor : Theme.textMuted
                     font.pixelSize: Theme.fs(9)
                 }

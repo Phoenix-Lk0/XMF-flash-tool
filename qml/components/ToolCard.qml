@@ -35,7 +35,7 @@ Item {
 
         Text {
             width: Math.min(220, parent.width * 0.22)
-            text: root.toolData.name || ""
+            text: App.translate(root.toolData.name || "", App.language)
             color: Theme.text
             font.pixelSize: Theme.fs(12)
             elide: Text.ElideRight
@@ -44,7 +44,7 @@ Item {
 
         Text {
             width: parent.width - Math.min(220, parent.width * 0.22) - 250
-            text: root.toolData.desc || ""
+            text: App.translate(root.toolData.desc || "", App.language)
             color: Theme.textMuted
             font.pixelSize: Theme.fs(11)
             elide: Text.ElideRight

@@ -105,7 +105,7 @@ Item {
                 anchors.top: parent.top
                 anchors.topMargin: 7
                 width: parent.width - 40
-                text: sheet.toolData.name || "运行工具"
+                text: App.translate(sheet.toolData.name || "运行工具", App.language)
                 color: Theme.text
                 font.pixelSize: Theme.fs(12)
                 font.weight: Font.DemiBold
@@ -117,7 +117,7 @@ Item {
                 anchors.top: sheetTitle.bottom
                 anchors.topMargin: 2
                 width: parent.width - 40
-                text: sheet.toolData.desc || ""
+                text: App.translate(sheet.toolData.desc || "", App.language)
                 color: Theme.textMuted
                 font.pixelSize: Theme.fs(10)
                 elide: Text.ElideRight
@@ -156,7 +156,7 @@ Item {
                         property var f: modelData
 
                         Text {
-                            text: (fieldColumn.f.label || fieldColumn.f.key)
+                            text: App.translate(fieldColumn.f.label || fieldColumn.f.key, App.language)
                                   + (fieldColumn.f.required === true ? " *" : "")
                             color: fieldColumn.f.required === true ? Theme.text : Theme.textSub
                             font.pixelSize: Theme.fs(11)
@@ -242,7 +242,7 @@ Item {
                             AppButton {
                                 id: browseBtn
                                 visible: fieldColumn.f.type === "path" || fieldColumn.f.type === "dir"
-                                text: "浏览"
+                                text: App.translate("浏览", App.language)
                                 kind: 1
                                 small: true
                                 anchors.verticalCenter: parent.verticalCenter
@@ -257,7 +257,7 @@ Item {
 
                         Text {
                             visible: (fieldColumn.f.hint || "") !== ""
-                            text: fieldColumn.f.hint || ""
+                            text: App.translate(fieldColumn.f.hint || "", App.language)
                             color: Theme.textMuted
                             font.pixelSize: Theme.fs(10)
                             wrapMode: Text.WordWrap
@@ -302,7 +302,7 @@ Item {
                 anchors.rightMargin: 10
                 anchors.verticalCenter: parent.verticalCenter
                 spacing: 6
-                AppButton { text: "取消"; kind: 1; onClicked: sheet.close() }
+                AppButton { text: App.translate("取消", App.language); kind: 1; onClicked: sheet.close() }
                 AppButton {
                     text: sheet.running ? "已提交" : "运行"
                     kind: 0

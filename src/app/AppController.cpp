@@ -45,6 +45,7 @@ AppController& AppController::instance()
 
 AppController::AppController()
 {
+    loadTranslations();
     auto& tm = TaskManager::instance();
     connect(&tm, &TaskManager::activeTasksChanged, this, &AppController::tasksChanged);
     connect(&tm, &TaskManager::recentTasksChanged, this, &AppController::tasksChanged);
@@ -436,10 +437,23 @@ void AppController::checkForUpdates()
 
 QVariantList AppController::tools() const
 {
-    // Tools are registered once during initialize(); cache the 220 QVariantMap
-    // entries so page switches do not rebuild them on every property access.
-    if (m_toolsCache.isEmpty())
+    // Tools are registered once during initialize(); cache the entries so page
+    // switches do not rebuild them on every property access. The cache is
+    // rebuilt when the UI language changes so English mode also translates the
+    // registry-provided names/descriptions.
+    const QString lang = language();
+    if (m_toolsCache.isEmpty() || m_toolsCacheLanguage != lang) {
         m_toolsCache = ToolRegistry::instance().tools();
+        if (lang.startsWith(QLatin1String("en"))) {
+            for (QVariant& entry : m_toolsCache) {
+                QVariantMap map = entry.toMap();
+                map.insert(QStringLiteral("name"), translate(map.value(QStringLiteral("name")).toString(), lang));
+                map.insert(QStringLiteral("desc"), translate(map.value(QStringLiteral("desc")).toString(), lang));
+                entry = map;
+            }
+        }
+        m_toolsCacheLanguage = lang;
+    }
     return m_toolsCache;
 }
 
@@ -466,6 +480,57 @@ QString AppController::version() const
     return QStringLiteral("0.1.0");
 #endif
 }
+
+QString AppController::language() const
+{
+    const QString mode = m_settings.get(QStringLiteral("ui/language"),
+                                        QStringLiteral("auto")).toString();
+    if (mode == QLatin1String("zh") || mode == QLatin1String("zh_CN"))
+        return QStringLiteral("zh_CN");
+    if (mode == QLatin1String("en") || mode == QLatin1String("en_US"))
+        return QStringLiteral("en_US");
+    return QLocale::system().language() == QLocale::Chinese
+               ? QStringLiteral("zh_CN") : QStringLiteral("en_US");
+}
+
+QString AppController::languageMode() const
+{
+    return m_settings.get(QStringLiteral("ui/language"), QStringLiteral("auto")).toString();
+}
+
+void AppController::setLanguage(const QString& mode)
+{
+    const QString normalized = (mode == QLatin1String("zh") || mode == QLatin1String("en"))
+        ? mode : QStringLiteral("auto");
+    if (languageMode() == normalized && m_translations.isEmpty())
+        return;
+    m_settings.set(QStringLiteral("ui/language"), normalized);
+    m_toolsCache.clear();
+    m_toolsCacheLanguage.clear();
+    emit languageChanged();
+    emit toolsChanged();
+}
+
+QString AppController::translate(const QString& source, const QString& language) const
+{
+    const QString lang = language.isEmpty() ? this->language() : language;
+    if (lang.startsWith(QLatin1String("zh")) || m_translations.isEmpty())
+        return source;
+    return m_translations.value(source, source);
+}
+
+void AppController::loadTranslations()
+{
+    m_translations.clear();
+    QFile file(QStringLiteral(":/i18n/en.json"));
+    if (!file.open(QIODevice::ReadOnly))
+        return;
+    const QJsonObject obj = QJsonDocument::fromJson(file.readAll()).object();
+    for (auto it = obj.constBegin(); it != obj.constEnd(); ++it)
+        if (it.value().isString())
+            m_translations.insert(it.key(), it.value().toString());
+}
+
 
 QString AppController::dataPath() const
 {

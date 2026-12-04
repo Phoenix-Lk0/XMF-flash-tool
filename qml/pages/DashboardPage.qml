@@ -15,20 +15,20 @@ Item {
         anchors.left: parent.left
         anchors.right: parent.right
         anchors.topMargin: 4
-        title: "概览"
+        title: App.translate("概览", App.language)
         subtitle: App.deviceInfo.connected
                   ? ((App.deviceInfo.mode === "fastboot" ? "Fastboot 模式 · " : "ADB 模式 · ")
                      + (App.deviceInfo.model || App.deviceInfo.serial || "设备"))
                   : "未连接设备 · 端口自动检测"
         icon: "home"
         AppButton {
-            text: "刷新设备"
+            text: App.translate("刷新设备", App.language)
             kind: 1
             small: true
             onClicked: { App.scanPorts(); App.refreshDevices() }
         }
         AppButton {
-            text: "读取分区"
+            text: App.translate("读取分区", App.language)
             kind: 1
             small: true
             onClicked: page.navigateTo(1)
@@ -44,7 +44,7 @@ Item {
         anchors.right: envPanel.left
         anchors.rightMargin: 8
         height: 240
-        title: "设备与端口"
+        title: App.translate("设备与端口", App.language)
 
         Column {
             anchors.fill: parent
@@ -54,10 +54,10 @@ Item {
             Row {
                 width: parent.width
                 height: 20
-                Text { width: 76; text: "端口"; color: Theme.textMuted; font.pixelSize: Theme.fs(10) }
-                Text { width: parent.width - 76 - 260; text: "设备描述"; color: Theme.textMuted; font.pixelSize: Theme.fs(10) }
-                Text { width: 160; text: "模式"; color: Theme.textMuted; font.pixelSize: Theme.fs(10) }
-                Text { width: 60; text: "状态"; color: Theme.textMuted; font.pixelSize: Theme.fs(10) }
+                Text { width: 76; text: App.translate("端口", App.language); color: Theme.textMuted; font.pixelSize: Theme.fs(10) }
+                Text { width: parent.width - 76 - 260; text: App.translate("设备描述", App.language); color: Theme.textMuted; font.pixelSize: Theme.fs(10) }
+                Text { width: 160; text: App.translate("模式", App.language); color: Theme.textMuted; font.pixelSize: Theme.fs(10) }
+                Text { width: 60; text: App.translate("状态", App.language); color: Theme.textMuted; font.pixelSize: Theme.fs(10) }
             }
             Rectangle { width: parent.width; height: 1; color: Theme.divider }
 
@@ -91,8 +91,8 @@ Item {
                     anchors.fill: parent
                     visible: App.flashPorts.length === 0
                     icon: "usb"
-                    title: "没有检测到刷机端口"
-                    text: "连接设备，或让手机进入 9008 / BROM / FDL / FEL 模式。"
+                    title: App.translate("没有检测到刷机端口", App.language)
+                    text: App.translate("连接设备，或让手机进入 9008 / BROM / FDL / FEL 模式。", App.language)
                 }
             }
         }
@@ -105,7 +105,7 @@ Item {
         anchors.right: parent.right
         width: 300
         height: 240
-        title: "运行环境"
+        title: App.translate("运行环境", App.language)
 
         Column {
             anchors.fill: parent
@@ -133,7 +133,7 @@ Item {
             Row {
                 width: parent.width
                 visible: (App.deviceInfo.battery || "").length > 0
-                Text { width: 84; text: "电池"; color: Theme.textMuted; font.pixelSize: Theme.fs(11) }
+                Text { width: 84; text: App.translate("电池", App.language); color: Theme.textMuted; font.pixelSize: Theme.fs(11) }
                 Text {
                     width: parent.width - 84
                     text: App.deviceInfo.battery + " mV"
@@ -145,7 +145,7 @@ Item {
             Row {
                 width: parent.width
                 visible: (App.deviceInfo.slot || "").length > 0
-                Text { width: 84; text: "当前槽位"; color: Theme.textMuted; font.pixelSize: Theme.fs(11) }
+                Text { width: 84; text: App.translate("当前槽位", App.language); color: Theme.textMuted; font.pixelSize: Theme.fs(11) }
                 Text {
                     width: parent.width - 84
                     text: App.deviceInfo.slot + " · BL " + (App.deviceInfo.bootloader || "—")
@@ -156,9 +156,9 @@ Item {
 
             Row {
                 spacing: 6
-                AppButton { text: "安装驱动"; kind: 1; small: true; onClicked: App.installDrivers() }
-                AppButton { text: "日志"; kind: 1; small: true; onClicked: page.navigateTo(7) }
-                AppButton { text: "设置"; kind: 1; small: true; onClicked: page.navigateTo(9) }
+                AppButton { text: App.translate("安装驱动", App.language); kind: 1; small: true; onClicked: App.installDrivers() }
+                AppButton { text: App.translate("日志", App.language); kind: 1; small: true; onClicked: page.navigateTo(7) }
+                AppButton { text: App.translate("设置", App.language); kind: 1; small: true; onClicked: page.navigateTo(9) }
             }
         }
     }
@@ -173,7 +173,7 @@ Item {
         anchors.rightMargin: 8
         anchors.bottom: quickRow.top
         anchors.bottomMargin: 8
-        title: "深度刷机引导"
+        title: App.translate("深度刷机引导", App.language)
 
         Column {
             anchors.fill: parent
@@ -183,11 +183,11 @@ Item {
             Row {
                 width: parent.width
                 height: 20
-                Text { width: 200; text: "名称"; color: Theme.textMuted; font.pixelSize: Theme.fs(10) }
-                Text { width: 60; text: "类型"; color: Theme.textMuted; font.pixelSize: Theme.fs(10) }
-                Text { width: 70; text: "机型"; color: Theme.textMuted; font.pixelSize: Theme.fs(10) }
-                Text { width: 60; text: "品牌"; color: Theme.textMuted; font.pixelSize: Theme.fs(10) }
-                Text { text: "来源"; color: Theme.textMuted; font.pixelSize: Theme.fs(10) }
+                Text { width: 200; text: App.translate("名称", App.language); color: Theme.textMuted; font.pixelSize: Theme.fs(10) }
+                Text { width: 60; text: App.translate("类型", App.language); color: Theme.textMuted; font.pixelSize: Theme.fs(10) }
+                Text { width: 70; text: App.translate("机型", App.language); color: Theme.textMuted; font.pixelSize: Theme.fs(10) }
+                Text { width: 60; text: App.translate("品牌", App.language); color: Theme.textMuted; font.pixelSize: Theme.fs(10) }
+                Text { text: App.translate("来源", App.language); color: Theme.textMuted; font.pixelSize: Theme.fs(10) }
             }
             Rectangle { width: parent.width; height: 1; color: Theme.divider }
 
@@ -215,8 +215,8 @@ Item {
                     anchors.fill: parent
                     visible: App.packets.packets.length === 0
                     icon: "package"
-                    title: "尚未导入引导包"
-                    text: "放入 data/packets 或点击「导入固件」。"
+                    title: App.translate("尚未导入引导包", App.language)
+                    text: App.translate("放入 data/packets 或点击「导入固件」。", App.language)
                 }
             }
         }
@@ -230,7 +230,7 @@ Item {
         width: 430
         anchors.bottom: quickRow.top
         anchors.bottomMargin: 8
-        title: "最近日志"
+        title: App.translate("最近日志", App.language)
 
         ListView {
             anchors.fill: parent

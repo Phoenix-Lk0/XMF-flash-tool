@@ -50,20 +50,20 @@ Item {
 
         PageHeader {
             width: parent.width
-            title: "Fastboot 模式刷写"
+            title: App.translate("Fastboot 模式刷写", App.language)
             subtitle: (page.platformNames[page.platform] || page.platform)
                       + " · 设备需处于 Fastboot / Bootloader；这不是 9008(EDL)，也不是 Recovery"
             icon: "zap"
 
             AppButton {
-                text: "返回"
+                text: App.translate("返回", App.language)
                 icon: "arrow-left"
                 kind: 2
                 small: true
                 onClicked: page.backRequested()
             }
             AppButton {
-                text: "刷新设备"
+                text: App.translate("刷新设备", App.language)
                 icon: "refresh-cw"
                 kind: 1
                 small: true
@@ -79,7 +79,7 @@ Item {
             GlassSurface {
                 width: parent.width * 0.55
                 height: parent.height
-                title: "Fastboot 设备"
+                title: App.translate("Fastboot 设备", App.language)
 
                 Column {
                     anchors.fill: parent
@@ -89,7 +89,7 @@ Item {
                     Text {
                         width: parent.width
                         visible: App.fastbootDevices.length === 0
-                        text: "未检测到 Fastboot 设备。\n关机后按住 音量- + 电源（多数机型）进入 Bootloader。"
+                        text: App.translate("未检测到 Fastboot 设备。\\n关机后按住 音量- + 电源（多数机型）进入 Bootloader。", App.language)
                         color: Theme.textMuted
                         font.pixelSize: Theme.fs(11)
                         wrapMode: Text.Wrap
@@ -134,7 +134,7 @@ Item {
             GlassSurface {
                 width: parent.width - parent.width * 0.55 - 12
                 height: parent.height
-                title: "Fastboot 与 9008 / Recovery 的区别"
+                title: App.translate("Fastboot 与 9008 / Recovery 的区别", App.language)
 
                 Column {
                     anchors.fill: parent
@@ -145,7 +145,7 @@ Item {
                         color: Theme.textSub
                         font.pixelSize: Theme.fs(11)
                         wrapMode: Text.Wrap
-                        text: "• Fastboot：解锁 BL 后由 bootloader 提供的分区刷写协议，刷 boot / recovery / vbmeta 等。\n"
+                        text: App.translate("• Fastboot：解锁 BL 后由 bootloader 提供的分区刷写协议，刷 boot / recovery / vbmeta 等。\\n", App.language)
                               + "• 9008(EDL)：高通芯片的紧急下载模式，走 Sahara + Firehose，需要 programmer 文件。\n"
                               + "• Recovery：独立恢复系统，ADB sideload 只能刷卡刷/OTA zip，不是 fastboot。"
                     }
@@ -154,7 +154,7 @@ Item {
                         color: Theme.textMuted
                         font.pixelSize: Theme.fs(10)
                         wrapMode: Text.Wrap
-                        text: "未解锁 BL 时 fastboot 会拒绝刷写；大包官方固件请用 MiFlash 工作台。"
+                        text: App.translate("未解锁 BL 时 fastboot 会拒绝刷写；大包官方固件请用 MiFlash 工作台。", App.language)
                     }
                 }
             }
@@ -175,7 +175,7 @@ Item {
 
                     Text {
                         id: partTitle
-                        text: "分区表"
+                        text: App.translate("分区表", App.language)
                         color: Theme.text
                         font.pixelSize: Theme.fs(13)
                         font.weight: Font.DemiBold
@@ -197,21 +197,21 @@ Item {
                         anchors.right: parent.right
                         anchors.verticalCenter: parent.verticalCenter
                         spacing: 6
-                        AppButton { text: "读取分区"; kind: 1; small: true; onClicked: page.loadPartitions() }
+                        AppButton { text: App.translate("读取分区", App.language); kind: 1; small: true; onClicked: page.loadPartitions() }
                         AppButton {
-                            text: "导出 CSV"
+                            text: App.translate("导出 CSV", App.language)
                             kind: 1
                             small: true
                             onClicked: toolSheet.open(App.toolInfo("fastboot.partitions.export"))
                         }
                         AppButton {
-                            text: "刷写前检查"
+                            text: App.translate("刷写前检查", App.language)
                             kind: 1
                             small: true
                             onClicked: toolSheet.open(App.toolInfo("fastboot.flash.check"))
                         }
                         AppButton {
-                            text: "刷写分区"
+                            text: App.translate("刷写分区", App.language)
                             kind: 0
                             small: true
                             onClicked: toolSheet.open(App.toolInfo("fastboot.flash"))
@@ -224,28 +224,28 @@ Item {
                     height: 28
                     spacing: 8
                     AppButton {
-                        text: "擦除分区"
+                        text: App.translate("擦除分区", App.language)
                         icon: "trash-2"
                         kind: 2
                         small: true
                         onClicked: toolSheet.open(App.toolInfo("fastboot.erase"))
                     }
                     AppButton {
-                        text: "重启 / 切换模式"
+                        text: App.translate("重启 / 切换模式", App.language)
                         icon: "rotate-ccw"
                         kind: 2
                         small: true
                         onClicked: toolSheet.open(App.toolInfo("fastboot.reboot"))
                     }
                     AppButton {
-                        text: "OEM 命令"
+                        text: App.translate("OEM 命令", App.language)
                         icon: "terminal"
                         kind: 2
                         small: true
                         onClicked: toolSheet.open(App.toolInfo("fastboot.oem"))
                     }
                     AppButton {
-                        text: "电池状态"
+                        text: App.translate("电池状态", App.language)
                         icon: "battery-charging"
                         kind: 2
                         small: true
@@ -258,10 +258,10 @@ Item {
                 Row {
                     width: parent.width
                     height: 20
-                    Text { width: parent.width * 0.34; text: "名称"; color: Theme.textMuted; font.pixelSize: Theme.fs(10) }
-                    Text { width: parent.width * 0.22; text: "大小"; color: Theme.textMuted; font.pixelSize: Theme.fs(10) }
-                    Text { width: parent.width * 0.22; text: "地址"; color: Theme.textMuted; font.pixelSize: Theme.fs(10) }
-                    Text { width: parent.width * 0.22; text: "类型"; color: Theme.textMuted; font.pixelSize: Theme.fs(10) }
+                    Text { width: parent.width * 0.34; text: App.translate("名称", App.language); color: Theme.textMuted; font.pixelSize: Theme.fs(10) }
+                    Text { width: parent.width * 0.22; text: App.translate("大小", App.language); color: Theme.textMuted; font.pixelSize: Theme.fs(10) }
+                    Text { width: parent.width * 0.22; text: App.translate("地址", App.language); color: Theme.textMuted; font.pixelSize: Theme.fs(10) }
+                    Text { width: parent.width * 0.22; text: App.translate("类型", App.language); color: Theme.textMuted; font.pixelSize: Theme.fs(10) }
                 }
 
                 ListView {
@@ -321,8 +321,8 @@ Item {
                         anchors.fill: parent
                         visible: page.partitions.length === 0
                         icon: "hard-drive"
-                        title: "尚未读取分区"
-                        text: "连接 Fastboot 设备后点「读取分区」；未解锁 BL 也可读取分区表。"
+                        title: App.translate("尚未读取分区", App.language)
+                        text: App.translate("连接 Fastboot 设备后点「读取分区」；未解锁 BL 也可读取分区表。", App.language)
                     }
                 }
             }

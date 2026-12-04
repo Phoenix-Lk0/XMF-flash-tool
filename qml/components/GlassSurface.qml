@@ -12,7 +12,7 @@ Rectangle {
 
     property bool interactive: false
     property bool hovered: false
-    property alias title: titleText.text
+    property string title: ""
     property string hint: ""
     property bool darkHeader: false
     property color accentColor: Theme.accent
@@ -67,7 +67,7 @@ Rectangle {
             anchors.rightMargin: 14
             anchors.verticalCenter: parent.verticalCenter
             width: Math.min(parent.width * 0.42, implicitWidth)
-            text: root.hint
+            text: App.translate(root.hint, App.language)
             color: root.darkHeader ? Theme.sectionMuted : Theme.textMuted
             font.pixelSize: Theme.fs(10)
             elide: Text.ElideRight
@@ -77,12 +77,12 @@ Rectangle {
 
         Text {
             id: titleText
+            text: App.translate(root.title, App.language)
             anchors.left: parent.left
             anchors.leftMargin: 12
             anchors.verticalCenter: parent.verticalCenter
             width: Math.max(40, parent.width - anchors.leftMargin - 14
                             - (hintText.visible ? hintText.width + 10 : 0))
-            text: root.title
             color: root.darkHeader ? Theme.sectionText : Theme.text
             font.pixelSize: Theme.fs(12)
             font.weight: Font.DemiBold

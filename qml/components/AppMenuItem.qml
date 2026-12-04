@@ -9,7 +9,7 @@ MenuItem {
     rightPadding: 12
 
     contentItem: Text {
-        text: root.text
+        text: App.translate(root.text, App.language)
         color: !root.enabled ? Theme.textDim
                              : (root.highlighted ? Theme.accent : Theme.text)
         font.pixelSize: Theme.fs(11)
