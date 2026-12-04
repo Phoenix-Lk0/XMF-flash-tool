@@ -1,12 +1,14 @@
 # 工具清单
 
-本文件由 `XMF.exe --dump-tools` 自动生成，共 **220** 个工具（可运行 **220**）。
+本文件由 `XMF.exe --dump-tools` 生成，共 **251** 个工具（可运行 **251**）。
 
-## 固件 & 镜像（image）· 52 个
+
+## 固件 & 镜像（image）· 55 个
 
 | ID | 名称 | 可运行 |
 | --- | --- | --- |
 | `firmware.payloadDumperGo` | Payload 解包（开源工具） | 是 |
+| `image.avb.sign` | AVB 签名 | 是 |
 | `image.boot.info` | Boot 镜像信息 | 是 |
 | `image.boot.repack` | Boot 重打包 | 是 |
 | `image.boot.unpack` | Boot 解包 | 是 |
@@ -27,6 +29,8 @@
 | `image.cpio.unpack` | cpio 解包 | 是 |
 | `image.elf.info` | ELF 解析 | 是 |
 | `image.elf.symbols` | 内核符号表 | 是 |
+| `image.gki.pack` | GKI 制作 · 重打包 | 是 |
+| `image.gki.unpack` | GKI 制作 · 解包 | 是 |
 | `image.gpt.backup` | GPT 备份 | 是 |
 | `image.gpt.extract` | 按 GPT 提取分区 | 是 |
 | `image.gpt.info` | GPT 解析 | 是 |
@@ -59,7 +63,7 @@
 | `image.zip.info` | 卡刷包解析 | 是 |
 | `image.zip.verify` | 卡刷包校验 | 是 |
 
-## 高通 9008（qcom）· 18 个
+## 高通 9008（qcom）· 28 个
 
 | ID | 名称 | 可运行 |
 | --- | --- | --- |
@@ -75,14 +79,24 @@
 | `qcom.flow.partitions` | QCOM 读取分区表 | 是 |
 | `qcom.flow.raw` | QCOM 偏移读写 | 是 |
 | `qcom.flow.read` | QCOM 读取分区 | 是 |
+| `qcom.flow.reboot` | QCOM 重启切换 | 是 |
 | `qcom.flow.restore` | QCOM 分区恢复 | 是 |
 | `qcom.flow.slot` | QCOM 设置启动槽 | 是 |
+| `qcom.flow.wipe` | QCOM 安全擦除 | 是 |
 | `qcom.flow.write` | QCOM 写入分区 | 是 |
+| `qcom.maint.backup` | EDL 维护备份 | 是 |
+| `qcom.maint.format.lun` | EDL 格式化 LUN | 是 |
+| `qcom.maint.gpt.write` | EDL 写入 GPT | 是 |
+| `qcom.mbn.info` | MBN / ELF info | 是 |
+| `qcom.oplus.digest` | Oplus Digest | 是 |
+| `qcom.partitions.xml` | 生成 rawprogram XML | 是 |
 | `qcom.ports.scan` | 检测 9008 端口 | 是 |
+| `qcom.qedl.dump` | qedl 导出分区 | 是 |
+| `qcom.qedl.gpt` | qedl 读取 GPT | 是 |
 | `qcom.sahara.handshake` | Sahara 握手 | 是 |
 | `qcom.sahara.upload` | Sahara 上传 programmer | 是 |
 
-## 联发科底层（mtk）· 15 个
+## 联发科底层（mtk）· 16 个
 
 | ID | 名称 | 可运行 |
 | --- | --- | --- |
@@ -98,6 +112,7 @@
 | `mtk.flow.read` | MTK 读取分区 | 是 |
 | `mtk.flow.restore` | MTK 分区恢复 | 是 |
 | `mtk.flow.write` | MTK 写入分区 | 是 |
+| `mtk.legacy.pmt` | Legacy PMT / MPT | 是 |
 | `mtk.ports.scan` | 检测 MTK 端口 | 是 |
 | `mtk.preloader.parse` | Preloader 解析 | 是 |
 | `mtk.scatter.parse` | Scatter 解析 | 是 |
@@ -172,6 +187,12 @@
 | `aw.flow.write` | FEL 写入 / 执行 | 是 |
 | `aw.ports.scan` | 检测 FEL 端口 | 是 |
 
+## 三星 Samsung（samsung）· 1 个
+
+| ID | 名称 | 可运行 |
+| --- | --- | --- |
+| `samsung.pit.info` | Samsung PIT | 是 |
+
 ## Root / KSU / 面具（root）· 7 个
 
 | ID | 名称 | 可运行 |
@@ -184,10 +205,11 @@
 | `root.prop.patch` | ramdisk 属性修改 | 是 |
 | `root.status` | Root 状态检测 | 是 |
 
-## 账号锁 / 清除（unlock）· 8 个
+## 账号锁 / 清除（unlock）· 9 个
 
 | ID | 名称 | 可运行 |
 | --- | --- | --- |
+| `oem.unlock.strategy` | 强开 OEM · 厂商策略 | 是 |
 | `unlock.account.official` | 账号锁官方移除流程 | 是 |
 | `unlock.cache` | 擦除 cache | 是 |
 | `unlock.dalvik` | 清除 dalvik-cache | 是 |
@@ -197,13 +219,14 @@
 | `unlock.simlock` | SIM / 运营商状态 | 是 |
 | `unlock.userdata` | 格式化 userdata | 是 |
 
-## ADB / Fastboot（adb）· 32 个
+## ADB / Fastboot（adb）· 39 个
 
 | ID | 名称 | 可运行 |
 | --- | --- | --- |
 | `adb.apk.extract` | 导出应用 APK | 是 |
 | `adb.app.control` | 应用冻结 / 卸载 | 是 |
 | `adb.bugreport` | 抓取 bugreport | 是 |
+| `adb.contacts.backup` | 通讯录导出 | 是 |
 | `adb.device.report` | 导出设备硬件信息 | 是 |
 | `adb.devices` | ADB 设备列表 | 是 |
 | `adb.dmesg` | 导出内核日志 | 是 |
@@ -211,6 +234,7 @@
 | `adb.info` | 读取设备信息 | 是 |
 | `adb.install` | 安装 APK | 是 |
 | `adb.logs` | 导出设备日志 | 是 |
+| `adb.media.backup` | 相册 / 视频备份 | 是 |
 | `adb.multiShell` | 多设备并行命令 | 是 |
 | `adb.partitions` | 读取分区表 | 是 |
 | `adb.pull` | 拉取文件 | 是 |
@@ -233,11 +257,20 @@
 | `fastboot.partitions` | 读取分区表 | 是 |
 | `fastboot.partitions.export` | 导出分区表 CSV | 是 |
 | `fastboot.reboot` | Fastboot 重启 | 是 |
+| `scrcpy.launch` | scrcpy 投屏参数 | 是 |
+| `twrp.backup` | TWRP 分区备份 | 是 |
+| `twrp.erase` | TWRP 分区擦除 | 是 |
+| `twrp.partitions` | TWRP 分区读取 | 是 |
+| `twrp.restore` | TWRP 分区恢复 | 是 |
 
-## 固件资源（firmware）· 18 个
+## 固件资源（firmware）· 30 个
 
 | ID | 名称 | 可运行 |
 | --- | --- | --- |
+| `amlogic.image.extract` | Amlogic image extract | 是 |
+| `amlogic.image.info` | Amlogic burning image | 是 |
+| `amlogic.image.pack` | Amlogic image pack | 是 |
+| `amlogic.update` | Amlogic USB Burn | 是 |
 | `firmware.dataset.info` | 固件数据集信息 | 是 |
 | `firmware.file.hash` | 固件哈希校验 | 是 |
 | `firmware.file.identify` | 固件类型识别 | 是 |
@@ -247,11 +280,19 @@
 | `firmware.file.unpackOfp` | OFP 解包 | 是 |
 | `firmware.file.unpackOzip` | OZIP 解包 | 是 |
 | `firmware.official.lookup` | 品牌官方固件入口 | 是 |
+| `firmware.rom.download` | ROM 资源下载 | 是 |
+| `firmware.rom.multidownload` | ROM 多线程下载 | 是 |
 | `firmware.xiaomi.download` | 小米 / 红米固件下载 | 是 |
 | `firmware.xiaomi.otaCheck` | MIUI OTA 接口查询 | 是 |
 | `firmware.xiaomi.search` | 小米 / 红米固件检索 | 是 |
 | `miflash.flash` | MiFlash 线刷 | 是 |
 | `miflash.inspect` | 解析小米线刷包 | 是 |
+| `oplus.flash.plan` | 欧加刷写计划 | 是 |
+| `oplus.flash.run` | 欧加 Fastboot 刷写 | 是 |
+| `oplus.ocdt.generate` | OCDT 模板生成 | 是 |
+| `oplus.ocdt.inspect` | OCDT 分析 | 是 |
+| `oplus.ota.inspect` | 欧加 OTA / 降级检查 | 是 |
+| `oplus.package.inspect` | 欧加固件包检查 | 是 |
 | `packets.export` | 导出机型清单 | 是 |
 | `packets.models` | 引导包机型列表 | 是 |
 | `packets.resolve` | 解析引导包文件 | 是 |
