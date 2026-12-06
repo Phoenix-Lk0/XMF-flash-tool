@@ -29,9 +29,10 @@ QByteArray awusAck()
     return QByteArrayLiteral("AWUS") + QByteArray(9, '\0');
 }
 
-void installFelReplies(gf::usb::MockTransport& transport)
+void installFelReplies(gf::usb::MockTransport& transport,
+                       const QByteArray& status = okResponse())
 {
-    transport.setWriteHook([&](const QByteArray& frame) -> QByteArray {
+    transport.setWriteHook([status](const QByteArray& frame) -> QByteArray {
         if (frame.size() != int(gf::aw::kUsbRequestSize)
             || !frame.startsWith(QByteArrayLiteral("AWUC")))
             return {};
@@ -44,7 +45,7 @@ void installFelReplies(gf::usb::MockTransport& transport)
             return versionPayload() + awusAck();
         }
         if (type == gf::aw::kUsbRead && length == gf::aw::kResponseSize) {
-            return okResponse() + awusAck();
+            return status + awusAck();
         }
         return {};
     });
@@ -116,6 +117,16 @@ private slots:
         const auto request = gf::aw::Request::decode(transport.writes()[1]);
         QCOMPARE(request.request, gf::aw::kHello);
         QCOMPARE(request.length, quint32(0));
+    }
+
+    void helloToleratesFfffVersionStatus()
+    {
+        gf::usb::MockTransport transport;
+        installFelReplies(transport, gf::proto::u32le(0xFFFF) + QByteArray(4, '\0'));
+        gf::aw::Client client(transport);
+        const auto info = client.hello();
+        QVERIFY2(info.valid, qPrintable(info.error));
+        QCOMPARE(info.id, quint32(0x1689));
     }
 
     void helloRejectsDegradedPayload()

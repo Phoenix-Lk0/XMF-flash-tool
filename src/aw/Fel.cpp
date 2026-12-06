@@ -246,6 +246,21 @@ void Client::readFelStatus(int timeoutMs)
     }
 }
 
+void Client::readVersionStatus(int timeoutMs)
+{
+    const QByteArray status = readUsb(kResponseSize, timeoutMs);
+    if (status.size() >= 4) {
+        const quint32 value = proto::readU32le(status, 0);
+        if (value != 0) {
+            // Some A133 BROMs return 0x0000FFFF for FEL_VERSION even though
+            // the 32-byte AWUSBFEX payload is valid. Do not reject a valid
+            // version just because the status word is not zero.
+            m_reporter.warn(QStringLiteral("FEL 版本状态 0x%1（BROM 未填充 status，继续）")
+                                .arg(value, 0, 16));
+        }
+    }
+}
+
 VersionInfo Client::hello(int timeoutMs)
 {
     m_reporter.status(QStringLiteral("FEL 握手（FEL_VER）…"));
@@ -266,7 +281,7 @@ VersionInfo Client::hello(int timeoutMs)
         readAck(timeoutMs);
         // Consume the status transaction as well. Leaving it unread poisons
         // the BROM for every following command until DC power is removed.
-        readFelStatus(timeoutMs);
+        readVersionStatus(timeoutMs);
         const VersionInfo info = parseVersion(payload);
         if (!info.valid)
             throw std::runtime_error(QStringLiteral("FEL 握手失败：%1").arg(info.error).toStdString());

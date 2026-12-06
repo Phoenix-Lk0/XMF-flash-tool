@@ -101,6 +101,9 @@ private:
     QByteArray readUsb(quint32 length, int timeoutMs);
     void writeUsb(const QByteArray& data, int timeoutMs);
     void readFelStatus(int timeoutMs);
+    /// FEL_VERSION status is not filled by every BROM (A133 may return 0xFFFF).
+    /// Consume it without turning a valid AWUSBFEX reply into a failure.
+    void readVersionStatus(int timeoutMs);
     usb::IUsbTransport& m_transport;
     proto::Reporter m_reporter;
     QByteArray m_rx;
