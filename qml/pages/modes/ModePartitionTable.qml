@@ -55,6 +55,16 @@ Item {
         root.updateSelection()
     }
 
+    function selectedNames() {
+        const out = []
+        for (let i = 0; i < root.rows.length; ++i) {
+            const r = root.rows[i]
+            if (r && r.checked && r.name)
+                out.push(r.name)
+        }
+        return out
+    }
+
     function clearAll() {
         root.rows = []
         root.count = 0

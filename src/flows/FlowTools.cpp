@@ -748,7 +748,12 @@ void mtkFlashScatter(TaskContext& ctx, const QVariantMap& options)
         if (!proto::optionBool(options, QStringLiteral("confirm"), false))
             throw std::runtime_error("按 scatter 刷写会覆盖分区，请先勾选「确认刷写」");
         const QString scatterPath = proto::optionString(options, QStringLiteral("scatter"));
-        const QString firmwareDir = proto::optionString(options, QStringLiteral("firmware_dir"));
+        QString firmwareDir = proto::optionString(options, QStringLiteral("firmware_dir"));
+        // The scatter file lives next to its images in the normal MTK package
+        // layout. Fall back to that directory when the UI only supplies the
+        // scatter path, instead of rejecting an otherwise valid flash plan.
+        if (firmwareDir.isEmpty())
+            firmwareDir = QFileInfo(scatterPath).absolutePath();
         if (scatterPath.isEmpty())
             throw std::runtime_error("请选择 scatter 文件");
         const QStringList only = listOption(options, QStringLiteral("partitions"));
@@ -1545,7 +1550,8 @@ void registerMtkFlowTools()
                              QStringLiteral("play"), 306);
         spec.fields = {deviceField(), scatterField(), packetField(), modelField()};
         spec.fields += extra;
-        spec.fields += {dirField(QStringLiteral("firmware_dir"), QStringLiteral("固件目录")),
+        spec.fields += {fields::dir(QStringLiteral("firmware_dir"), QStringLiteral("固件目录"),
+                                    QStringLiteral("留空则使用 scatter 所在目录"), false),
                         partitionsField(), confirmField(QStringLiteral("确认按 scatter 刷写"))};
         addTool(spec, mtkFlashScatter);
     }

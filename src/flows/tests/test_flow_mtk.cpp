@@ -146,6 +146,23 @@ private slots:
         QVERIFY(plan.missingFiles.isEmpty());
     }
 
+    void scatterFlashPlanDefaultsToScatterDirectory()
+    {
+        QTemporaryDir dir;
+        QVERIFY(dir.isValid());
+        const QString scatterPath = writeTempFile(dir, QStringLiteral("scatter.txt"),
+                                                  flow_test::makeScatterText().toUtf8());
+        QVERIFY(!writeTempFile(dir, QStringLiteral("preloader.bin"),
+                               QByteArray(0x40000, '\x11')).isEmpty());
+        QVERIFY(!writeTempFile(dir, QStringLiteral("boot.img"),
+                               QByteArray(0x200000, '\x22')).isEmpty());
+
+        const auto plan = gf::flows::buildScatterFlashPlan(scatterPath, QString());
+        QVERIFY2(plan.valid, qPrintable(plan.error));
+        QCOMPARE(plan.firmwareDir, QDir(dir.path()).absolutePath());
+        QCOMPARE(plan.items.size(), 2);
+    }
+
     void scatterFlashPlanReportsMissingFiles()
     {
         QTemporaryDir dir;

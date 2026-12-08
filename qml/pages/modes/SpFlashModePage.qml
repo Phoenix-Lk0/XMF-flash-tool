@@ -75,9 +75,30 @@ Item {
             logBox.append("warning", "未加载 scatter，无法执行：" + name)
             return
         }
+        // 读回 / 内存测试不是刷写任务，绝不能落到 mtk.flow.flash。
+        if (name === "分区读回" || name === "内存测试") {
+            App.notify("warning", "该操作需要单独的输出文件/参数，请从工具库运行对应 MTK 工具")
+            logBox.append("warning", name + "：请从工具库运行对应 MTK 工具")
+            return
+        }
+
         // 全部下载 / 仅刷选定 / 格式化+下载 都走同一条 MTK 流水线；分区子集由
         // flows 的 partition 参数控制，引导包/DA 由工具自动解析。
-        const opts = ({ scatter: frame.fwPath })
+        const slash = Math.max(frame.fwPath.lastIndexOf("/"), frame.fwPath.lastIndexOf("\\"))
+        const dir = slash > 0 ? frame.fwPath.substring(0, slash) : ""
+        const opts = ({
+            scatter: frame.fwPath,
+            firmware_dir: dir,
+            confirm: true
+        })
+        if (name.indexOf("仅刷选定") === 0) {
+            const names = table.selectedNames()
+            if (names.length === 0) {
+                App.notify("warning", "请先勾选要刷写的分区")
+                return
+            }
+            opts.partitions = names.join(",")
+        }
         const taskId = App.runTool("mtk.flow.flash", opts)
         if (taskId <= 0) {
             App.notify("error", "刷写任务启动失败")
