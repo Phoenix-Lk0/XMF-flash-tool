@@ -1,3 +1,11 @@
+## v0.6.0
+
+- 新增实验性 Linux / libusb USB 后端（枚举、bulk 读写、control transfer）
+- 新增 Arch Linux PKGBUILD、desktop entry 与 udev 规则
+- Linux 下补充 udev / 权限错误提示
+- Windows WinUSB 路径保持不变
+- 合并 PR #7；Linux 构建与真机刷机仍需验证
+
 ## v0.5.3
 
 - 修复 SP Flash 工作台：加载 scatter 后点击「下载」误报「请先填写固件目录」

@@ -9,7 +9,7 @@
 Qualcomm 9008 / MediaTek / Unisoc / Rockchip / Allwinner / Amlogic  
 Fastboot · Recovery · EDL · Root · Image tooling · Firmware resources
 
-[![Release](https://img.shields.io/badge/release-v0.5.3-e8a33d?style=flat-square)](https://github.com/xmz7891/XMF-flash-tool/releases/latest)
+[![Release](https://img.shields.io/badge/release-v0.6.0-e8a33d?style=flat-square)](https://github.com/xmz7891/XMF-flash-tool/releases/latest)
 [![Platform](https://img.shields.io/badge/platform-Windows%2010%20%2F%2011%20x64%20%7C%20Linux%20experimental-4a443b?style=flat-square)]()
 [![Qt](https://img.shields.io/badge/Qt-6.8.3-41cd52?style=flat-square)](https://www.qt.io/)
 [![C++](https://img.shields.io/badge/C%2B%2B-20-00599c?style=flat-square)]()
@@ -26,7 +26,7 @@ Fastboot · Recovery · EDL · Root · Image tooling · Firmware resources
 
 ---
 
-## What's new in 0.5.3
+## What's new in 0.6.0
 
 - Fixed the **Allwinner A133 FEL handshake**: `AWUSBFEX` was mistaken for a 13-byte `AWUS` ACK and discarded
 - FEL_VERSION now follows the sunxi-tools transaction order and consumes the trailing ACK/status
@@ -111,12 +111,10 @@ From [Releases](https://github.com/xmz7891/XMF-flash-tool/releases/latest):
 
 | File | Description |
 | --- | --- |
-| `XMF-Flash-Tool-Setup-0.5.3.exe` | Installer, per-user install |
-| `XMF-Flash-Tool-v0.5.3-full.zip` | Portable full build with drivers, adb/fastboot, vendor tools and packets |
-| `XMF-Flash-Tool-v0.5.3-lite.zip` | Lite build: application and Qt runtime only |
+| `XMF-Flash-Tool-Setup-0.6.0.exe` | Installer, per-user install |
+| `XMF-Flash-Tool-v0.6.0-full.zip` | Portable full build with drivers, adb/fastboot, vendor tools and packets |
 
 > Use the **full** package if you need the 9008 loader library, vendor tools or drivers.  
-> The installer and application follow the Windows UI language (Chinese / English); the UI language can also be changed in Settings.  
 > The installer and application follow the Windows UI language (Chinese / English); the UI language can also be changed in Settings.  
 > The first launch shows a disclaimer that must be accepted.
 
@@ -250,7 +248,7 @@ Not yet verified on hardware:
 - OPLUS full / after-sales package flashing
 - TWRP partition read/write
 - Amlogic USB Burning
-- Allwinner A133 after the 0.5.3 fix
+- Allwinner A133 after the 0.6.0 fix
 
 ## Safety
 

@@ -1,7 +1,6 @@
 # Build the portable, double-clickable distribution.
 #   dist/XMF-Flash-Tool/XMF.exe          portable folder (runs immediately)
 #   dist/XMF-Flash-Tool-v<ver>-full.zip  app + official tools + packs + drivers
-#   dist/XMF-Flash-Tool-v<ver>-lite.zip  app only (user-supplied data folder)
 param(
     [string]$BuildDir = 'build\Release',
     [switch]$SkipZip,
@@ -156,9 +155,6 @@ function New-ToolchainManifest([string]$dir) {
 New-ToolchainManifest $appDir
 
 Remove-PrivateArtifacts $appDir
-
-# ---- lite package: app + docs only -----------------------------------------
-New-Zip $appDir (Join-Path $distRoot "XMF-Flash-Tool-v$version-lite.zip")
 
 if ($Full -or -not $SkipZip) {
     # ---- full package: include all runtime data ----------------------------

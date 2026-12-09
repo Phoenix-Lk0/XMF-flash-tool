@@ -1,7 +1,7 @@
 # Portable package verification for XMF Flash Tool.
 # Runs the built-in self test and checks that the bundled runtime data exists.
 param(
-    # Full portable package (lite has no bundled data/tools).
+    # Full portable package with bundled data/tools.
     [string]$AppDir = (Join-Path $PSScriptRoot '..\dist\XMF-Flash-Tool-full'),
     [string]$Exe = ''
 )
