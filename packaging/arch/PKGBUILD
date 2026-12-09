@@ -1,0 +1,47 @@
+# Maintainer: XMF Flash Tool contributors
+pkgname=xmf-flash-tool
+pkgver=0.5.3
+pkgrel=1
+pkgdesc='Android firmware and device maintenance toolbox'
+arch=('x86_64')
+url='https://github.com/xmz7891/XMF-flash-tool'
+license=('MIT')
+depends=('libusb' 'qt6-base' 'qt6-declarative' 'qt6-svg')
+makedepends=('cmake' 'ninja' 'pkgconf')
+_srcname="XMF-flash-tool-${pkgver}"
+source=(
+    "${_srcname}.tar.gz::https://github.com/xmz7891/XMF-flash-tool/archive/refs/tags/v${pkgver}.tar.gz"
+    'xmf-flash-tool.desktop'
+    '70-xmf-flash-tool.rules'
+)
+sha256sums=(
+    'cfe58a88fff12dd9146159393ca5b468bffbc08251f54278fae6805971512a28'
+    'b342ecaf65c9d55ca886c7c11c975eae54daaac969046b25964eab22520d0294'
+    '148fd766181347dd4b787185836449b0c7bdd7be13e4c0edc540933a41051e88'
+)
+
+build() {
+    cmake \
+        -S "${srcdir}/${_srcname}" \
+        -B "${srcdir}/${_srcname}/build" \
+        -G Ninja \
+        -DCMAKE_BUILD_TYPE=Release \
+        -DCMAKE_INSTALL_PREFIX=/usr \
+        -DGF_BUILD_TESTS=OFF
+    cmake --build "${srcdir}/${_srcname}/build" --target XMF
+}
+
+package() {
+    install -Dm755 "${srcdir}/${_srcname}/build/bin/XMF" \
+        "${pkgdir}/usr/bin/xmf-flash-tool"
+    install -Dm644 "${srcdir}/xmf-flash-tool.desktop" \
+        "${pkgdir}/usr/share/applications/xmf-flash-tool.desktop"
+    install -Dm644 "${srcdir}/70-xmf-flash-tool.rules" \
+        "${pkgdir}/usr/lib/udev/rules.d/70-xmf-flash-tool.rules"
+    install -Dm644 "${srcdir}/${_srcname}/resources/images/xmf_icon.png" \
+        "${pkgdir}/usr/share/pixmaps/xmf-flash-tool.png"
+    install -Dm644 "${srcdir}/${_srcname}/LICENSE" \
+        "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
+    install -Dm644 "${srcdir}/${_srcname}/README.md" \
+        "${pkgdir}/usr/share/doc/${pkgname}/README.md"
+}

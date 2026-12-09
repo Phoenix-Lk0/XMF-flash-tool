@@ -15,7 +15,7 @@ struct PortInfo {
     quint16 pid = 0;
     QString serial;
     QString chipHint;       // "qcom-edl" / "mtk-brom" / "sprd-fdl" / "rk" / "aw-fel"
-    QString devicePath;     // WinUSB device interface path
+    QString devicePath;     // WinUSB interface path or libusb bus/address identity
     int busNumber = 0;
     int address = 0;
 };
