@@ -2,20 +2,22 @@
 pkgname=xmf-flash-tool
 pkgver=0.5.3
 pkgrel=1
+# Linux support is experimental and currently tracks this post-0.5.3 commit.
+_commit=adbc0910368baf4b8d916a40e5eb01db7a828236
 pkgdesc='Android firmware and device maintenance toolbox'
 arch=('x86_64')
 url='https://github.com/xmz7891/XMF-flash-tool'
 license=('MIT')
 depends=('libusb' 'qt6-base' 'qt6-declarative' 'qt6-svg')
-makedepends=('cmake' 'ninja' 'pkgconf')
-_srcname="XMF-flash-tool-${pkgver}"
+makedepends=('cmake' 'ninja' 'pkgconf' 'git')
+_srcname="XMF-flash-tool"
 source=(
-    "${_srcname}.tar.gz::https://github.com/xmz7891/XMF-flash-tool/archive/refs/tags/v${pkgver}.tar.gz"
+    "git+https://github.com/xmz7891/XMF-flash-tool.git#commit=${_commit}"
     'xmf-flash-tool.desktop'
     '70-xmf-flash-tool.rules'
 )
 sha256sums=(
-    'cfe58a88fff12dd9146159393ca5b468bffbc08251f54278fae6805971512a28'
+    'SKIP'
     'b342ecaf65c9d55ca886c7c11c975eae54daaac969046b25964eab22520d0294'
     '148fd766181347dd4b787185836449b0c7bdd7be13e4c0edc540933a41051e88'
 )
