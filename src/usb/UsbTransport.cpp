@@ -5,6 +5,8 @@
 
 #ifdef _WIN32
 #    include "WinUsbTransport.h"
+#elif defined(GF_HAS_LIBUSB)
+#    include "LibUsbTransport.h"
 #endif
 
 #include "SerialTransport.h"
@@ -97,17 +99,20 @@ IUsbTransport* createTransport(const PortInfo& port)
     if (port.devicePath.isEmpty() && port.chipHint.isEmpty())
         return nullptr;
     return new WinUsbTransport();
+#elif defined(GF_HAS_LIBUSB)
+    if (port.chipHint.isEmpty() || !port.devicePath.startsWith(QStringLiteral("libusb:")))
+        return nullptr;
+    return new LibUsbTransport();
 #else
     Q_UNUSED(port);
     return nullptr;
 #endif
 }
 
-#ifndef _WIN32
+#if !defined(_WIN32) && !defined(GF_HAS_LIBUSB)
 QList<PortInfo> enumerateFlashPorts()
 {
-    // Enumeration is Windows-only in this product. Returning an empty list on
-    // other hosts keeps every protocol layer testable with MockTransport.
+    // Keep protocol-only test builds usable on hosts without a USB backend.
     return {};
 }
 #endif

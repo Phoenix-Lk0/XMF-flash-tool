@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=XMF Flash Tool
+Comment=Android firmware and device maintenance toolbox
+Exec=xmf-flash-tool
+Icon=xmf-flash-tool
+Terminal=false
+Categories=Utility;
+Keywords=Android;Firmware;ADB;Fastboot;

@@ -17,7 +17,7 @@
 | 9 | [payload_dumper](https://github.com/vm03/payload_dumper) | 同上（结构对照） | 同上 | 已实现 |
 | 10 | [Android_boot_image_editor](https://github.com/cfig/Android_boot_image_editor) | boot 解包、ramdisk 改文件、重打包、AVB 重签 | `src/image/BootImage`、`Cpio`、`Vbmeta`；`src/extras/RootImage` 的 KSU/Magisk 修补 | 已实现；AVB 重签（自定义密钥）计划中 |
 | 11 | [avbtool (AOSP)](https://android.googlesource.com/platform/external/avb/) | vbmeta/AVB 结构与签名 | `src/image/Vbmeta` 解析、descriptor、flags 修补、hashtree 根哈希校验 | 已实现；签名生成计划（Windows CNG RSA-PSS） |
-| 12 | [libusb](https://github.com/libusb/libusb) | 跨平台 USB 通信 | `src/usb/WinUsbTransport`（SetupAPI + WinUSB，原生实现）；libusb 动态加载后备通道 | WinUSB 已实现；libusb 后备列入计划 |
+| 12 | [libusb](https://github.com/libusb/libusb) | 跨平台 USB 通信 | Windows 使用 `src/usb/WinUsbTransport`（SetupAPI + WinUSB）；Linux 使用 `src/usb/LibUsbTransport`（libusb-1.0） | WinUSB 与 Linux libusb 后端已接入；Linux 真机验证待完成 |
 | 13 | [rkdeveloptool](https://github.com/rockchip-linux/rkdeveloptool) | RockUSB CBW/CSW、Loader、读写擦除 | `src/rk`（CBW/CSW、设备信息、读写/擦除/LBA） | 已实现 |
 | 14 | [Heimdall](https://github.com/Benjamin-Dobell/Heimdall) | 三星 Odin 协议分包/握手 | —（当前不在 CSV 平台清单内） | 后续计划 |
 | 15 | [Android Platform-Tools](https://developer.android.com/tools/releases/platform-tools) | 内置 adb/fastboot 环境 | `data/platform-tools/`（adb/fastboot 37.0.1）+ `PlatformTools` 查找顺序 | 已内置 |

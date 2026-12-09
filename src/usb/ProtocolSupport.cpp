@@ -119,25 +119,35 @@ QString platformChipHint(usb::ChipPlatform platform)
 
 QString noDeviceMessage(usb::ChipPlatform platform)
 {
+#ifdef Q_OS_LINUX
+    const QString accessHint = QStringLiteral("，并检查 udev 规则和当前用户 USB 权限");
+#else
+    const QString accessHint = QStringLiteral("并安装驱动");
+#endif
     switch (platform) {
     case usb::ChipPlatform::Qualcomm:
-        return QStringLiteral("未检测到 9008 端口，请确认设备已进入 EDL 模式并安装驱动");
+        return QStringLiteral("未检测到 9008 端口，请确认设备已进入 EDL 模式%1").arg(accessHint);
     case usb::ChipPlatform::MediaTek:
         return QStringLiteral("未检测到 MTK BROM/PreLoader 端口，请确认设备已进入 BROM 模式"
-                              "（关机后按住音量键连接）并安装驱动");
+                              "（关机后按住音量键连接）%1")
+            .arg(accessHint);
     case usb::ChipPlatform::Spreadtrum:
-        return QStringLiteral("未检测到展锐 U2S/FDL 端口，请确认设备已进入下载模式并安装驱动");
+        return QStringLiteral("未检测到展锐 U2S/FDL 端口，请确认设备已进入下载模式%1")
+            .arg(accessHint);
     case usb::ChipPlatform::Rockchip:
         return QStringLiteral("未检测到 Rockchip MaskROM/Loader 端口（VID 2207），"
-                              "请确认设备已进入 Loader 模式并安装驱动");
+                              "请确认设备已进入 Loader 模式%1")
+            .arg(accessHint);
     case usb::ChipPlatform::Allwinner:
-        return QStringLiteral("未检测到全志 FEL 端口（VID 1F3A），请确认设备已进入 FEL 模式并安装驱动");
+        return QStringLiteral("未检测到全志 FEL 端口（VID 1F3A），请确认设备已进入 FEL 模式%1")
+            .arg(accessHint);
     case usb::ChipPlatform::Amlogic:
-        return QStringLiteral("未检测到晶晨 USB Burn 端口（VID 1B8E），请确认设备已进入 USB Burning 模式并安装 WorldCup 驱动");
+        return QStringLiteral("未检测到晶晨 USB Burn 端口（VID 1B8E），请确认设备已进入 USB Burning 模式%1")
+            .arg(accessHint);
     case usb::ChipPlatform::Unknown:
         break;
     }
-    return QStringLiteral("未检测到可用的刷机端口，请确认设备已进入对应下载模式并安装驱动");
+    return QStringLiteral("未检测到可用的刷机端口，请确认设备已进入对应下载模式%1").arg(accessHint);
 }
 
 QList<usb::PortInfo> portsFor(usb::ChipPlatform platform)
@@ -188,12 +198,10 @@ std::unique_ptr<usb::IUsbTransport> openTransport(usb::ChipPlatform platform,
 {
     const usb::PortInfo port = requirePort(platform, preferredDevicePath, reporter);
     std::unique_ptr<usb::IUsbTransport> transport(usb::createTransport(port));
-    if (!transport) {
-        throw std::runtime_error(
-            QStringLiteral("当前系统未提供 %1 的传输实现（Windows 支持 WinUSB 与 9008 串口）")
-                .arg(platformName(platform))
-                .toStdString());
-    }
+    if (!transport)
+        throw std::runtime_error(QStringLiteral("当前系统未提供 %1 的 USB 传输实现")
+                                     .arg(platformName(platform))
+                                     .toStdString());
     reporter.status(QStringLiteral("打开 %1 端口…").arg(platformName(platform)));
     if (!transport->open(port)) {
         const QString reason = transport->errorString();

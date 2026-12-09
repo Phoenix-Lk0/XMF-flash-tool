@@ -2,6 +2,8 @@
 
 #include <QByteArray>
 
+#include <memory>
+
 #include "TestRegistry.h"
 #include "usb/MockTransport.h"
 #include "usb/ProtocolSupport.h"
@@ -216,6 +218,9 @@ private slots:
         const QString qcom = gf::proto::noDeviceMessage(gf::usb::ChipPlatform::Qualcomm);
         QVERIFY(qcom.contains(QStringLiteral("9008")));
         QVERIFY(qcom.contains(QStringLiteral("EDL")));
+#ifdef __linux__
+        QVERIFY(qcom.contains(QStringLiteral("udev")));
+#endif
         for (auto platform : {gf::usb::ChipPlatform::Qualcomm, gf::usb::ChipPlatform::MediaTek,
                               gf::usb::ChipPlatform::Spreadtrum, gf::usb::ChipPlatform::Rockchip,
                               gf::usb::ChipPlatform::Allwinner}) {
@@ -229,6 +234,18 @@ private slots:
     {
         gf::usb::PortInfo emptyPort;
         QVERIFY(gf::usb::createTransport(emptyPort) == nullptr);
+    }
+
+    void createTransportForUsbDevice()
+    {
+#ifdef __linux__
+        gf::usb::PortInfo port;
+        port.devicePath = QStringLiteral("libusb:1:2");
+        port.chipHint = QStringLiteral("qcom-edl");
+        std::unique_ptr<gf::usb::IUsbTransport> transport(gf::usb::createTransport(port));
+        QVERIFY(transport != nullptr);
+        QVERIFY(!transport->isOpen());
+#endif
     }
 
     void enumerateDoesNotCrash()

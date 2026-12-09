@@ -4,13 +4,13 @@
 
 [English](README.en.md) · 简体中文
 
-**Windows 桌面刷机工具箱 · 251 个工具 · 6 大芯片平台**
+**桌面刷机工具箱 · Windows 稳定支持 / Linux 实验性 · 251 个工具 · 6 大芯片平台**
 
 高通 9008 / 联发科 / 紫光展锐 / 瑞芯微 / 全志 / 晶晨  
 Fastboot · Recovery · EDL · Root · 镜像处理 · 固件资源
 
 [![Release](https://img.shields.io/badge/release-v0.5.3-e8a33d?style=flat-square)](https://github.com/xmz7891/XMF-flash-tool/releases/latest)
-[![Platform](https://img.shields.io/badge/platform-Windows%2010%20%2F%2011%20x64-4a443b?style=flat-square)]()
+[![Platform](https://img.shields.io/badge/platform-Windows%2010%20%2F%2011%20x64%20%7C%20Linux%20experimental-4a443b?style=flat-square)]()
 [![Qt](https://img.shields.io/badge/Qt-6.8.3-41cd52?style=flat-square)](https://www.qt.io/)
 [![C++](https://img.shields.io/badge/C%2B%2B-20-00599c?style=flat-square)]()
 [![License](https://img.shields.io/badge/license-MIT-brightgreen?style=flat-square)](LICENSE)
@@ -192,6 +192,17 @@ powershell -NoProfile -ExecutionPolicy Bypass -File scripts\build_installer.ps1
 
 > 仓库不包含厂商驱动、官方工具和引导包；完整运行数据位于 Release 的 full 包。  
 > `data/` 内的第三方文件遵循各自许可，详见 [docs/THIRD_PARTY.md](docs/THIRD_PARTY.md)。
+
+### Arch Linux（实验性）
+
+需要 Arch Linux 或兼容发行版，并已安装 `base-devel`。在仓库根目录执行：
+
+```bash
+cd packaging/arch
+makepkg -si
+```
+
+Linux 构建使用 libusb 枚举并访问 USB bulk/control 设备，安装 udev 规则后可由当前桌面用户访问。规则覆盖已知设备 ID；其他设备型号需按其 VID/PID 补充规则。串口模式和部分厂商 Windows 工具尚不支持；此后端尚待各芯片平台真机验证。厂商工具、驱动及引导包不会随包分发。
 
 ## 命令行
 

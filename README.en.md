@@ -4,13 +4,13 @@
 
 [简体中文](README.md) · English
 
-**A Windows desktop flashing toolbox · 251 tools · 6 chipset platforms**
+**A desktop flashing toolbox · Windows stable / Linux experimental · 251 tools · 6 chipset platforms**
 
 Qualcomm 9008 / MediaTek / Unisoc / Rockchip / Allwinner / Amlogic  
 Fastboot · Recovery · EDL · Root · Image tooling · Firmware resources
 
 [![Release](https://img.shields.io/badge/release-v0.5.3-e8a33d?style=flat-square)](https://github.com/xmz7891/XMF-flash-tool/releases/latest)
-[![Platform](https://img.shields.io/badge/platform-Windows%2010%20%2F%2011%20x64-4a443b?style=flat-square)]()
+[![Platform](https://img.shields.io/badge/platform-Windows%2010%20%2F%2011%20x64%20%7C%20Linux%20experimental-4a443b?style=flat-square)]()
 [![Qt](https://img.shields.io/badge/Qt-6.8.3-41cd52?style=flat-square)](https://www.qt.io/)
 [![C++](https://img.shields.io/badge/C%2B%2B-20-00599c?style=flat-square)]()
 [![License](https://img.shields.io/badge/license-MIT-brightgreen?style=flat-square)](LICENSE)
@@ -184,6 +184,17 @@ powershell -NoProfile -ExecutionPolicy Bypass -File scripts\build_installer.ps1
 
 > Vendor drivers, official tools and loader packets are not stored in the source repository.  
 > Use the full release package, or place your own licensed files under `data/`.
+
+### Arch Linux (experimental)
+
+On Arch Linux or a compatible distribution, install `base-devel`, then run from the repository root:
+
+```bash
+cd packaging/arch
+makepkg -si
+```
+
+The Linux build uses libusb for USB enumeration and bulk/control transfers; its udev rules grant access to the active desktop user for known device IDs. Other device models may need an additional VID/PID rule. Serial-mode devices and some vendor Windows tools are not supported yet, and the backend still needs hardware validation across chipset families. Vendor tools, drivers and loader packages are not included.
 
 ## CLI
 
